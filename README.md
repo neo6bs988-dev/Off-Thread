@@ -1,389 +1,643 @@
 # Off-Thread
 
-**How much of a discussion can you see in the first three comments?**
+**Read three comments. Predict the rest.**
 
-A media literacy project built for [COSMO HACKS 2026](https://cosmohacks.devpost.com/).
+Off-Thread is an interactive media literacy tool that helps students understand how the order of online comments shapes their perception of public opinion.
 
----
+Estimate what a discussion looks like. Reveal its underlying distribution. Discover which perspectives you would have encountered if the same comments had appeared in a different order.
 
-## The problem
+**Built for [COSMO HACKS 2026](https://cosmohacks.devpost.com/) · Tech for Student & Community Life**
 
-Your school is considering a policy that would prohibit smartphone use during lunch breaks.
-
-You open the discussion and read the first three comments.
-
-All three support the policy.
-
-Before reading any further, what percentage of the discussion would you expect to agree?
-
-Most online discussions are encountered in fragments. Readers see a particular ordering of comments, often without knowing how much of the conversation they have missed or how representative those comments are.
-
-Off-Thread gives students a way to examine that gap.
-
-## What is Off-Thread?
-
-Off-Thread is an interactive media literacy project that investigates how comment ordering, selective exposure, and missing perspectives influence our understanding of online discussions.
-
-Students can estimate the distribution of opinions, compare their expectations with an observed sample, inspect the reasoning behind individual comments, and explore how different rankings change the discussion they encounter.
-
-The central research question is simple.
-
-> Can we help people develop a more accurate understanding of a discussion without changing what anyone actually said?
-
-## Three comments, three different numbers
-
-Consider a synthetic classroom discussion containing twelve comments about a proposed smartphone restriction.
-
-The first three comments support the restriction.
-
-Across the complete sample, the distribution looks different.
-
-| Position | Comments |
-|---|---:|
-| Support | 6 |
-| Opposition | 3 |
-| Neutral | 1 |
-| Unresolved | 2 |
-| Total | 12 |
-
-Depending on which comments we count, we obtain three different observations.
-
-| Observation | Support |
-|---|---:|
-| First three visible comments | 100% |
-| Comments with an assigned position | 60% |
-| All comments, accounting for unresolved positions | 50.0–66.7% |
-
-Each number answers a different question.
-
-The first describes what a reader initially encountered. The second describes the comments that could be classified. The third expresses how much uncertainty remains if the assigned labels are correct.
-
-None of these observations establishes how the entire school would vote.
-
-Understanding that distinction is the purpose of Off-Thread.
+[The Experience](#the-experience) · [How It Works](#how-it-works) · [Architecture](#architecture) · [Benchmarks](#benchmarks) · [Roadmap](#roadmap) · [Research](#research-foundations)
 
 ---
 
-## What makes Off-Thread different?
+> **Project status — Local prototype**
+>
+> The current prototype supports Korean-language examples, local processing, interactive distribution exploration, and deterministic comment reordering. The results below come from our local implementation. Source code and reproducible evaluation artifacts are pending publication in this repository.
 
-| Approach | Primary question |
-|---|---|
-| Sentiment analysis | How positive or negative is the language? |
-| Text summarization | What are people discussing? |
-| Popularity ranking | Which comments received the most engagement? |
-| Opinion polling | What does a defined population report? |
-| Off-Thread | How closely does what I see represent the discussion available to me? |
+## The Problem
 
-Off-Thread brings together several perspectives on the same conversation.
+How many comments does it take to convince you that everyone agrees?
 
-### Target-aware interpretation
+A student opens a discussion about a proposed school policy. The first three comments support it. The next few repeat the same arguments. By the time the student stops scrolling, the outcome feels obvious.
 
-A comment may support one part of a proposal while opposing another.
+But what if the fourth comment raised a concern that changed the entire discussion?
 
-For example:
+Online conversations have several properties that make them difficult to interpret.
 
-> I agree that phones should be restricted during class, but students should be able to use them during lunch.
+- **Visibility is uneven.** Readers encounter some perspectives earlier and more frequently than others.
+- **Attention is limited.** A reader may leave before encountering meaningful disagreement.
+- **Emotion and stance are different.** An angry comment can support a proposal, while a polite comment can oppose it.
+- **Participation is selective.** People who comment cannot automatically represent everyone affected by a decision.
+- **Uncertainty is easy to hide.** Sarcasm, missing context, and ambiguous language can produce misleadingly precise conclusions.
 
-The position depends on the proposition being evaluated.
+Students need a way to examine these effects while forming their own judgments.
 
-Off-Thread's research approach treats the target of an opinion as an explicit part of the analysis.
+Off-Thread makes that process interactive.
 
-### Uncertainty-aware analysis
+## The Experience
 
-Ambiguous comments, missing context, sarcasm, and indirect expressions can make classification unreliable.
+### Would you call this unanimous?
 
-An unresolved comment remains visible in the analysis.
+Your student council is considering a ban on smartphones during lunch.
 
-Readers can examine how these unresolved cases affect the conclusions they are able to draw.
+These are the first three comments in a fictional discussion, translated from Korean.
 
-### Ranking-sensitive analysis
+> “I support the lunchtime ban. It would help us concentrate.”
+>
+> “I’m in favor of the ban for safety reasons.”
+>
+> “I support it because it helps us learn.”
 
-The composition of a discussion may look different after reading three, five, ten, or fifty comments.
+**What percentage of the classifiable comments do you think support the proposal?**
 
-Off-Thread examines these differences across multiple reading depths.
+Make a prediction before opening the results.
 
-### Counterfactual exploration
+<details>
+<summary><strong>Reveal the full discussion</strong></summary>
 
-What would the same discussion look like if comments appeared in a different order?
+| Position | Comments | Share of all comments |
+| :--- | ---: | ---: |
+| Support | 6 | 50.0% |
+| Oppose | 3 | 25.0% |
+| Neutral | 1 | 8.3% |
+| Unresolved | 2 | 16.7% |
+| **Total** | **12** | **100%** |
 
-The prototype preserves the original comments and evaluates an alternative ordering intended to approximate the stance distribution of the observed sample.
+The first three comments were unanimous.
 
-### Evidence traceability
+Across the complete discussion, **6 of the 10 classifiable comments support the proposal.**
 
-Readers can return to the original wording behind an analysis and inspect the comments associated with particular positions and concerns.
+One unresolved comment reads `점심 금지 찬성ㅋㅋ`. The laughter could change its intended meaning. Another asks for clarification about the proposal.
 
----
+Off-Thread preserves both as unresolved.
 
-## A ranking experiment
+Assuming the ten assigned labels are correct, between 6 and 8 of the 12 comments could support the ban. That places the possible support share between **50.0% and 66.7%**.
 
-The local prototype includes a synthetic discussion with twelve comments.
+This range captures uncertainty from unresolved labels. It does not account for classification errors, participation bias, or students who never commented.
 
-We compare the original ordering with a distribution-aware alternative across several reading depths.
+</details>
 
-The following results were reproduced using the local implementation.
+### What changes when one comment moves?
 
-| Comments read | Original order | Alternative order |
-|---:|---:|---:|
-| 3 | 50.00% | 25.00% |
-| 5 | 21.67% | 13.33% |
-| 10 | 10.00% | 5.00% |
-| 12 | 0.00% | 0.00% |
+In the original order, the first objection appears fourth. A student wants to remain reachable by their family.
 
-These percentages represent total variation distance between the visible comments and the complete observed sample.
+In an alternative order, that comment appears second.
 
-Lower values indicate a closer match.
+Every comment remains intact. Every participant retains their original words. Yet a reader who stops after three comments now encounters a meaningful reason to disagree.
 
-The experiment keeps the underlying comments unchanged.
+That difference is the starting point for Off-Thread.
 
-The results come from a deliberately constructed example. They do not establish universal ranking superiority or demonstrate that human judgment has improved.
+### The interaction loop
 
-The current algorithm can also produce less representative rankings in some cases. Investigating those failures is part of the project.
+| Step | User experience |
+| :--- | :--- |
+| **01 — Predict** | Estimate the distribution of opinions from the first few comments. |
+| **02 — Reveal** | Compare the prediction against the complete observed discussion. |
+| **03 — Explore** | Inspect individual comments and the evidence behind their classifications. |
+| **04 — Replay** | Experience the same discussion under a different ordering. |
+| **05 — Reflect** | Identify overlooked perspectives and reconsider the original conclusion. |
 
----
+The educational objective is to help students recognize when the evidence available to them is insufficient to support a broader claim.
 
-## Methodology
+## Why Off-Thread?
 
-### Opinion representation
+A conventional sentiment dashboard can tell a reader that a discussion sounds negative. That leaves several important questions unanswered.
 
-The analysis distinguishes several properties of a discussion.
+Negative toward whom? Opposed to which proposal? Based on what evidence? Visible to which readers? How much of the discussion was actually observed?
 
-- Position toward a specified proposition
-- Emotional intensity
-- Presentation of supporting evidence
-- Aggressive language
-- Topic-specific dimensions
-- Classification uncertainty
-- Original source and observed position
+Off-Thread organizes these questions around five design principles.
 
-The current prototype combines rule-based text interpretation with a separate manually scored multidimensional explorer.
+| Principle | Product decision |
+| :--- | :--- |
+| **Target-specific analysis** | Define the proposition before assigning a position. |
+| **Evidence traceability** | Keep every interpretation connected to its original comment. |
+| **Exposure awareness** | Measure how the visible portion differs from the complete observed sample. |
+| **Explicit uncertainty** | Preserve unresolved cases and display the denominator behind every percentage. |
+| **Counterfactual interaction** | Let readers experience how alternative rankings change the perspectives they encounter. |
 
-### Distribution comparison
+The most important comparison happens between what a reader initially believed and what the available evidence supports.
 
-Let P represent the distribution of positions in the full observed sample and Q represent the distribution among the first k comments.
+## How It Works
 
-We measure their difference using total variation distance.
+### 1. Define the proposition
+
+A meaningful stance requires a clearly defined target.
+
+Consider the following comment.
+
+> “Phones should stay out of classrooms, but students should be able to contact their families during lunch.”
+
+The same author expresses different positions toward two proposals.
+
+| Proposition | Position |
+| :--- | :--- |
+| Smartphones should be restricted during class. | Support |
+| Smartphones should be prohibited during lunch. | Oppose |
+
+Off-Thread starts with a specific question and evaluates comments relative to that question.
+
+The current prototype uses predefined targets and Korean-language rules. Automated proposition extraction is planned.
+
+### 2. Preserve ambiguity
+
+Some comments cannot be interpreted reliably without additional context.
+
+| Comment | Illustrative interpretation |
+| :--- | :--- |
+| “I support the lunch ban.” | Support |
+| “Students should be allowed to use their phones.” | Oppose |
+| “Both approaches have advantages.” | Neutral |
+| “Yeah, because banning everything always works.” | Requires interpretation |
+| “Which policy are we talking about?” | Unresolved |
+
+An unresolved position remains distinct from a neutral position.
+
+This distinction matters because assigning every ambiguous comment to the center can distort the estimated distribution.
+
+### 3. Separate the dimensions of a discussion
+
+The broader product design represents opinions along multiple independent dimensions.
+
+| Dimension | −1 | +1 | Status |
+| :--- | :--- | :--- | :--- |
+| Stance | Oppose | Support | Prototype |
+| Emotional intensity | Calm | Intense | Manual exploration |
+| Evidence presentation | Unsupported assertion | Explicit supporting evidence | Planned |
+| Aggressiveness | Respectful | Hostile | Planned |
+| Topic-specific position | Context-dependent | Context-dependent | Planned |
+
+Missing information is represented separately from a score of zero.
+
+The planned visualization system supports one-dimensional distributions, multidimensional exploration, and inspection of individual source comments.
+
+### 4. Measure exposure distortion
+
+Let \(P_k\) represent the distribution of positions among the first \(k\) comments and \(P_N\) represent the distribution across the complete observed discussion.
+
+Off-Thread measures their difference using **total variation distance**.
 
 $$
-D_{TV}(P,Q)=\frac{1}{2}\sum_{c\in C}|P(c)-Q(c)|
+D_{\mathrm{TV}}(P_k,P_N)
+=
+\frac{1}{2}
+\sum_{c \in C}
+\left|P_k(c)-P_N(c)\right|
 $$
 
-A distance of zero indicates identical distributions.
-
-The measure describes a difference in composition. It does not establish intentional manipulation or identify the cause of that difference.
-
-### Missing-label bounds
-
-Let N be the number of observed comments, Y the number of supporting comments, and U the number of unresolved comments.
-
-The possible support range is
+Where the classification space is:
 
 $$
-p_{min}=\frac{Y}{N}
+C = \{\text{support},\text{oppose},\text{neutral},\text{unresolved}\}
 $$
 
+A distance of zero means that the visible comments and the complete observed sample have identical category proportions.
+
+A larger distance indicates that the reader has encountered a less representative portion of that particular discussion.
+
+This measurement makes the effect of reading depth directly inspectable.
+
+### 5. Replay the discussion
+
+The prototype constructs an alternative ordering by selecting the category furthest behind its expected representation at each position.
+
+For a category \(c\), its representation deficit at position \(k\) is:
+
 $$
-p_{max}=\frac{Y+U}{N}
+\Delta_c(k)=kP_N(c)-n_c(k-1)
 $$
 
-These bounds describe uncertainty introduced by unresolved labels, assuming all assigned positions are correct.
+The next category is selected using:
 
-They are not statistical confidence intervals.
+$$
+c_k^*=\arg\max_{c \in C_{\mathrm{available}}}\Delta_c(k)
+$$
 
-### Alternative ranking
+Here, \(n_c(k-1)\) is the number of comments already selected from category \(c\).
 
-The current ranking approach tracks how far each position group falls behind its share of the complete observed sample.
+The algorithm preserves the original order within each category.
 
-At each step, the algorithm selects the group with the largest remaining representation deficit and preserves the original order within that group.
+This creates a second reading experience under controlled conditions.
 
-This approach supports an interactive comparison of alternative reading experiences.
+- The same comments.
+- The same language.
+- The same category totals.
+- A different sequence of exposure.
 
-It does not reconstruct the proprietary recommendation system of any social media platform.
+The original order remains available throughout the exercise.
 
----
+## Architecture
 
-## Current architecture
+The system separates language interpretation, statistical measurement, ranking, and presentation so that each component can be evaluated independently.
 
 ```mermaid
 flowchart TD
-    A[Prepared discussion data] --> B[Input validation]
-    B --> C[Target-aware interpretation]
-    C --> D[Position assignment or abstention]
-    D --> E[Distribution analysis]
-    D --> F[Alternative ordering]
-    E --> G[Reading-depth comparison]
-    F --> G
-    G --> H[Interactive interpretation]
-
-    I[Manually scored comments] --> J[Axis selection]
-    J --> K[Multidimensional visualization]
-    K --> H
+    A["Prepared discussion data"] --> B["Input normalization"]
+    B --> C["Target definition"]
+    C --> D["Stance classification"]
+    D --> E{"Sufficient evidence?"}
+    E -->|Yes| F["Assigned position"]
+    E -->|No| G["Unresolved"]
+    F --> H["Distribution engine"]
+    G --> H
+    H --> I["Exposure measurement"]
+    H --> J["Alternative ranking"]
+    I --> K["Interactive comparison"]
+    J --> K
+    K --> L["Source inspection"]
+    K --> M["Prediction feedback"]
 ```
 
-The local prototype runs in a browser using JavaScript, HTML, CSS, and SVG.
+### Current implementation
 
-Node.js provides offline data conversion and automated testing.
+| Component | Implementation |
+| :--- | :--- |
+| Runtime | Browser-based JavaScript |
+| Input | Prepared local discussion data |
+| Language | Korean-language examples |
+| Classification | Deterministic, target-aware text rules |
+| Distribution analysis | Category counts, proportions, and unresolved-label bounds |
+| Exposure measurement | Total variation distance |
+| Ranking | Greedy representation-deficit selection |
+| Visualization | Interactive browser-based exploration |
+| Validation | Automated tests and exhaustive synthetic evaluation |
+| External inference | No model API required |
+| Processing | Local |
 
-The current implementation uses deterministic rules and local computation. It does not require an external language model or API key.
+With a fixed number of categories, the ranking procedure requires a constant number of category comparisons per position after grouping.
 
----
+| Operation | Complexity |
+| :--- | :--- |
+| Category aggregation | \(O(N)\) |
+| Alternative ordering | \(O(NC)\) |
+| Alternative ordering with four fixed categories | \(O(N)\) |
+| Storage | \(O(N+C)\) |
 
-## Project status
+\(N\) is the number of comments and \(C\) is the number of categories.
 
-Off-Thread is under active development for COSMO HACKS 2026.
+The ranking procedure requires access to the complete observed sample before constructing its alternative sequence.
 
-The following capabilities have been implemented in the local prototype.
+## Benchmarks
 
-| Capability | Status |
-|---|---|
-| Interactive opinion estimation | Implemented locally |
-| Korean target-aware rules | Experimental |
-| Classification abstention | Implemented locally |
-| Distribution comparison | Implemented locally |
-| Alternative ranking | Implemented locally |
-| One-dimensional histograms | Implemented locally |
-| Two-dimensional visualization | Implemented locally |
-| Original comment inspection | Implemented locally |
-| Six prepared offline input formats | Implemented locally |
-| Automated verification | 25 local tests passed |
+A ranking algorithm should be evaluated against explicit baselines, across multiple reading depths, including cases where it fails.
 
-The implementation and supporting documentation are being prepared for publication in this repository.
+We evaluated the local prototype using deterministic synthetic experiments.
 
-Browser compatibility, real-world classification performance, and educational outcomes require further evaluation.
+### Experiment 01 — Complete permutation benchmark
 
----
+**Question:** How closely does the beginning of a discussion reflect its complete distribution?
 
-## Research directions
+The example contains twelve comments.
 
-### 1. Opinion and argument representation
+- 6 supporting
+- 3 opposing
+- 1 neutral
+- 2 unresolved
 
-Develop methods for separating complex comments into individual propositions, identifying their targets, and preserving relationships between arguments.
+This produces **55,440 distinct category orderings**.
 
-### 2. Multilingual stance detection
+$$
+\frac{12!}{6!\,3!\,1!\,2!}=55{,}440
+$$
 
-Evaluate language models and multilingual representations on independently annotated discussions, including indirect expressions, sarcasm, and context-dependent replies.
+We enumerated every distinct category ordering to calculate the exact expected distance under a uniformly random shuffle.
 
-### 3. Evidence-grounded retrieval
+**Metric — Total variation distance. Lower is better.**
 
-Investigate retrieval methods that connect factual claims with relevant supporting or contradictory material.
+| Comments read | Original order | Random mean | Off-Thread |
+| ---: | ---: | ---: | ---: |
+| 3 | 50.00% | 36.25% | **25.00%** |
+| 5 | 21.67% | 24.10% | **13.33%** |
+| 10 | 10.00% | 8.66% | **5.00%** |
+| 12 | 0.00% | 0.00% | 0.00% |
 
-### 4. Perspective coverage
+At reading depths of 3, 5, and 10, Off-Thread matched the minimum achievable distance for this example.
 
-Explore whether alternative rankings can preserve both opinion distributions and meaningful differences in reasoning.
+Multiple orderings achieved the same result. At depth five alone, 8,400 distinct category orderings tied for the minimum.
 
-### 5. Cross-platform analysis
+### Experiment 02 — Exhaustive composition benchmark
 
-Develop comparable representations of discussions collected from authorized sources while preserving differences in sampling, timing, and participation.
+**Question:** Does the result extend beyond a single handpicked discussion?
 
-### 6. Human perception calibration
+For twelve comments distributed across four categories, there are 455 possible nonnegative category-count compositions.
 
-Evaluate whether students become better at estimating the composition of unfamiliar discussions after using Off-Thread.
+$$
+\binom{12+4-1}{4-1}=455
+$$
 
-Each research direction requires independent evaluation before it becomes a documented product capability.
+We evaluated every composition at each reading depth from 1 through 11.
 
----
+$$
+455 \times 11 = 5{,}005
+$$
 
-## Student and community impact
+Each composition-depth pair received equal weight.
 
-Off-Thread is designed for situations where students encounter competing opinions and need to decide what conclusions the available information supports.
+| Method | Mean total variation distance ↓ |
+| :--- | ---: |
+| Uniform random ordering | 20.463% |
+| **Off-Thread greedy ordering** | **12.273%** |
+| Independently optimal mix at each depth | 12.238% |
 
-Potential applications include:
+### Results
 
-- Classroom discussions about media literacy
-- Student council policy debates
-- School community feedback
-- Debate and critical thinking exercises
-- Discussions about generative AI in education
-- Community decision-making workshops
+| Metric | Result |
+| :--- | ---: |
+| Category compositions evaluated | 455 |
+| Composition-depth comparisons | 5,005 |
+| Comparisons matching the exact minimum | **4,939** |
+| Comparisons missing the exact minimum | 66 |
+| Relative reduction in mean distance vs. random | **40.0%** |
+| Mean gap from the depth-specific optimum | **0.035 percentage points** |
+| Largest observed optimality gap | 8.33 percentage points |
+| Local automated tests passed | 25 |
 
-A teacher could use Off-Thread to introduce sampling bias.
+Under these synthetic conditions, the greedy ranking procedure achieved the minimum possible distance in **98.68% of the evaluated composition-depth pairs**.
 
-A student council could use it to identify questions that require a separate survey.
+The independently optimal category mix is calculated separately for each reading depth. Those individual optima may not be jointly achievable by a single ordering.
 
-Students could use it to examine how their initial impression changes after reading a wider range of perspectives.
+### Where the algorithm fails
 
-Our long-term objective is to measure whether these experiences improve judgment beyond the original discussion.
+In a separate eight-comment counterexample, the original ordering performs better.
 
----
+| Method | Distance after five comments |
+| :--- | ---: |
+| Original order | **12.5%** |
+| Off-Thread | 17.5% |
 
-## Evaluation philosophy
+The greedy algorithm makes a locally informed choice at each position. A decision that improves one prefix can reduce the quality of a later prefix.
 
-A useful system must demonstrate that its outputs are accurate, interpretable, and appropriate for the information available.
+We retain these cases because they provide concrete targets for future algorithm development.
 
-Our evaluation framework separates five questions.
+### What these benchmarks establish
 
-| Evaluation area | Question |
-|---|---|
-| Classification | Did the system identify the intended position? |
-| Quantification | Did it estimate the distribution accurately? |
-| Ranking | How representative were different reading depths? |
-| Evidence | Can readers verify the underlying interpretation? |
-| Human outcomes | Did the experience improve subsequent judgment? |
+The experiments establish measurable properties of the ranking algorithm under fixed category assignments.
 
-The project prioritizes reproducible experiments, independent test cases, explicit failure analysis, and comparisons against simpler approaches.
+They do not establish:
 
-Synthetic demonstrations and automated tests are reported separately from real-world performance.
+- Language-model accuracy.
+- Real-world social media performance.
+- Population-level representativeness.
+- Improvements in student learning.
+- Superiority over production recommendation systems.
+- Generalization to arbitrary discussion sizes.
 
----
+The 5,005 comparisons are mathematical test conditions derived from twelve-comment compositions. They are not 5,005 independently observed conversations.
 
-## Privacy and responsible use
+## AI and Evaluation Roadmap
 
-The local prototype processes prepared data on the user's device.
+The next stage of Off-Thread will introduce language-model capabilities where deterministic rules demonstrate measurable limitations.
 
-The project follows several design principles.
+Our central engineering question is whether improved language understanding produces more faithful representations of entire discussions.
 
-- Collect only information necessary for the analysis.
-- Use authorized and appropriately de-identified material.
-- Preserve the distinction between observed comments and population-level opinion.
-- Avoid inferring personal ideology or individual beliefs.
-- Maintain access to original wording and classification limitations.
-- Keep unresolved cases visible.
-- Avoid presenting engagement counts as measures of public support.
+A model can classify more individual comments correctly while still introducing systematic errors into the estimated distribution.
 
-Off-Thread does not determine which political or social position a person should hold.
+We therefore plan to evaluate both individual predictions and aggregate outcomes.
 
-Its purpose is to help readers examine the information behind their own conclusions.
+### Proposed AI pipeline
 
----
+```mermaid
+flowchart TD
+    A["Authorized discussion sample"] --> B["Privacy filtering and normalization"]
+    B --> C["Analysis eligibility"]
+    C -->|Eligible| D["Proposition extraction"]
+    C -->|Insufficient context| E["Abstain or request context"]
+    D --> F["Claim-level interpretation"]
+    F --> G["Target-aware stance estimation"]
+    G --> H["Evidence verification"]
+    H --> I{"Supported interpretation?"}
+    I -->|Yes| J["Verified structured output"]
+    I -->|No| K["Unresolved or review"]
+    J --> L["Distribution analysis"]
+    K --> L
+    M["Reference evidence retrieval"] --> N["Comparability checks"]
+    N --> L
+    L --> O["Interactive exploration"]
+```
 
-## Research foundations
+All components in this diagram describe the planned model-assisted architecture.
 
-The project draws on research in computational social science, natural language processing, information retrieval, ranking, and behavioral evaluation.
+### Evaluation priorities
+
+| Capability | Primary evaluation |
+| :--- | :--- |
+| Analysis eligibility | Precision, recall, false acceptance rate |
+| Proposition extraction | Target agreement and semantic fidelity |
+| Stance classification | Macro-F1 and per-class recall |
+| Ambiguity handling | Risk-coverage curves |
+| Confidence estimation | Calibration error and Brier score |
+| Distribution estimation | Total variation distance and absolute share error |
+| Evidence retrieval | Recall@k and relevance |
+| Evidence verification | Unsupported attribution rate |
+| Ranking | Prefix distribution distance and perspective coverage |
+| Robustness | Negation, sarcasm, quotation, and target-switching tests |
+| Efficiency | End-to-end p50/p95 latency and cost per comment |
+| Educational impact | Change in estimation error on previously unseen discussions |
+
+### Dataset engineering
+
+Our planned evaluation dataset will preserve the information required to investigate a model's mistakes.
+
+- Original comment and surrounding context.
+- Explicit target proposition.
+- Claim-level interpretation.
+- Human-assigned stance.
+- Supporting text spans.
+- Ambiguity and disagreement annotations.
+- Source, collection method, and permitted use.
+- Annotation version and adjudication history.
+
+Evaluation splits will separate discussions and topics to reduce leakage between development and testing.
+
+Human disagreement will be recorded rather than silently discarded.
+
+### Baselines and ablations
+
+Each additional component must demonstrate a measurable benefit against a simpler alternative.
+
+| Configuration | Research question |
+| :--- | :--- |
+| Deterministic rules | What can we accomplish without model inference? |
+| Direct language-model classification | How much does contextual interpretation improve accuracy? |
+| Proposition-conditioned classification | Does explicit target definition reduce stance confusion? |
+| Context-aware classification | Does conversational context resolve ambiguous replies? |
+| Evidence retrieval | Does external evidence improve reference matching? |
+| Independent verification | Does verification reduce unsupported interpretations? |
+| Adaptive inference | Can additional computation be reserved for difficult cases? |
+
+Experiments will compare quality, coverage, latency, and cost under controlled conditions.
+
+## Beyond a Single Thread
+
+The long-term goal is to help readers distinguish among three different sources of information.
+
+| Reference | What it describes | Required context |
+| :--- | :--- | :--- |
+| Observed discussion | Comments included in the current sample | Coverage, ordering, collection method |
+| Cross-platform reference | A defined collection of comparable online discussions | Platforms, time window, topic, sampling policy |
+| Public opinion survey | Responses from a specified surveyed population | Survey organization, question wording, dates, methodology |
+
+A reference becomes useful only when the underlying questions are comparable.
+
+For example, a survey asking whether smartphones should be restricted during class cannot automatically serve as a baseline for a discussion about lunch restrictions.
+
+The planned reference system will check:
+
+- Target proposition.
+- Question wording.
+- Population and geographic scope.
+- Collection period.
+- Sampling methodology.
+- Available response categories.
+- Source provenance.
+
+When the evidence does not support a comparison, the interface will display **No comparable reference available**.
+
+Retrieval-augmented generation is being considered for locating relevant reference material. Retrieved evidence will remain subject to explicit comparability and provenance checks.
+
+## Student and Community Impact
+
+Off-Thread is designed around situations where interpreting disagreement matters.
+
+### For students
+
+Practice distinguishing visible opinions from broader conclusions. Investigate the evidence behind a claim before repeating it.
+
+### For educators
+
+Turn a classroom discussion into an interactive lesson about sampling, uncertainty, argumentation, and digital media literacy.
+
+### For student councils
+
+Identify concerns that receive limited visibility before using online feedback to inform school decisions.
+
+### For communities
+
+Explore disagreement without requiring participants to surrender their original wording or reducing every discussion to a single sentiment score.
+
+### Measuring educational impact
+
+Our next user study will evaluate whether students transfer what they learn to unfamiliar discussions.
+
+Participants will estimate opinion shares in a new discussion after completing an Off-Thread exercise. A comparison group will encounter the same source material without the distribution interface.
+
+The primary outcome will be the difference in absolute estimation error.
+
+Additional outcomes will include:
+
+- Recognition of missing information.
+- Ability to distinguish comments from population-level opinion.
+- Identification of overlooked perspectives.
+- Confidence calibration.
+- Accuracy on a subsequent unfamiliar discussion.
+
+These outcomes remain unmeasured.
+
+## Responsible Design
+
+An opinion analysis system can create new problems if it presents uncertain interpretations with excessive confidence.
+
+Off-Thread follows six operating principles.
+
+1. **Preserve the original evidence.** Readers should be able to inspect the wording behind an interpretation.
+2. **Expose uncertainty.** Missing context and unresolved classifications remain visible.
+3. **Declare the denominator.** Every percentage must identify what was counted.
+4. **Respect collection boundaries.** Use authorized, appropriately de-identified material.
+5. **Separate contributions from people.** Multiple comments may come from the same participant.
+6. **Preserve reader agency.** Alternative orderings remain inspectable alongside the original sequence.
+
+The current prototype processes prepared data locally. It does not scrape social platforms, infer private personal characteristics, or call an external language model.
+
+## Roadmap
+
+| Phase | Focus | Status |
+| :--- | :--- | :--- |
+| 01 | Interactive prediction and reveal | Local prototype |
+| 02 | Distribution visualization and source inspection | Local prototype |
+| 03 | Counterfactual ordering and exhaustive ranking evaluation | Locally evaluated |
+| 04 | Human-annotated Korean stance benchmark | Planned |
+| 05 | Claim extraction and context-aware classification | Planned |
+| 06 | Authorized cross-platform input adapters | Planned |
+| 07 | Reference retrieval and comparability verification | Planned |
+| 08 | Classroom evaluation and educational impact measurement | Planned |
+
+Development priorities are determined by demonstrated failure cases, measurable user benefit, and implementation cost.
+
+## Engineering and Reproducibility
+
+Our development workflow follows a test-driven evaluation loop informed by [Everything Claude Code](https://github.com/affaan-m/ECC).
+
+```mermaid
+flowchart TD
+    A["Define expected behavior"] --> B["Establish baseline"]
+    B --> C["Implement minimal change"]
+    C --> D["Run deterministic tests"]
+    D --> E["Evaluate quality and cost"]
+    E --> F{"Acceptance criteria met?"}
+    F -->|Yes| G["Record evidence and review"]
+    F -->|No| H["Analyze failure"]
+    H --> I["Add regression case"]
+    I --> C
+    G --> J["Release candidate"]
+```
+
+The local evaluation package includes:
+
+- Deterministic test cases.
+- Synthetic discussion fixtures.
+- Automated interaction checks.
+- Complete category-permutation enumeration.
+- Exhaustive composition evaluation.
+- Counterexamples and failure analysis.
+
+Future model evaluations will record model versions, prompt versions, dataset revisions, evaluation settings, and computational budgets alongside their results.
+
+## Research Foundations
+
+Off-Thread draws on research in stance detection, ranking, behavioral evaluation, and evidence-grounded language processing.
 
 | Research | Relevance |
-|---|---|
-| [SemEval-2016: Detecting Stance in Tweets](https://aclanthology.org/S16-1003/) | Target-aware stance classification |
-| [Fairness of Exposure in Rankings](https://arxiv.org/abs/1802.07281) | Exposure and ranking |
-| [Comment Ranking Diversification in Forum Discussions](https://arxiv.org/abs/2002.12457) | Diversity in comment presentation |
-| [Quantitative Argument Summarization](https://aclanthology.org/2020.emnlp-main.3/) | Argument representation |
-| [Beyond Accuracy: Behavioral Testing of NLP Models](https://arxiv.org/abs/2005.04118) | Behavioral evaluation |
-| [Prediction-Powered Inference](https://arxiv.org/abs/2301.09633) | Statistical inference with machine predictions |
+| :--- | :--- |
+| [SemEval-2016 Task 6 — Detecting Stance in Tweets](https://aclanthology.org/S16-1003/) | Target-specific opinion classification |
+| [Comment Ranking Diversification in Forum Discussions](https://arxiv.org/abs/2002.12457) | Perspective exposure and comment ordering |
+| [Beyond Accuracy — Behavioral Testing of NLP Models with CheckList](https://arxiv.org/abs/2005.04118) | Behavioral regression testing and linguistic robustness |
+| [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) | Planned retrieval of external reference evidence |
+| [Making Language Models Better Reasoners with Step-Aware Verifier](https://arxiv.org/abs/2206.02336) | Research direction for intermediate verification |
 
-These references inform the project's design and research agenda. Their inclusion does not imply that all methods have been implemented or that their reported results transfer to Off-Thread.
+These works inform the design and evaluation strategy. Their published performance does not transfer automatically to Off-Thread.
 
----
+## AI Usage Disclosure
 
-## Engineering and AI disclosure
+ChatGPT and Codex assisted the team with research synthesis, architecture exploration, implementation, synthetic examples, evaluation scripts, and documentation.
 
-Off-Thread is being developed by a student team participating in COSMO HACKS 2026.
+The current runtime uses deterministic JavaScript logic. Its ranking benchmarks do not require language-model inference.
 
-ChatGPT and Codex have assisted with research, software development, synthetic examples, test preparation, and technical documentation.
+Model-assisted interpretation, retrieval, and verification remain future development work.
 
-The current local prototype uses rule-based computation during execution.
+## Project Information
 
-The development workflow also draws inspiration from the verification and evaluation practices documented in [ECC](https://github.com/affaan-m/ECC).
-
-AI-assisted development and runtime AI capabilities are documented separately.
-
----
-
-## License
-
-A project license has not yet been declared.
-
-Third-party research, software, models, and datasets remain subject to their respective licenses and usage conditions.
+| | |
+| :--- | :--- |
+| **Project** | Off-Thread |
+| **Hackathon** | [COSMO HACKS 2026](https://cosmohacks.devpost.com/) |
+| **Theme** | Tech for Student & Community Life |
+| **Focus** | Media literacy, computational social science, responsible AI |
+| **Prototype language** | Korean |
+| **Documentation** | English |
+| **Development status** | Active development |
+| **License** | To be determined |
 
 ---
 
-**Off-Thread**
+## Before you scroll away
 
-Read three comments. Predict the rest.
+Imagine reading the same twelve comments in two different orders.
+
+In one version, everyone appears to agree.
+
+In the other, you encounter a concern that makes you reconsider the question.
+
+The discussion has not changed. Your understanding of it has.
+
+**Off-Thread makes that difference visible.**
