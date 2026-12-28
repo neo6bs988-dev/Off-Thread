@@ -2,19 +2,17 @@
 
 **Read three comments. Predict the rest.**
 
-Off-Thread is an interactive media literacy tool that helps students understand how the order of online comments shapes their perception of public opinion.
+Three students support a school policy. The fourth raises an objection. If you stopped scrolling at three, what would you think the school wanted?
 
-Estimate what a discussion looks like. Reveal its underlying distribution. Discover which perspectives you would have encountered if the same comments had appeared in a different order.
+Off-Thread lets students test that inference. We hold the comments and their labels fixed, change the order, and measure which perspectives a reader encounters before leaving.
 
 **Built for [COSMO HACKS 2026](https://cosmohacks.devpost.com/) · Tech for Student & Community Life**
 
-[The Experience](#the-experience) · [How It Works](#how-it-works) · [Architecture](#architecture) · [Benchmarks](#benchmarks) · [Roadmap](#roadmap) · [Research](#research-foundations)
+[Try the exercise](#the-experience) · [Run the demos](#run-the-demos) · [Architecture](#architecture) · [Benchmarks](#benchmarks) · [Reproduce](#reproduce) · [Contributor guide](#engineering-and-reproducibility)
 
----
-
-> **Project status — Local prototype**
+> **Development snapshot · [a332cdd](https://github.com/neo6bs988-dev/Off-Thread/tree/a332cddb615f49f5b75fd79658be7e71a7e08bd0)**
 >
-> The current prototype supports Korean-language examples, local processing, interactive distribution exploration, and deterministic comment reordering. The results below come from our local implementation. Source code and reproducible evaluation artifacts are pending publication in this repository.
+> Three capture extensions are public. The Korean analysis app runs as a separate local prototype. The exercise below works inside GitHub, and the embedded experiment runs with Python alone. The public extensions do not yet feed a shared analysis screen.
 
 ## The Problem
 
@@ -87,7 +85,27 @@ In an alternative order, that comment appears second.
 
 Every comment remains intact. Every participant retains their original words. Yet a reader who stops after three comments now encounters a meaningful reason to disagree.
 
-That difference is the starting point for Off-Thread.
+| Reading order | First three IDs | Support visible | Distance from all 12 |
+|---|---|---:|---:|
+| Original | 01 → 02 → 03 | 3 of 3 | 50% |
+| Replay | 01 → 04 → 02 | 2 of 3 | 25% |
+
+The complete distribution stays exactly the same. The distance measures what the ordering exposed. Your prediction error measures what you inferred.
+
+```mermaid
+flowchart TD
+    A["Read three comments"] --> B["Commit a prediction"]
+    B --> C["Reveal the observed sample"]
+    C --> D["Check the estimate against the count"]
+    C --> E["Compare two orders at the same depth"]
+    E --> F{"Which order is closer?"}
+    F -->|Replay| G["Show the improvement"]
+    F -->|Original or tie| H["Show the exception"]
+    G --> I["Inspect comments or restore the original"]
+    H --> I
+    I --> J["Change reading depth"]
+    J --> E
+```
 
 ### The interaction loop
 
@@ -118,6 +136,38 @@ Off-Thread organizes these questions around five design principles.
 | **Counterfactual interaction** | Let readers experience how alternative rankings change the perspectives they encounter. |
 
 The most important comparison happens between what a reader initially believed and what the available evidence supports.
+
+## Run the demos
+
+This repository contains three standalone Chrome extensions. Each has its own local viewer and JSON export. Choose one to inspect how a discussion is captured.
+
+| Public source | What to inspect |
+|---|---|
+| [Instagram](./instagram-capture-demo/) | Post context, carousel slides and captured comments |
+| [Reddit](./reddit-capture-demo/) | Nested replies, parent identifiers and thread depth |
+| [YouTube](./youtube-capture-demo/) | Video context, timestamped transcripts and comments |
+
+1. Download or clone this repository and open `chrome://extensions` in Chrome.
+2. Enable **Developer mode**, choose **Load unpacked**, then select one of the three folders above containing `manifest.json`.
+3. On the matching platform, choose content you have permission to use. Open the extension and follow its capture instructions.
+4. Inspect the saved session in its viewer. Review the JSON and screenshots for personal information before sharing anything.
+
+The extensions use local IndexedDB. Captured records may cover only part of a thread. Platform pages still make network requests. A local export can contain identifying details.
+
+<details>
+<summary>Run the extension unit tests</summary>
+
+From the repository root, use a Node.js version with the built-in test runner. Each command checks extraction helpers and schema handling for one extension.
+
+```sh
+node --test instagram-capture-demo/tests/extractor-utils.test.js instagram-capture-demo/tests/schema.test.js
+node --test reddit-capture-demo/tests/extractor-utils.test.js reddit-capture-demo/tests/schema.test.js
+node --test youtube-capture-demo/tests/extractor-utils.test.js youtube-capture-demo/tests/schema.test.js
+```
+
+Live platform behavior and the full student interaction require separate browser checks.
+
+</details>
 
 ## How It Works
 
@@ -182,7 +232,7 @@ The system uses **Total Variation Distance (TVD)** as its primary distributional
 TVD(P_k, P_N) = 0.5 × Σ |P_k(c) − P_N(c)|
 ```
 
-Where:
+The symbols below define the calculation.
 
 | Symbol | Definition |
 | :--- | :--- |
@@ -202,7 +252,7 @@ C = {support, oppose, neutral, unresolved}
 TVD ranges from 0 to 1 and can also be expressed as a percentage.
 
 - **0%:** The visible comments and the complete observed sample have identical category proportions.
-- **100%:** The two distributions have completely disjoint category support.
+- **Upper bound:** A prefix of its own sample has TVD at most (N − k) / N. A nonempty prefix always shares some mass with the full sample.
 - **Higher values:** Greater distributional discrepancy between the visible prefix and the complete observed sample.
 
 This measurement makes the effect of reading depth directly inspectable.
@@ -227,7 +277,7 @@ The next category is selected according to:
 Next category = argmax Deficit(c, k)
 ```
 
-Where:
+The notation is defined below.
 
 | Symbol | Definition |
 | :--- | :--- |
@@ -252,6 +302,35 @@ The alternative ordering is an educational counterfactual, not a claim that the 
 
 ## Architecture
 
+### From capture to analysis
+
+The diagram below separates the capture code from the local analysis prototype. The dashed connection is the proposed importer.
+
+```mermaid
+flowchart TD
+    subgraph Capture["Public Chrome extensions"]
+        I["Instagram"] --> V["Per-extension IndexedDB and viewer"]
+        R["Reddit"] --> V
+        Y["YouTube"] --> V
+        V --> J["Platform-specific JSON"]
+    end
+    J -.-> P["Proposed import: validate, minimize and preserve context"]
+    P -.-> S["Prepared discussion sample"]
+    subgraph Analysis["Local prototype described by the team"]
+        S --> T["Define the proposition"]
+        T --> C["Assign one stance per comment"]
+        C --> D["Count all four categories"]
+        D --> O["Original order"]
+        D --> G["Greedy replay"]
+        O --> M["Measure both at depth k"]
+        G --> M
+    end
+```
+
+The proposed importer preserves the original position, stable comment ID, parent ID, source, capture time and available context. It records missing replies and partial coverage. A replay must preserve the same comments, labels and totals, with a way back to source order.
+
+### Interpretation and measurement
+
 The system separates language interpretation, statistical measurement, ranking, and presentation so that each component can be evaluated independently.
 
 ```mermaid
@@ -273,6 +352,8 @@ flowchart TD
 ```
 
 ### Current implementation
+
+This table describes the team-reported local analysis prototype. The public capture extensions have a separate runtime and test surface.
 
 | Component | Implementation |
 | :--- | :--- |
@@ -299,7 +380,7 @@ With a fixed number of categories, the ranking procedure requires a constant num
 | Alternative ordering with four fixed categories | `O(N)` |
 | Storage | `O(N + C)` |
 
-Where:
+The notation is defined below.
 
 - `N` is the number of comments.
 - `C` is the number of classification categories.
@@ -307,6 +388,37 @@ Where:
 The linear-time bound assumes constant-time access to the next comment within each category.
 
 The ranking procedure requires access to the complete observed sample before constructing its alternative sequence.
+
+### Proposed interchange contract
+
+The three extensions export platform-specific records. This proposed importer record is a synthetic example. Keep raw captures separate from reviewed fixtures.
+
+```json
+{
+  "schema_version": "proposal-1",
+  "discussion_id": "lunch-01",
+  "source": "synthetic",
+  "coverage": "complete_fixture",
+  "target": "Ban smartphone use during lunch",
+  "comment_id": "c04",
+  "parent_id": null,
+  "original_position": 4,
+  "text": "I oppose the ban because my family may need to reach me.",
+  "label": "oppose",
+  "evidence_span": "I oppose the ban",
+  "label_version": "fixture-1"
+}
+```
+
+| Boundary | Required behavior | Example failure |
+|---|---|---|
+| Import | Retain source order and stable IDs. Mark partial captures and missing parents. | A duplicate ID silently changes a count. |
+| Interpretation | Attach each label to one proposition. Keep evidence spans when available. | Agreement with a reply becomes support for the policy. |
+| Measurement | Use the same sample, denominator and label version for both orders. | One path drops unresolved comments. |
+| Replay | Return a permutation of IDs and preserve order within each category. | Identical text causes two IDs to merge. |
+| Presentation | Hide totals until prediction. Reset when switching threads. | A previous estimate appears in a new exercise. |
+
+Empty input should produce an empty state. Require 1 ≤ k ≤ N for measurement. With all comments unresolved, show the unresolved share and leave the classifiable support rate undefined. A one-category sample has zero TVD at every valid depth.
 
 ## Benchmarks
 
@@ -325,7 +437,7 @@ We evaluated the local prototype using deterministic synthetic experiments.
 | Optimality match rate | **98.68%** |
 | Relative mean distance reduction vs. random | **40.0%** |
 | Mean gap from depth-specific optimum | **0.035 pp** |
-| Local automated tests passed | 25 |
+| Local tests reported by the prototype team | 25 (separate from this reproduction) |
 
 These results describe ranking performance under controlled synthetic conditions, not language-model accuracy or real-world educational effectiveness.
 
@@ -364,6 +476,8 @@ We enumerated every distinct category ordering to calculate the exact expected d
 At reading depths of 3, 5, and 10, Off-Thread matched the minimum achievable distance for this example.
 
 Multiple orderings achieved the same result. At depth five alone, 8,400 distinct category orderings tied for the minimum.
+
+One category sequence consistent with the original column is `S S S O N S O U O U S S`, where S, O, N and U denote support, oppose, neutral and unresolved. This sequence reconstructs the table for testing. At depth five the prefix is (3, 1, 1, 0).
 
 ### Experiment 02 — Exhaustive Composition Benchmark
 
@@ -412,7 +526,7 @@ Each composition-depth pair received equal weight, ensuring that the benchmark w
 | Mean gap from theoretical optimum | **0.035 pp** |
 | Largest observed optimality gap | 8.33 pp |
 | Non-optimal cases | 66 |
-| Local automated tests passed | 25 |
+| Local tests reported by the prototype team | 25 (separate from this reproduction) |
 
 `pp` denotes percentage points.
 
@@ -430,6 +544,27 @@ This architecture provides three engineering advantages:
 
 The independently optimal category mix is calculated separately for each reading depth. Those individual optima may not be jointly achievable through a single ordering.
 
+### Experiment 03 — Optimize a complete reading path
+
+A depth-specific optimum may ask us to remove a comment we already showed. A reading path can only append the next comment. We tested a dynamic programming (DP) candidate that respects this constraint.
+
+```text
+cost(empty) = 0
+cost(x) = TVD(x, full) + min over i with x[i] > 0 of cost(x - unit_i)
+```
+
+Here x is a vector of visible counts. Each predecessor removes one item. Store the minimizing predecessor, then trace backward from the full sample to recover a single order. State count grows as the product of (category count + 1) across categories.
+
+| Method | Mean TVD | Matches to the depth-specific minimum |
+|---|---:|---:|
+| Greedy | 12.2729% | 4,939 / 5,005 |
+| Experimental DP | 12.2491% | 4,969 / 5,005 |
+| Depth-specific lower bound | 12.2377% | By construction |
+
+With the tie rules in the script, DP improved 30 comparisons, tied 4,975 and worsened zero. The mean gain was **0.024 percentage points**. Other grids and tie choices can trade improvements at one depth for losses at another.
+
+**Engineering decision.** Keep greedy as the interactive baseline. Use DP for small-instance comparisons until latency, memory and first-screen benefits justify a change. The proposed depth slider should let a student find the first point at which two orders differ.
+
 ### Where the algorithm fails
 
 In a separate eight-comment counterexample, the original ordering performs better.
@@ -438,6 +573,8 @@ In a separate eight-comment counterexample, the original ordering performs bette
 | :--- | ---: |
 | Original order | **12.5%** |
 | Off-Thread | 17.5% |
+
+For a reproducible example, take totals (1, 1, 3, 3). A possible original prefix has counts (1, 0, 2, 2). Greedy gives (1, 1, 2, 1) using the category order in the script. The second prefix overexposes both small categories at depth five.
 
 The greedy algorithm makes a locally informed choice at each position. A decision that improves one prefix can reduce the quality of a later prefix.
 
@@ -458,7 +595,84 @@ They do not establish:
 
 The 5,005 comparisons are mathematical test conditions derived from twelve-comment compositions. They are not 5,005 independently observed conversations.
 
-The next stage of evaluation will extend these experiments to larger discussions, human-annotated datasets, and alternative ranking baselines.
+Future evaluations should extend these experiments to larger discussions, human-annotated datasets, and alternative ranking baselines.
+
+## Reproduce
+
+<details>
+<summary><strong>Copy the complete synthetic benchmark · Python 3.10+ · standard library only</strong></summary>
+
+The script resolves greedy ties in the order support, oppose, neutral, unresolved. DP ties use the lexicographically smallest predecessor. This independent implementation checks the published aggregate results. The original browser implementation may resolve ties differently.
+
+Save the code as `benchmark.py` and run `python benchmark.py`. It runs locally with synthetic counts. The script uses integer-scaled TVD for exact comparisons and combinatorial weights for random prefixes. It imports no extension code.
+
+```python
+"""Independent synthetic check. Python 3.10+. No network or product imports."""
+from itertools import product
+from math import comb, prod, lcm
+import json
+N = 12
+# Use a common denominator for every prefix length.
+S = 2 * N * lcm(*range(1, N + 1))
+
+def tv(x, c):
+    k = sum(x)
+    return sum((abs(N * a - k * b) for a, b in zip(x, c))) * (S // (2 * N * k)) if k else 0
+
+def step(x, i, d):
+    return tuple((a + d * (i == j) for j, a in enumerate(x)))
+
+def run(c):
+    origin = (0,) * 4
+    best = [S] * (N + 1)
+    total = [0] * (N + 1)
+    dp = {origin: (0, None)}
+    for x in product(*(range(b + 1) for b in c)):
+        k = sum(x)
+        v = tv(x, c)
+        best[k] = min(best[k], v)
+        total[k] += v * prod((comb(b, a) for a, b in zip(x, c)))
+        if k:
+            cost, prev = min(((dp[y][0], y) for i, a in enumerate(x) if a for y in [step(x, i, -1)]))
+            dp[x] = (cost + v, prev)
+    # Recover the single minimum-cost path.
+    path = []
+    x = c
+    while x != origin:
+        path.append(tv(x, c))
+        x = dp[x][1]
+    path.reverse()
+    x = origin
+    # Break ties by category index.
+    greedy = []
+    for k in range(1, N + 1):
+        available = [i for i in range(4) if x[i] < c[i]]
+        # Compare N times the deficit using integers.
+        i = max(available, key=lambda j: k * c[j] - N * x[j])
+        x = step(x, i, 1)
+        greedy.append(tv(x, c))
+    assert sum(path) == dp[c][0] <= sum(greedy)
+    return [(total[k] / comb(N, k), greedy[k - 1], best[k], path[k - 1]) for k in range(1, N)]
+if __name__ == '__main__':
+    rows = [r for c in product(range(N + 1), repeat=4) if sum(c) == N for r in run(c)]
+    assert len(rows) == 5005 and all((min(g, d) >= b for _, g, b, d in rows))
+    names = ['random_pct', 'greedy_pct', 'depth_bound_pct', 'path_dp_pct']
+    out = {name: sum(col) * 100 / S / len(rows)
+           for name, col in zip(names, zip(*rows))}
+    out.update(
+        n=len(rows),
+        greedy_matches=sum(g == b for _, g, b, d in rows),
+        dp_matches=sum(d == b for _, g, b, d in rows),
+        dp_worse_depths=sum(d > g for _, g, b, d in rows),
+        dp_better_depths=sum(d < g for _, g, b, d in rows),
+        max_greedy_gap_pp=max(g - b for _, g, b, d in rows) * 100 / S,
+    )
+    print(json.dumps(out, indent=2))
+```
+
+Expected checks include `n = 5005`, `greedy_matches = 4939`, `dp_matches = 4969` and `dp_worse_depths = 0`. A mismatch should trigger an investigation of the counts, tie rules and weights. The script checks the mathematical experiment only.
+
+</details>
 
 ## AI and Evaluation Roadmap
 
@@ -525,7 +739,7 @@ Our planned evaluation dataset will preserve the information required to investi
 
 Evaluation splits will separate discussions and topics to reduce leakage between development and testing.
 
-Human disagreement will be recorded rather than silently discarded.
+Retain disagreement alongside adjudicated labels.
 
 ### Baselines and ablations
 
@@ -622,7 +836,7 @@ Off-Thread follows six operating principles.
 5. **Separate contributions from people.** Multiple comments may come from the same participant.
 6. **Preserve reader agency.** Alternative orderings remain inspectable alongside the original sequence.
 
-The current prototype processes prepared data locally. It does not scrape social platforms, infer private personal characteristics, or call an external language model.
+The local analysis app uses prepared data without an external model call. The extensions interact with live platforms. Review permission, coverage, retention and export contents separately. Treat comments as untrusted text. Keep raw screenshots, credentials and identifying details out of fixtures, logs and model prompts.
 
 ## Roadmap
 
@@ -633,7 +847,7 @@ The current prototype processes prepared data locally. It does not scrape social
 | 03 | Counterfactual ordering and exhaustive ranking evaluation | Locally evaluated |
 | 04 | Human-annotated Korean stance benchmark | Planned |
 | 05 | Claim extraction and context-aware classification | Planned |
-| 06 | Authorized cross-platform input adapters | Planned |
+| 06 | Authorized cross-platform input adapters | Three capture demos public · shared importer planned |
 | 07 | Reference retrieval and comparability verification | Planned |
 | 08 | Classroom evaluation and educational impact measurement | Planned |
 
@@ -641,32 +855,72 @@ Development priorities are determined by demonstrated failure cases, measurable 
 
 ## Engineering and Reproducibility
 
-Our development workflow follows a test-driven evaluation loop informed by [Everything Claude Code](https://github.com/affaan-m/ECC).
+### Working agreement for contributors and AI coding tools
+
+Start with the actual checkout. Read applicable AGENTS.md files, the relevant extension README, manifest, source and tests. Check the current branch, commit, working tree and CI before planning changes. Treat this document as a map of intent. When an implementation differs, report the discrepancy with a path and a way to reproduce it.
+
+**First integration milestone.** Given one reviewed synthetic export per platform, produce a common sample, make a prediction, reveal the observed counts, compare two orders and restore the exact original IDs. Keep this path runnable without platform credentials or model inference.
+
+| If changing | Inspect first | Prove before review |
+|---|---|---|
+| Capture | Platform manifest, content scripts and background worker | Correct target, incomplete coverage handling and no unintended collection |
+| Export | Shared schema, storage, viewer and tests | Duplicate IDs rejected, distinct identical texts retained, sensitive fields reviewed |
+| Labels | Target, parent context, evidence and label version | Ambiguity preserved, abstention recorded separately, downstream distribution recalculated |
+| Ranking | Fixed fixture, tie rules, category queues and original order | Permutation, within-category stability, deterministic output and zero terminal TVD |
+| UI | Prediction, reveal, depth control and reset | No early answer leak, keyboard access, mobile layout and exact restoration |
+| Documentation | Current commit, recorded commands and generated results | Every claim has a scope and every linked path resolves |
+
+### Development and verification
+
+The proposed workflow adapts [ECC's Codex skills](https://github.com/affaan-m/ECC/tree/1ac9ecb1785281ed310d049b8561e09f8df6888e/.agents/skills) for development. The roles below are review responsibilities. The student experience does not require an agent service.
 
 ```mermaid
 flowchart TD
-    A["Define expected behavior"] --> B["Establish baseline"]
-    B --> C["Implement minimal change"]
-    C --> D["Run deterministic tests"]
-    D --> E["Evaluate quality and cost"]
-    E --> F{"Acceptance criteria met?"}
-    F -->|Yes| G["Record evidence and review"]
-    F -->|No| H["Analyze failure"]
-    H --> I["Add regression case"]
-    I --> C
-    G --> J["Release candidate"]
+    A["Lead: choose one observable student outcome"] --> B["Explorer: inspect source and affected modules"]
+    B --> C["Freeze fixtures, baseline and acceptance checks"]
+    C --> D["Implement one scoped change"]
+    D --> E["Build, lint and run regression tests"]
+    E --> F["Evaluator: check metrics and counterexamples"]
+    E --> G["Reviewer: inspect diff and privacy"]
+    F --> H["Walk through the demo on mobile and keyboard"]
+    G --> H
+    H --> I{"All required checks passed?"}
+    I -->|Yes| J["Human release decision"]
+    I -->|No| K["Save a failure case and reassess"]
+    K --> L{"Repeated failure?"}
+    L -->|No| D
+    L -->|Yes| M["Narrow scope or roll back"]
 ```
 
-The local evaluation package includes:
+Record the commit, fixture version, commands, outcomes and remaining risks. A skipped browser check remains untested. Before publishing, verify that a prediction cannot see the answer early, reset clears the previous estimate and the original comments can be recovered exactly.
 
-- Deterministic test cases.
-- Synthetic discussion fixtures.
-- Automated interaction checks.
-- Complete category-permutation enumeration.
-- Exhaustive composition evaluation.
-- Counterexamples and failure analysis.
+### Task handoff
 
-Future model evaluations will record model versions, prompt versions, dataset revisions, evaluation settings, and computational budgets alongside their results.
+```text
+Goal and observed failure
+Base commit / branch / allowed paths
+Input fixture and version / expected and forbidden behavior
+Baseline / acceptance criteria / time and cost budget
+Implementation summary / commands / actual results
+Counterexamples / checks skipped / rollback / next owner
+```
+
+Use one writer per changed area. Independent reviewers can inspect code and evaluation in parallel. When the same failure recurs twice, keep the failing fixture and reassess the design. Keep public posting, dependency installation, merges and deployment under explicit project-owner control.
+
+<details>
+<summary><strong>Evaluation plan for engineering changes</strong></summary>
+
+Use the same starting commit and comparable tasks for the baseline and candidate workflow. Freeze success criteria before editing. Keep answer keys out of agent prompts. Track first-attempt success, repeatability across trials, review corrections, elapsed time and cost. Record model and prompt versions when applicable.
+
+| Failure class | Regression check |
+|---|---|
+| A missing reply changes interpretation | Remove the parent and check that uncertainty remains visible. |
+| A model invents supporting text | Require a matching source span and a separate relevance check. |
+| The ranking score improves by dropping difficult items | Compare the complete multiset of IDs before scoring. |
+| A replay looks good only at one depth | Report all depths, the worst gap and cases where the original wins. |
+| A student can see the answer early | Inspect visible UI and accessible labels before revealing results. |
+
+</details>
 
 ## Research Foundations
 
