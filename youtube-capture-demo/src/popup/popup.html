@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Off-Thread · 유튜브 수집 데모</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="brand">
+          <img src="../../icons/icon48.png" alt="Off-Thread" class="logo" />
+          <div>
+            <h1>Off-Thread YT</h1>
+            <p>유튜브 자막 · 메타 · 댓글 수집 데모</p>
+          </div>
+        </div>
+        <span id="status-badge" class="badge">대기</span>
+      </header>
+
+      <section class="cta-card">
+        <p id="context-desc" class="context-desc">현재 탭 상태를 확인하는 중...</p>
+        <button id="btn-primary" class="btn btn-primary" type="button">
+          유튜브 영상 수집 시작
+        </button>
+        <div id="live-status" class="live-status hidden"></div>
+        <div id="error-box" class="error-box hidden"></div>
+      </section>
+
+      <section class="history">
+        <div class="history-header">
+          <h2>최근 저장된 세션</h2>
+          <button id="btn-open-viewer" class="link-btn" type="button">전체 보관함 열기</button>
+        </div>
+        <div id="session-list" class="session-list">
+          <div class="empty">불러오는 중...</div>
+        </div>
+      </section>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

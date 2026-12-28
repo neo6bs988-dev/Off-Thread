@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Off-Thread · 유튜브 수집 데모",
+  "version": "0.1.0",
+  "description": "유튜브 영상의 메타데이터, 챕터, 타임스탬프 자막(스크립트)과 댓글을 사용자 안내에 따라 수집하고 로컬에 저장하는 Off-Thread 데모 확장 프로그램입니다.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage",
+    "unlimitedStorage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Off-Thread · 유튜브 수집 데모",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "run_at": "document_idle",
+      "js": [
+        "src/shared/extractor-utils.js",
+        "src/shared/schema.js",
+        "src/content/youtube-dom.js",
+        "src/content/hud.js",
+        "src/content/main.js"
+      ]
+    }
+  ]
+}
