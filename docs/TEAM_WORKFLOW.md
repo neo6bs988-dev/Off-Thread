@@ -48,3 +48,5 @@ Start with the assigned issues. Export only simultaneous active claims into a lo
 ```
 
 From the repository root run `node tools/team-check.js ../claims.json OT-004 BASE_SHA` with the agreed full 40-character SHA. Use the branch fork point. Paths are repository-relative files or directories without trailing slashes. The checker includes committed, staged, unstaged and untracked non-ignored paths. It rejects overlapping claims, matching outcome names and self-review. It cannot detect paraphrases, missing claims or unreported work. Confirm those in review. This local check does not enforce GitHub permissions.
+
+The CLI rejects empty changes and bases outside HEAD ancestry. A stale ancestor can still pass. Confirm the fork SHA and active issues at review time. Use a trusted registry outside the PR. Review changes to the checker, contracts and workflow separately with an affected consumer. Once handles are confirmed, propose ownership for demo/engine.js (integration and ranking), demo/app.js (experience), tools/ (maintainer) and each extension (capture). No automatic reviewer assignment is active.
