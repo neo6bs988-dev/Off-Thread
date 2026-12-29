@@ -16,7 +16,7 @@ These commands cover helpers and schema behavior. For extension changes, load th
 
 ## Ranking experiment
 
-Use the standalone Python snippet in the [README](../README.md#reproduce) with Python 3.10 or later. Save it outside the checkout as benchmark.py and run `python benchmark.py`. At the documented settings, expect 5,005 comparisons, 4,939 greedy matches 4,969 DP matches and zero depths where DP is worse. Treat disagreement as a diagnosis task. This experiment does not test classification or learning.
+Run `python -B benchmarks/ranking/benchmark.py` and `python -B benchmarks/ranking/compare.py` from the root with Python 3.10+ and Node 24. The first script preserves the [README calculation](../README.md#reproduce) and additionally exposes its category choices. Keep the two definitions synchronized. The second batches all compositions into one Node invocation. It checks each ID, tie break and nonterminal TVD (absolute tolerance 1e-12) and requires zero at full depth. At the documented settings, expect 5,005 comparisons, 4,939 greedy matches 4,969 DP matches and zero depths where DP is worse. Treat disagreement as a diagnosis task. This experiment does not test classification or learning.
 
 ## Proposed acceptance examples for the analysis app
 
