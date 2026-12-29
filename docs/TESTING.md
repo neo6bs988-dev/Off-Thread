@@ -37,3 +37,13 @@ Run `node tools/integrity.js`, `node --test` and both ranking commands above. Th
 Integrity checks cover tracked paths, local Markdown links with simple heading anchors, triple-backtick fences, template field presence, JSON and declared extension entry points. They do not render Markdown or parse arbitrary YAML. The capture worker tests run when present and are required alongside the capture guard. Inspect the combined revision with PR #3 before release. Ownership tests use temporary Git fixtures. No authoritative team registry is configured.
 
 For a demo change, open demo/index.html at desktop and mobile widths. Tab into the estimate, reject blank, fractional and out-of-range values, submit 9 and confirm focus moves to the result. Check that another submission is unavailable. Use the arrow keys at the depth control. Replay, restore, reset and reload. Check focus, clipping and the accessibility tree for premature answers. Record the browser and any untested steps.
+
+## Local verification after integration
+
+Run `node tools/verify.js --full` from a clean checkout with Node 24, Git and Python 3.12. The JSON report identifies HEAD, not uncommitted edits. Check `git status --short` separately. The runner executes the existing commands with two-minute timeouts, fails on skipped Node cases and stops at the first failed step. Reproduce with the reported command. Use `node tools/verify.js --quick` for integrity and replay checks only. A successful quick run is PARTIAL. Neither command replaces browser or remote checks.
+
+Before accepting CI evidence after retargeting, compare the actual checkout commit and its tree with the intended merge. Confirm capture-context test discovery. A green run can still refer to the old base.
+
+Run `node benchmarks/ranking/performance.js` outside CI. Each size cycles through four labels with synthetic Korean text. The runner warms each operation ten times, then times fifty calls. It reports median and nearest-rank p95 in milliseconds. Conversion includes label validation. Measurement includes ID validation, aggregation, distribution, ranking and both TVD series. The total is independently timed, excluding fixture creation, browser rendering and startup. Do not sum the separate medians or infer speedups from one machine.
+
+The ordered-input regression independently recounts every prefix of all sequences through length five and bounded longer fixtures. Preserve a failing sequence and depth before investigating a mismatch. Keep the Python comparison as a separate reference.
