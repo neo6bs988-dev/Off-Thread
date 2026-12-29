@@ -4,10 +4,12 @@ Use this proposed allocation for the first integrated exercise. Confirm people, 
 
 | Task | Owner | Proposed path | Consumer | Reviewer |
 | --- | --- | --- | --- | --- |
-| OT-01 · coordinate labels and session | A | app/integration | B and D | D |
-| OT-02 · measure and rank | B | core/ranking | A | A |
-| OT-03 · normalize input | C | core/normalize | A | B |
-| OT-04 · prediction and replay | D | app/ui | Students | C |
+| OT-004 · integrate session | A | demo/engine.js | B and D | D |
+| OT-203 · verify ranking | B | demo/engine.test.js | A | A |
+| OT-101 · normalize input | C | core/normalize | A | B |
+| OT-302 · prediction and replay | D | demo/app.js, demo/index.html, demo/style.css | Students | C |
+
+The older OT-01 through OT-04 tags are retired. Use the three-digit work item IDs above. A and B must coordinate any implementation change to the shared engine. Keep one writer until the handoff.
 
 ## Before writing
 
@@ -36,3 +38,13 @@ If main breaks, pause dependent merges, identify the last passing commit, isolat
 ## Merge order
 
 Before parallel work, A and C agree on the fixture and B independently checks the answers. D can build against the restricted preview in the contract. Merge the reviewed fixture first, then normalization and ranking, then session wiring and UI. Recheck overlapping paths against current main before each merge. A reviewer other than the author must reproduce the [walkthrough](FIRST_INTEGRATION.md) on the combined revision before closing the milestone.
+
+## Local ownership check
+
+Start with the assigned issues. Export only simultaneous active claims into a local JSON array outside the checkout. Replace role letters with confirmed handles. This is an example for a single integration branch.
+
+```json
+[{"id":"OT-004","owner":"A","reviewer":"D","outcome":"offline replay","paths":["demo","tools","docs/TEAM_WORKFLOW.md","docs/DEMO.md","docs/README.md"]}]
+```
+
+From the repository root run `node tools/team-check.js ../claims.json OT-004 BASE_SHA` with the agreed full 40-character SHA. Use the branch fork point. Paths are repository-relative files or directories without trailing slashes. The checker includes committed, staged, unstaged and untracked non-ignored paths. It rejects overlapping claims, matching outcome names and self-review. It cannot detect paraphrases, missing claims or unreported work. Confirm those in review. This local check does not enforce GitHub permissions.
