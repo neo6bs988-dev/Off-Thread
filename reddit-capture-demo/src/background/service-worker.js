@@ -12,31 +12,41 @@ function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-function enqueueCapture(windowId) {
+async function captureForSender(tab) {
+  if (!Number.isInteger(tab.id) || tab.id < 0 ||
+      !Number.isInteger(tab.windowId) || tab.windowId < 0) {
+    throw new Error('Missing capture context');
+  }
+  async function verifyActiveTab() {
+    const [current] = await chrome.tabs.query({active: true, windowId: tab.windowId});
+    if (!current || current.id !== tab.id || current.url !== tab.url || current.pendingUrl) {
+      throw new Error('Capture context changed. Please retry.');
+    }
+  }
+  await verifyActiveTab();
+  const dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, {
+    format: 'jpeg',
+    quality: 80
+  });
+  lastCaptureAt = Date.now();
+  await verifyActiveTab();
+  return dataUrl;
+}
+
+function enqueueCapture(tab) {
   const run = async () => {
     const now = Date.now();
     const waitMs = Math.max(0, MIN_CAPTURE_GAP_MS - (now - lastCaptureAt));
     if (waitMs > 0) {
       await delay(waitMs);
     }
-    const targetWindowId = typeof windowId === 'number' ? windowId : null;
     try {
-      const dataUrl = await chrome.tabs.captureVisibleTab(targetWindowId, {
-        format: 'jpeg',
-        quality: 80
-      });
-      lastCaptureAt = Date.now();
-      return dataUrl;
+      return await captureForSender(tab);
     } catch (err) {
       const msg = err && err.message ? err.message : String(err);
       if (/MAX_CAPTURE_VISIBLE_TAB_CALLS_PER_SECOND/i.test(msg)) {
         await delay(550);
-        const dataUrl = await chrome.tabs.captureVisibleTab(targetWindowId, {
-          format: 'jpeg',
-          quality: 80
-        });
-        lastCaptureAt = Date.now();
-        return dataUrl;
+        return captureForSender(tab);
       }
       throw err;
     }
@@ -58,8 +68,7 @@ async function handleMessage(message, sender) {
       if (!/^https:\/\/(www\.|old\.|new\.)?reddit\.com\//i.test(senderUrl)) {
         return { ok: false, error: '레딧 탭에서만 캡처할 수 있습니다.' };
       }
-      const windowId = sender && sender.tab ? sender.tab.windowId : message.windowId;
-      const dataUrl = await enqueueCapture(windowId);
+      const dataUrl = await enqueueCapture(sender.tab);
       return { ok: true, dataUrl };
     }
 
