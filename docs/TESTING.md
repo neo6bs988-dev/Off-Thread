@@ -16,7 +16,7 @@ These commands cover helpers and schema behavior. For extension changes, load th
 
 ## Ranking experiment
 
-Use the standalone Python snippet in the [README](../README.md#reproduce) with Python 3.10 or later. Save it outside the checkout as benchmark.py and run `python benchmark.py`. At the documented settings, expect 5,005 comparisons, 4,939 greedy matches 4,969 DP matches and zero depths where DP is worse. Treat disagreement as a diagnosis task. This experiment does not test classification or learning.
+Run `python -B benchmarks/ranking/benchmark.py` and `python -B benchmarks/ranking/compare.py` from the root with Python 3.10+ and Node 24. The first script preserves the [README calculation](../README.md#reproduce) and additionally exposes its category choices. Keep the two definitions synchronized. The second batches all compositions into one Node invocation. It checks each ID, tie break and nonterminal TVD (absolute tolerance 1e-12) and requires zero at full depth. At the documented settings, expect 5,005 comparisons, 4,939 greedy matches 4,969 DP matches and zero depths where DP is worse. Treat disagreement as a diagnosis task. This experiment does not test classification or learning.
 
 ## Proposed acceptance examples for the analysis app
 
@@ -29,3 +29,11 @@ Use the category order support, oppose, neutral, unresolved.
 - Check prediction before reveal, reset, keyboard controls and mobile layout in a real browser when the app is available.
 
 For documentation-only changes, check paths, links, template metadata and diff whitespace. Record which checks were actually run.
+
+## Continuous verification
+
+Run `node tools/integrity.js`, `node --test` and both ranking commands above. The workflow checks PRs against every base and pushes to main. The single check is named **Off-Thread verification**. Review the tested merge revision after each base change. Earlier PRs do not inherit a workflow on a descendant branch.
+
+Integrity checks cover tracked paths, local Markdown links with simple heading anchors, triple-backtick fences, template field presence, JSON and declared extension entry points. They do not render Markdown or parse arbitrary YAML. The capture worker tests run when present and are required alongside the capture guard. Inspect the combined revision with PR #3 before release. Ownership tests use temporary Git fixtures. No authoritative team registry is configured.
+
+For a demo change, open demo/index.html at desktop and mobile widths. Tab into the estimate, reject blank, fractional and out-of-range values, submit 9 and confirm focus moves to the result. Check that another submission is unavailable. Use the arrow keys at the depth control. Replay, restore, reset and reload. Check focus, clipping and the accessibility tree for premature answers. Record the browser and any untested steps.

@@ -59,3 +59,21 @@ test('original order can win', () => {
   const r = measure(input([1,0,null,0,null,-1,0,null]));
   assert.ok(r.originalTvd[4] < r.greedyTvd[4]);
 });
+
+test('conversion preserves source text, leading zeros and unresolved labels', () => {
+  const b = batch();
+  b.comments = ['support','oppose','neutral','unresolved'].map((stance,i) => ({
+    ...b.comments[0], originalIndex:i, text:'  yes  ', id:'0'+i, stance,
+    uncertaintyReason:i === 3 ? 'missing context' : null
+  }));
+  const before = structuredClone(b);
+  const input = convert(b);
+  assert.deepEqual(input.items.map(row=>row.stance), [1,-1,0,null]);
+  assert.deepEqual(input.items.map(row=>row.id), ['00','01','02','03']);
+  assert.ok(input.items.every(row=>row.text === '  yes  '));
+  assert.deepEqual(measure(input).greedyIds, ['00','01','02','03']);
+  assert.deepEqual(b,before);
+  const preview = session(b).preview;
+  assert.equal(preview.items.length,3);
+  for (const item of preview.items) assert.deepEqual(Object.keys(item),['id','text']);
+});
