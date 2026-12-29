@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Off-Thread · The first three</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+<header><strong>Off–Thread</strong><span>MEDIA LAB &nbsp; / &nbsp; 01</span></header>
+<main>
+<div class="intro"><small>STUDENT COUNCIL &nbsp; / &nbsp; SYNTHETIC THREAD</small>
+<h1 id="headline">Would you call<br>this unanimous?</h1>
+<p id="target"></p></div>
+<div class="grid">
+<section><div class="row"><h2 id="order">First impressions</h2><span id="progress"></span></div>
+<ol id="comments"></ol></section>
+<aside>
+<form id="prediction">
+<small>01 &nbsp; / &nbsp; PREDICT</small>
+<h2>How many of the 12 comments support the ban?</h2>
+<label for="guess">Your estimate · 0 to 12</label>
+<input id="guess" type="number" min="0" max="12" required autocomplete="off" placeholder="?">
+<button>Reveal the thread →</button>
+<p>Read the first three before you decide. Your estimate stays on this device.</p>
+</form>
+<section id="results" hidden>
+<small>02 &nbsp; / &nbsp; REVEAL & REPLAY</small>
+<h2 id="score" tabindex="-1"></h2>
+<div id="bars"></div>
+<p id="rates"></p>
+<label for="depth">Reading depth</label>
+<input id="depth" type="range" min="1" max="12" value="3">
+<div id="metric" role="status"></div>
+<p>Distance compares the visible mix with all 12 comments. Lower means closer.</p>
+<button id="toggle">Replay order</button>
+<button id="reset">Start over</button>
+<p>Which comment changed your impression? Can the same group look divided and unanimous at different depths?</p>
+</section>
+</aside></div>
+<footer>Hand-labelled example · These comments cannot represent all students. No account, tracking or live data.</footer>
+</main>
+</html>

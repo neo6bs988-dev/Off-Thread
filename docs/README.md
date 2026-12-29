@@ -1,6 +1,6 @@
 # Off-Thread engineering handbook
 
-Start with the [student exercise](../README.md#the-experience). The first team milestone is a reproducible prediction and replay on one synthetic thread.
+Open the [offline demo guide](DEMO.md) for the local exercise. Start with the [student exercise](../README.md#the-experience). The first team milestone is a reproducible prediction and replay on one synthetic thread.
 
 | Question | Source |
 | --- | --- |
