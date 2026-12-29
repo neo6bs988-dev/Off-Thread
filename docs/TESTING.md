@@ -1,0 +1,31 @@
+# Verification guide
+
+Record the commit, OS, Node or Python version, command and result. Use PASS, FAIL, BLOCKED or NOT_TESTED. A skipped check cannot count as a pass.
+
+## Extension tests
+
+From the repository root with a Node.js runtime that supports node:test, run the command for each affected extension. Run all three for changes shared across platforms.
+
+```sh
+node --test instagram-capture-demo/tests/extractor-utils.test.js instagram-capture-demo/tests/schema.test.js
+node --test reddit-capture-demo/tests/extractor-utils.test.js reddit-capture-demo/tests/schema.test.js
+node --test youtube-capture-demo/tests/extractor-utils.test.js youtube-capture-demo/tests/schema.test.js
+```
+
+These commands cover helpers and schema behavior. For extension changes, load the relevant directory as an unpacked extension in a separate Chrome profile. With authorized test content, check selection, capture, local persistence, viewer and sanitized export. Check cancellation and incomplete capture. Record actual browser observations separately.
+
+## Ranking experiment
+
+Use the standalone Python snippet in the [README](../README.md#reproduce) with Python 3.10 or later. Save it outside the checkout as benchmark.py and run `python benchmark.py`. At the documented settings, expect 5,005 comparisons, 4,939 greedy matches 4,969 DP matches and zero depths where DP is worse. Treat disagreement as a diagnosis task. This experiment does not test classification or learning.
+
+## Proposed acceptance examples for the analysis app
+
+Use the category order support, oppose, neutral, unresolved.
+
+- Counts (6, 3, 1, 2) give support of 6/12 overall and 6/10 among classifiable comments. The unresolved range is 6/12 to 8/12.
+- Three supporting comments yield 50% TVD. Two supporting and one opposing yield 25%. At full depth TVD is zero.
+- With totals (1, 1, 3, 3), a prefix (1, 0, 2, 2) beats (1, 1, 2, 1) at depth five. Keep original-order wins visible.
+- Check empty input, unresolved-only input, duplicate IDs, missing parents, repeated text, original order restoration and deterministic ties.
+- Check prediction before reveal, reset, keyboard controls and mobile layout in a real browser when the app is available.
+
+For documentation-only changes, check paths, links, template metadata and diff whitespace. Record which checks were actually run.
