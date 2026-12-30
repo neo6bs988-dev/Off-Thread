@@ -51,3 +51,50 @@ normalization owners. Keep model predictions separate from reviewed labels.
   model accuracy, population representativeness or behavioral effect.
 
 Run `node --test core/analysis/sensitivity.test.js` for the independent recount.
+
+
+## One-shot review (experimental)
+
+```js
+const {review} = require('./core/analysis/review');
+const input = {target:'t',revision:'r1',y:[1,-1,null]};
+const predictions = {target:'t',revision:'r1',source:'synthetic',entries:[
+  {index:0,p:[.8,.1,.1]}, {index:1,p:[.4,.5,.1]}
+]};
+const plan = review(input,predictions,{metric:'original',policy:'impact',k:1,budget:1});
+```
+
+Use a trusted snapshot of a single discussion. Bind revision to discussion, order,
+labels and annotation version upstream. Matching opaque strings (1–128 UTF-16 units)
+check consistency only. Use plain parsed data, cap bytes before parsing and retain
+model version and calibration records separately. Never pass raw comments.
+Each resolved index needs exactly one vector [support, oppose, neutral] with finite
+entries in [0,1] summing to 1 within 1e-9. No renormalization. Source is synthetic,
+model or human. Null indicates insufficient evidence and stays fixed in denominators.
+Exclude it from entries. Reject missing inference or handle abstention upstream.
+Invalid requests throw TypeError or RangeError.
+
+Specify supportAll, original, frozen or improvement as above. The latter two
+require order, held fixed. Choose observed, random (uint32 seed), uncertain
+(lowest current probability), sensitive (largest possible absolute change)
+or impact. Budget 0–10000 returns at most that many resolved rows. For each
+index and label, current is the supplied probability of that label. For transitions
+d = new metric minus baseline, maximum = max |d|, signed = sum p*d and
+impact = sum p*|d| in metric units. Rank starts at 1. Impact sorts descending,
+ties by source index. No rescoring after selection or annotation writes.
+Time O(NC + N log N), memory O(NC + B), C=4. No model calls.
+
+Support impact equals probability of crossing the support boundary divided by N.
+For binary flips this duplicates uncertainty ordering. For original TVD the same
+class and prefix membership give identical transition profiles. Equal vectors
+then tie. Full depth gives zero TVD impact. Position can matter at short depths.
+Expected magnitude does not guarantee error reduction. Opposing errors can
+cancel and fixing one alone can increase error.
+
+Run `node core/analysis/challenge.js` for synthetic v1. Twelve equally weighted
+cases, original TVD, budgets 1 and 2, perfect simulated corrections. Random
+uses Fisher-Yates with LCG seeds 1–32 per case. Worst is over individual runs.
+Yield counts wrong labels selected per review. Gain is initial absolute error
+minus residual. impactWTL compares impact with each row by case mean (1e-12 ties).
+The short-prefix binary cases favor early review. No calibration or population
+claim. Keep future held-out discussions separate from these synthetic fixtures.
