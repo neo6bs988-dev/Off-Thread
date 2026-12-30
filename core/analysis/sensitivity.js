@@ -65,6 +65,15 @@ function summary(base,denominator) {
 }
 
 function analyze(y,k,policy,order) {
+  return evaluate(y,k,policy,order);
+}
+
+// Internal resolved-only bridge. Columns follow support, oppose, neutral.
+function transitions(y,k,metric,order) {
+  return evaluate(y,k,'resolved',order,metric);
+}
+
+function evaluate(y,k,policy,order,metric) {
   if (!Array.isArray(y)) throw new TypeError('Expected stance array');
   const n = y.length, count = validate(n,k,policy);
   const labels = Array.from({length:n},(_,i)=>{
@@ -85,6 +94,8 @@ function analyze(y,k,policy,order) {
     metrics.frozen = alternative.result;
     metrics.improvement = gain.result;
   }
+  if (metric!==undefined && !Object.hasOwn(metrics,metric)) throw new TypeError('Unavailable metric');
+  const changes = metric===undefined ? null : new Float64Array(n*count);
   let evaluated = 0;
   labels.forEach((a,i)=>{
     if (a>=count) return;
@@ -92,15 +103,23 @@ function analyze(y,k,policy,order) {
       if (a===b) continue;
       evaluated++;
       const d = original.delta(i,a,b);
-      support.record(Number(b===0)-Number(a===0),i,a,b);
+      const change = Number(b===0)-Number(a===0);
+      if (changes) {
+        if (metric==='supportAll') changes[i*count+b] = change/n;
+        if (metric==='original') changes[i*count+b] = d/scale;
+      }
+      support.record(change,i,a,b);
       exposure.record(d,i,a,b);
       if (frozen) {
         const f = frozen.delta(i,a,b);
+        if (metric==='frozen') changes[i*count+b] = f/scale;
+        if (metric==='improvement') changes[i*count+b] = (d-f)/scale;
         alternative.record(f,i,a,b);
         gain.record(d-f,i,a,b);
       }
     }
   });
+  if (changes) return changes;
   return {simulation:true,exact:true,n,k,policy,evaluated,metrics};
 }
 
@@ -122,4 +141,4 @@ function analyzeReplay(input,k,policy) {
   return analyze(input.items.map(row=>row.stance),k,policy,greedyIds.map(id=>positions.get(id)));
 }
 
-module.exports = {analyze,analyzeReplay};
+module.exports = {analyze,analyzeReplay,transitions};
