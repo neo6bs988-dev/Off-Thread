@@ -54,7 +54,13 @@ for f in fs:
         if I.PRIV.search(t):drop['개인의 병·피해 이야기']+=1;continue
         R.append((r,t,B))
 key=lambda t:re.sub(r'\W','',t.lower());C=collections.Counter(key(t) for _,t,_ in R)
-R.sort(key=lambda z:z[0]['created']);X={};M={}
+OLD={}  # 이미 준 글 번호는 다시 만들어도 그대로 쓰고, 새 글은 그 뒤 번호를 준다
+if os.path.exists(OUT+f'원글번호_{fn}.csv'):
+    OLD={r['url']:int(r['post_id']) for r in csv.DictReader(open(OUT+f'원글번호_{fn}.csv'))}
+NEXT=max(OLD.values(),default=d.base)
+for r,_,_ in R:
+    if r['created'][:10]>r['collected'][:10]:r['created']=r['collected']  # 쓴 시각이 미래로 적힌 글
+R.sort(key=lambda z:(OLD.get(z[0]['id'],1e12),z[0]['created']));X={};M={}
 U=csv.writer(open(OUT+f'원글번호_{fn}.csv','w'));U.writerow(['post_id','url'])
 for r,t,B in R:
     y=int(r['created'][:4])
@@ -62,6 +68,8 @@ for r,t,B in R:
     else:ck=r['root'];ti=clean(r['title']);kd='question' if N=='stackexchange' else 'thread'
     if ck not in X:X[ck]=d.ctx(kd,ti,None,', '.join(I.KO[k] for k in (B if N in('bluesky','nostr') else I.tag(r['title']))) or None,None if N in('bluesky','nostr') else y)
     z,tr=(t,0) if len(t)<=2500 else (t[:2500].rsplit(' ',1)[0],1);n=C[key(t)]
+    if r['id'] in OLD:d.n=OLD[r['id']]-1
+    else:d.n=NEXT;NEXT+=1
     i=d.post(context_id=X[ck],kind={'질문':'question','답변':'answer','새 글':'post','인용':'quote_post'}.get(r['kind'],'comment'),grp='미상',grp_basis='신분을 판별하지 않음',grp_confidence=None,who=None,year=y,lang=r.get('lang') or 'en',text=z,truncated=tr,same_text_count=n)
     M[r['id']]=i;M[r.get('num') or r['id']]=i;U.writerow([i,r['id']])
     for k,b in B.items():d.c.execute('insert into post_issues values(?,?,?)',(i,k,b))
