@@ -1,0 +1,131 @@
+"""커뮤니티 글을 채점한 뒤, 찬반 비율을 추정한 여론에 맞춰 '인터넷 전반' 점을 고른다. 점 하나는 실제 글 하나다.
+
+실행: find spec.json 후보.json --db 폴더  ->  opinion_points.py prompts / merge 로 채점  ->  correct 점.json spec.json 보정점.json
+코드에서: run(spec, ask, db_dir)
+형식과 한계는 CORRECTED.md 참고.
+"""
+import argparse, copy, html, json, os, random, re, sqlite3, sys
+import opinion_points as op
+
+COMMUNITY = {'블루스카이': 'b', '해커뉴스_사회이슈': 'h', '트루스소셜': 't', '노스트르': 'n'}    # 보정식이 특성을 배운 네 곳만 쓴다
+CAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'calibration', 'composition')
+
+
+def check(spec):
+    c = spec.get('correction') or {}
+    if c.get('axis') not in [a['id'] for a in spec['axes']]: raise ValueError('correction.axis가 axes에 없어요')
+    if c.get('progressive') not in ('high', 'low', 'none'): raise ValueError("correction.progressive는 high, low, none 중 하나예요")
+    return c
+
+
+def find(spec, db_dir):
+    """커뮤니티마다 같은 수만큼 무작위로 뽑는다. 봇, 링크만 옮긴 글, 되풀이된 글, 찬반 표현으로 찾은 글은 뺀다."""
+    op.check_spec(dict(spec, search=spec.get('search') or [['-']])); check(spec)
+    o = dict(dict(per_community=50, seed=1), **spec.get('options', {})); items, matched, seen = [], 0, set()
+    if not spec.get('issue') and not spec.get('search'): raise ValueError('issue나 search가 필요해요')
+    clean = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>|https?://\S+', ' ', t or ''))).strip()
+    for name in COMMUNITY:
+        path = os.path.join(db_dir, '커뮤니티_%s.db' % name)
+        if not os.path.exists(path): continue
+        c = sqlite3.connect('file:%s?mode=ro&immutable=1' % path, uri=True)
+        cols = {r[1] for r in c.execute('pragma table_info(post_meta)')}
+        q = '''select p.uid, p.text, p.year, p.lang, p.kind, p.grp, p.grp_confidence, s.name, s.url, s.license,
+          (select title from contexts x where x.context_id = p.context_id), (select target_excerpt from post_links l where l.post_id = p.id limit 1)
+          from posts p join post_meta m on m.post_id = p.id join sources s using(source_id) where p.lang = 'en' and coalesce(m.bot_label, 0) = 0
+          and coalesce(m.link_share, 0) = 0 and coalesce(m.repeat_n, 1) < 3 and length(p.text) between 40 and 900 ''' + \
+            ("and coalesce(m.stance_query, '') = '' " if 'stance_query' in cols else '')
+        if spec.get('issue'): rows = c.execute(q + "and p.id in (select post_id from post_issues where issue = ? and basis = '글') order by p.id", (spec['issue'],)).fetchall()
+        else:
+            res = [op._re(g) for g in spec['search']]
+            rows = [r for r in c.execute(q + 'order by p.id') if all(x.search(r[1]) for x in res)]
+        matched += len(rows); random.Random('%s-%s' % (o['seed'], name)).shuffle(rows); k = 0
+        for uid, text, year, lang, kind, grp, conf, sn, su, sl, title, parent in rows:
+            t = clean(text)
+            if len(t) < 30 or t.lower() in seen: continue
+            seen.add(t.lower()); k += 1
+            items.append(dict(id=uid, text=t, text_cut=False, context=clean(parent or (title if COMMUNITY[name] == 'h' else ''))[:200] or None, kind=kind, genre='커뮤니티',
+                              group=grp, group_confidence=conf, year=year, lang=lang, source=dict(file='커뮤니티_' + name, name=sn, url=su, license=sl)))
+            if k == o['per_community']: break
+    if not items: raise ValueError('찾은 글이 없어요')
+    random.Random(o['seed']).shuffle(items)              # 채점하는 쪽이 어느 커뮤니티인지 모르게 섞는다
+    return dict(spec=dict(spec, search=spec.get('search') or [['-']]), matched=matched, items=items)
+
+
+def side(p, axis):
+    v = p['scores'][axis]
+    return 0 if not v else (1 if v > 0 else -1)           # 0점과 null은 찬반을 셀 때 뺀다
+
+
+def counts(points, axis):
+    """커뮤니티별 (찬성 수, 찬반이 드러난 수)"""
+    out = {}
+    for f, c in COMMUNITY.items():
+        s = [side(p, axis) for p in points if p['source']['file'] == '커뮤니티_' + f]
+        out[c] = (s.count(1), s.count(1) + s.count(-1))
+    return out
+
+
+def estimate(cells, spec):
+    """진보·보수 비율 식으로 축의 high 쪽 비율을 추정한다. 같은 안건의 여론조사는 배우는 데서 뺀다."""
+    sys.path.insert(0, CAL)
+    import numpy as np, evaluate as e
+    m, sign = e.m, dict(high=1, low=-1, none=0)[spec['correction']['progressive']]
+    tr = [k for k in e.K if k != spec.get('issue')]; rng = np.random.default_rng(0)
+    pr = m.prior([e.PARTY[k][0] * e.SIGN[k] for k in tr if k in e.PARTY and e.SIGN[k]])
+    lc = {k: e.PARTY[k] if k in e.PARTY else m.draws(pr, e.SIGN[k], e.POLL[k], rng) for k in tr}
+    lp = m.log_prior(pr, sign); without = m.predict(lp)
+    for j, c in enumerate(e.COM):
+        if cells[c][1]: lp = lp + m.evidence(m.learn([(m.table(*e.CELL[k][j]), lc[k]) for k in tr], e.BETA[j]), m.table(*cells[c]))
+    r = m.predict(lp)
+    return dict(share=round(float(r[0]), 3), low=round(float(r[1]), 3), high=round(float(r[2]), 3), without_posts=round(float(without[0]), 3))
+
+
+def spread(pool, n, rng):
+    """커뮤니티를 돌아가며 하나씩 뽑아 n개를 채운다"""
+    by = {}
+    for p in rng.sample(pool, len(pool)): by.setdefault(p['source']['file'], []).append(p)
+    out = []
+    while len(out) < n:
+        for f in sorted(by):
+            if by[f] and len(out) < n: out.append(by[f].pop())
+    return out
+
+
+def correct(data, spec, est=None):
+    """채점된 점에서 high : low 비율이 추정값과 같아지도록 고른다. 글을 만들거나 복사하지 않는다."""
+    ax, pts = check(spec)['axis'], data['points']; cells = counts(pts, ax); est = est or estimate(cells, spec)
+    P, N, Z = ([p for p in pts if side(p, ax) == s] for s in (1, -1, 0)); q = est['share']
+    if not P or not N: raise ValueError('한쪽 의견이 0개라 비율을 맞출 수 없어요. 글을 더 모아야 해요')
+    total = min(len(P) / q, len(N) / (1 - q)); a, b = min(len(P), round(total * q)), min(len(N), round(total * (1 - q)))
+    z = round(len(Z) * (a + b) / (len(P) + len(N)))      # 가운데·알 수 없음은 추정할 수 없어 원래 비율대로 남긴다
+    rng = random.Random(spec.get('options', {}).get('seed', 1)); keep = {p['id'] for s, n in ((P, a), (N, b), (Z, z)) for p in spread(s, n, rng)}
+    out = copy.deepcopy({k: v for k, v in data.items() if k not in ('points', 'usage')}); out['points'] = [p for p in pts if p['id'] in keep]
+    sel = counts(out['points'], ax)
+    out['counts'].update(points=len(out['points']), null_by_axis={x['id']: sum(p['scores'][x['id']] is None for p in out['points']) for x in spec['axes']},
+                         by_group={g: sum(p['group'] == g for p in out['points']) for g in out['counts']['by_group']})
+    out['correction'] = dict(axis=ax, corrected_axes=[ax], uncorrected_axes=[x['id'] for x in spec['axes'] if x['id'] != ax], estimate=est, before=round(len(P) / (len(P) + len(N)), 3),
+                             after=round(a / (a + b), 3), points_before=len(pts), dropped=len(pts) - len(out['points']), counts_before=cells, counts_after=sel, few=a + b < 30)
+    out['note'] = '%s 축의 양쪽 비율만 추정한 미국 여론에 맞췄어요. 다른 축의 분포는 여론조사로 보정한 값이 아니에요.' % next(x.get('name', ax) for x in spec['axes'] if x['id'] == ax)
+    return out
+
+
+def run(spec, ask, db_dir, scored_by='AI', tries=2):
+    """찾기, 채점, 보정까지. (보정 전 점, 보정한 점)을 돌려준다."""
+    f, ans = find(spec, db_dir), {}
+    for _ in range(tries):
+        left = [i for i in range(len(f['items'])) if i not in ans]
+        for k, p in (op.score_prompts(f['spec'], [f['items'][i] for i in left]) if left else ()):
+            r = ask(p); ids = left[k:k + op.STEP]
+            for i, v in op.read_answer(r[0] if isinstance(r, tuple) else r, len(ids), spec['axes'])[0].items(): ans[ids[i]] = v
+    raw = op.export(f, ans, scored_by)
+    return raw, correct(raw, spec)
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd', required=True)
+    a = sub.add_parser('find'); a.add_argument('spec'); a.add_argument('out'); a.add_argument('--db', required=True)
+    a = sub.add_parser('correct'); a.add_argument('points'); a.add_argument('spec'); a.add_argument('out')
+    o = ap.parse_args(); s = op._load(o.spec)
+    if o.cmd == 'find': r = find(s, o.db); print('맞은 글 %d개 중 후보 %d개' % (r['matched'], len(r['items'])))
+    else: r = correct(op._load(o.points), s); print(json.dumps(r['correction'], ensure_ascii=False))
+    op._save(o.out, r)

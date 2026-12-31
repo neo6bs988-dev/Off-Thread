@@ -1,0 +1,6 @@
+{"version": "axis-points-1", "topic": "총기 규제를 더 강하게 해야 하는가? (미국)", "issue": "guns",
+ "axes": [{"id": "stance", "name": "입장", "low": "반대 (총기 규제를 강화하면 안 된다)", "high": "찬성 (총기 규제를 강화해야 한다)"},
+          {"id": "aggression", "name": "공격성", "low": "온건", "high": "공격적"},
+          {"id": "evidence", "name": "근거 수준", "low": "주장만", "high": "근거 제시"}],
+ "correction": {"axis": "stance", "progressive": "high"},
+ "options": {"per_community": 50, "seed": 1, "read_chars": 600}}
