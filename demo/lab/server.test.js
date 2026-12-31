@@ -100,3 +100,12 @@ test('each displayed edit agrees with an independent four-bucket recount',()=>{
     }
   }
 });
+
+test('synthetic assumptions are separate, cached by case and isolated from guesses',()=>{
+  const a=reveal(0,100);
+  assert.ok(a.scenarios[0].alternativeWins>a.scenarios[1].alternativeWins);
+  a.scenarios[0].tie=9;
+  for(const s of reveal(20,80,'books').scenarios) assert.ok(Math.abs(s.tie-1)<1e-10);
+  assert.deepEqual(reveal(90,10).scenarios,reveal(20,80).scenarios);
+  assert.ok(reveal(90,10).scenarios[0].tie<1);
+});

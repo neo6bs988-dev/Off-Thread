@@ -70,4 +70,4 @@ function review(input,batch,options) {
   return rows.slice(0,budget).map((row,i)=>({...row,rank:i+1}));
 }
 
-module.exports = {review};
+module.exports = {review,validateBatch};
