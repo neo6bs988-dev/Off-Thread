@@ -155,3 +155,251 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+# ============================================================
+# Off-Thread — Research, AI, Data and Security
+# ============================================================
+
+# ------------------------------------------------------------
+# Credentials and private configuration
+# ------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+!.env.template
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+credentials.json
+credentials.local.json
+service-account*.json
+client_secret*.json
+secrets.local.*
+*.secret
+
+/secrets/
+/.private/
+/.local/
+
+# ------------------------------------------------------------
+# Private observations and platform exports
+# ------------------------------------------------------------
+
+/captures/
+/exports/
+/private-data/
+/local-data/
+
+/data/raw/
+/data/private/
+/data/restricted/
+/data/personal/
+/data/exports/
+/data/captures/
+/data/unreviewed/
+
+/datasets/private/
+/datasets/raw/
+/datasets/restricted/
+/datasets/holdout-private/
+
+# Local files must use these suffixes when stored elsewhere.
+
+*.private.json
+*.private.jsonl
+*.private.csv
+*.private.ndjson
+*.private.parquet
+*.capture.json
+*.capture.jsonl
+*.raw-export.json
+*.local-export.json
+
+# Browser profiles and local session data
+
+/browser-profile/
+/browser-profiles/
+/chrome-profile/
+/playwright/.auth/
+
+cookies.txt
+cookies.json
+storageState.json
+auth-state.json
+
+# ------------------------------------------------------------
+# Python environments and caches
+# ------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+.venv/
+venv/
+env/
+ENV/
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyright/
+.hypothesis/
+.tox/
+.nox/
+
+.coverage
+.coverage.*
+htmlcov/
+
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+.ipynb_checkpoints/
+.python-version.local
+
+# ------------------------------------------------------------
+# Machine learning and model artifacts
+# ------------------------------------------------------------
+
+/models/local/
+/models/downloaded/
+/models/checkpoints/
+/checkpoints/
+/weights/
+/model-cache/
+/embedding-cache/
+/vector-store/
+/vector-index/
+
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.h5
+*.hdf5
+*.joblib
+*.pkl
+*.pickle
+
+# Generated large numerical artifacts
+
+*.local.npy
+*.local.npz
+*.local.parquet
+*.local.arrow
+*.local.feather
+
+# Experiment tracking and training outputs
+
+/wandb/
+/mlruns/
+/runs/
+/training-outputs/
+/experiment-outputs/
+/tensorboard-logs/
+/lightning_logs/
+
+# ------------------------------------------------------------
+# AI-assisted development and private agent state
+# ------------------------------------------------------------
+
+/.ai-local/
+/.agent-cache/
+/.agent-logs/
+/.agent-state/
+/.agent-memory/
+/.agent-sessions/
+/.agent-traces/
+
+.codex/history.jsonl
+.codex/auth.json
+.codex/sessions/
+.codex/log/
+
+.claude/settings.local.json
+.claude/sessions/
+.claude/worktrees/
+
+CLAUDE.local.md
+AGENTS.local.md
+
+*.prompt.private.md
+*.trace.private.json
+*.trace.private.jsonl
+
+# Keep reviewed shared instructions and skills trackable.
+# Do not ignore AGENTS.md, CLAUDE.md, .agents/ or .github/.
+
+# ------------------------------------------------------------
+# Local evaluation and performance artifacts
+# ------------------------------------------------------------
+
+/benchmarks/local-results/
+/benchmarks/private-results/
+/evaluation/local-results/
+/evaluation/private-results/
+
+/artifacts/local/
+/artifacts/private/
+/artifacts/generated/
+
+/test-results/
+/playwright-report/
+/blob-report/
+
+*.benchmark.local.json
+*.profile.local.json
+*.cpuprofile
+*.heapprofile
+
+# ------------------------------------------------------------
+# Local databases and runtime state
+# ------------------------------------------------------------
+
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+*.db-wal
+*.db-shm
+*.local.db
+
+/tmp/
+/.temp/
+/scratch/
+/.local-worktrees/
+
+# ------------------------------------------------------------
+# Operating system and editor artifacts
+# ------------------------------------------------------------
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+
+.idea/
+.vscode/*.local.json
+
+# ------------------------------------------------------------
+# Repository policy
+# ------------------------------------------------------------
+
+# Public synthetic fixtures, evaluation protocols,
+# approved benchmark summaries, dependency lockfiles,
+# source code and shared AI instructions should remain
+# reviewable and version-controlled.
+#
+# Never use broad rules such as *.json, *.csv, *.md or
+# *.py to hide potentially important project artifacts.
