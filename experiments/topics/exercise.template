@@ -1,0 +1,111 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Off-Thread · 세 댓글 뒤에</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#172d32;font:16px/1.6 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:930px;margin:auto;padding:26px 18px 60px}header,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #c9d2cf;padding-bottom:14px}header b{letter-spacing:3px;font-weight:900}h1{font-size:clamp(27px,4vw,42px);line-height:1.25;margin:12px 0 16px;letter-spacing:-1px}h2{font-size:21px;margin:5px 0 12px}small,footer{font-size:14px;color:#50676a}p{margin:6px 0 14px}button{font:inherit;font-weight:650;border:1px solid #c4d2ce;background:white;border-radius:30px;color:#134644;padding:8px 17px;cursor:pointer}button:hover{border-color:#167b69}button:disabled{opacity:.45;cursor:default}section,article,details{background:white;border-radius:18px;padding:21px;margin:12px 0;border:1px solid #e0e4de}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}article{margin:0;white-space:pre-wrap;max-height:280px;overflow:auto}article b,.tag{display:block;color:#127363;font-size:14px;font-weight:750;letter-spacing:1px;margin-bottom:10px}.tag{margin:24px 0 8px}.hero{background:#123f41;color:white;border:0;padding:26px}.hero button{background:#c5f17f;color:#153632;border:0}.hero small{color:#b5d2ce}input[type=range]{width:100%;accent-color:#bbf17e;margin:18px 0}output{font-size:34px;color:#cbf58e;font-weight:750}summary{cursor:pointer;font-weight:650}progress{width:100%;height:12px;accent-color:#188474}.hero progress{accent-color:#c5f17f}strong{color:#ae4a25}pre{font:inherit;white-space:pre-wrap;border-top:1px solid #e1e6e4;padding-top:12px}footer{margin-top:22px}#error{color:#a23e25}#term{padding:10px;font:inherit;max-width:100%}
+@media(max-width:650px){.grid{grid-template-columns:1fr}article,section,details,.hero{padding:16px}header b{font-size:14px}button{font-size:14px}}
+</style>
+<main><header><b>OFF-THREAD</b><div><button id="reset">처음부터</button> <button id="open">다른 JSON 열기</button><input hidden type=file id="file" accept=".json"></div></header>
+<div id="error" role="alert"></div><div id="app"></div>
+<footer>이 파일은 브라우저 안에서만 작동합니다. 실제 댓글이 담긴 파일은 공유하지 마세요. 분석 범위는 수집된 표본에 한정됩니다.</footer></main>
+<script>
+/*ENGINE*/
+const original=/*SAMPLE*/;
+const $=id=>document.getElementById(id), app=$('app');
+function put(parent,tag,text='',cls=''){
+ const x=document.createElement(tag);x.textContent=text;x.className=cls;parent.append(x);return x;
+}
+let sample,rows,version=0;
+function start(data){
+ rows=load(data);
+ sample=data;app.replaceChildren();$('error').textContent='';
+ put(app,'div',data.title,'tag');
+ put(app,'h1','세 댓글을 읽고, 나머지를 예상해 봐.');
+ put(app,'p',data.note);
+ const grid=put(app,'div','','grid');
+ rows.slice(0,3).forEach((r,i)=>{
+  const a=put(grid,'article');put(a,'b','0'+(i+1));a.append(r.text);
+ });
+ const box=put(app,'section','','hero');
+ let term;
+ if(data.topics)put(box,'h2',data.question);
+ else{
+  put(box,'h2','어떤 표현이 얼마나 자주 나올까?');
+  term=put(box,'input');term.id='term';term.placeholder='확인할 표현 입력';term.maxLength=60;
+  put(box,'p','정확한 문자열을 포함한 댓글을 셉니다. 같은 뜻의 다른 표현은 제외됩니다.');
+ }
+ const line=put(box,'div','','flex');
+ put(line,'span','전체 최상위 댓글 중 예상 비율');
+ const out=put(line,'output','선택 전');
+ const slider=put(box,'input');slider.type='range';slider.setAttribute('aria-label','예상 비율');slider.min=0;slider.max=100;
+ const bottom=put(box,'div','','flex');put(bottom,'small','0%　←　슬라이더를 움직여 선택　→　100%');
+ const submit=put(bottom,'button','예상 확정하고 비교하기');submit.disabled=true;
+ let guess=null;
+ function update(){
+  guess=Number(slider.value);out.textContent=guess+'%';submit.disabled=!!term&&!term.value.trim();
+ }
+ slider.oninput=update;slider.onclick=update;
+ if(term)term.oninput=()=>{submit.disabled=guess===null||!term.value.trim()};
+ submit.onclick=()=>reveal(guess,term?.value.trim());
+ window.scrollTo(0,0);
+}
+const pct=(m,n)=>+(100*m/n).toFixed(1);
+function reveal(guess,term){
+ const tags=sample.topics||[term];
+ const measures=stats(rows,tags),n=rows.length,a=measures[0];
+ const actual=pct(a.all,n),delta=+(guess-actual).toFixed(1);
+ app.replaceChildren();
+ put(app,'div',sample.title+'　/　분석 대상 '+n+'개 · 답글 '+(sample.excluded??(sample.records.length-n))+'개 제외','tag');
+ put(app,'h1',delta===0?'예상과 표본 비율이 일치했어.':'예상보다 '+Math.abs(delta)+'%p '+(delta>0?'적었어.':'많았어.'));
+ const box=put(app,'section','','hero');put(box,'h2',term||tags[0].name);
+ function bar(p,label,m,value){
+  const line=put(p,'div','','flex');put(line,'span',label);put(line,'b',m+'　'+value+'%');
+  const x=put(p,'progress');x.max=100;x.value=value;
+ }
+ bar(box,'내 예상','',guess);bar(box,'첫 세 댓글',a.first+'/3',pct(a.first,3));bar(box,'전체 표본',a.all+'/'+n,actual);
+ put(box,'small',sample.method||'문자열 포함 여부 기준 · API 반환 순서와 실제 노출 순서는 다를 수 있습니다.');
+ if(sample.overview){put(app,'h2','댓글의 분위기');put(app,'p',sample.overview)}
+ if(sample.literal){
+  const lit=stats(rows,[sample.literal])[0];
+  const extra=a.evidence.filter(r=>!r.text.includes(sample.literal));
+  const omitted=lit.evidence.filter(r=>!a.evidence.includes(r));
+  const panel=put(app,'details');put(panel,'summary','단어로만 세면 '+lit.all+'개 · 문맥으로 분류하면 '+a.all+'개');
+  for(const [title,list] of [['단어 없이도 포함',extra],['단어가 있어도 보류',omitted]]){
+   put(panel,'b',title+' '+list.length+'개');for(const r of list)put(panel,'pre','#'+r.original_position+'　'+r.text)
+  }
+ }
+ put(app,'h2',term?'판정 근거':'처음 세 댓글과 다른 이야기들');
+ put(app,'small','각 항목을 눌러 원문을 확인하세요. 한 댓글이 여러 항목에 포함될 수 있습니다.');
+ measures.forEach((m,i)=>{
+  const panel=put(app,'details'),head=put(panel,'summary',term||tags[i].name);
+  if(!m.first && m.all)put(head,'strong','　첫 3개에는 없음');
+  bar(head,'첫 3개 중 '+m.first+'개',m.all+'/'+n,pct(m.all,n));
+  for(const r of m.evidence)put(panel,'pre','#'+r.original_position+'　'+r.text);
+ });
+ const again=put(app,'section');put(again,'h2','같은 댓글을 다른 순서로 읽으면?');
+ put(again,'p','앞 절반과 뒤 절반에서 번갈아 한 개씩 꺼냅니다. 전체 구성은 그대로입니다.');
+ const run=put(again,'button','순서 바꿔 보기');
+ run.onclick=()=>{
+  run.disabled=true;
+  const alt=replay(rows);
+  for(const r of alt.slice(0,3))put(again,'pre','#'+r.original_position+'　'+r.text);
+  const b=stats(alt,tags)[0];
+  put(again,'b','첫 3개 중 '+a.first+'개 → '+b.first+'개 · 전체 '+b.all+'/'+n+'개 유지');
+ };
+ const all=put(app,'details');put(all,'summary','전체 원문 검토 · '+n+'개');
+ for(const r of rows)put(all,'pre','#'+r.original_position+'　'+r.text);
+ window.scrollTo(0,0);
+}
+$('reset').onclick=()=>{version++;start(original)};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ e.target.value='';const v=++version;app.replaceChildren();
+ try{
+  const d=JSON.parse(await f.text());if(v!==version)return;
+  start({records:d.records,title:'내 표본 · 표현 찾기',note:'수집 순서 기준입니다. 다른 파일에서는 직접 선택한 표현만 비교합니다.'});
+ }catch{if(v===version)$('error').textContent='최상위 댓글 4개 이상인 단일 수집 파일을 확인하세요.'}
+};
+start(original);
+</script></html>

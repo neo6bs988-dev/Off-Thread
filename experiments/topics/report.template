@@ -1,0 +1,59 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'">
+<title>Off-Thread · 논점 비교</title>
+<style>
+body{margin:30px auto;padding:0 18px;max-width:940px;font:16px/1.6 system-ui;background:#eef3f6;color:#193142;overflow-wrap:anywhere}
+header{letter-spacing:2px;font-weight:750;color:#167367}h1{margin:10px 0;font-size:clamp(24px,4vw,36px)}
+section,details{background:white;border-radius:16px;padding:18px;margin:12px 0}summary{cursor:pointer}
+select,button{padding:10px;border-radius:8px;background:#174764;color:white;font:inherit;border:0;cursor:pointer}
+small,p{color:#43596c}b{color:#a44412}article{display:grid;grid-template-columns:100px 1fr 118px;gap:10px;align-items:center;font-size:14px}
+progress{width:100%;height:17px;accent-color:#19796f}article+article progress{accent-color:#34568a}
+pre{white-space:pre-wrap;font:inherit;border-top:1px solid #d4dde5;padding-top:10px}
+</style>
+<header>OFF-THREAD　/　TOPICS 05</header><h1>처음 읽은 댓글과 전체 표본 비교</h1>
+<section><div id="info"></div><p id="notice"></p>
+<select id="k" aria-label="읽기 깊이"><option value="3">첫 3개</option><option value="10">첫 10개</option><option value="30">첫 30개</option><option value="300">전체</option></select>
+<button id="save">집계 저장</button>
+<p>대표 댓글과 근거는 각 묶음을 펼쳐 확인하세요. 반복 일치율은 다섯 번의 군집화에서 같은 묶음의 댓글 쌍이 함께 분류된 평균 비율입니다. 60% 미만인 댓글은 재검토 대상으로 표시합니다.</p>
+<small>원문 포함 · 외부 공유 주의. 초반 배정 0개여도 다른 묶음에 같은 논점이 있을 수 있습니다. 이름은 검토용 후보이며 찬반이나 실제 노출을 뜻하지 않습니다. 집계 파일에도 키워드가 포함됩니다.</small></section>
+<div id="list"></div>
+<script>
+const d=PAYLOAD;
+const $=id=>document.getElementById(id), n=d.rows.length;
+function add(parent,tag,text){
+ const x=document.createElement(tag);x.textContent=text;parent.append(x);return x
+}
+const used=new Set(d.groups.flatMap(g=>g.members));
+const rest=d.rows.map((_,i)=>i).filter(i=>!used.has(i));
+$('info').textContent='최상위 '+n+'개 · 답글 '+d.replies+'개 제외 · '+d.groups.length+'개 군집 · 미분류 '+rest.length+'개';
+$('notice').textContent='API '+(d.order==='relevance'?'관련도순':d.order==='time'?'최신순':'순서 미확인')+' · '+(d.llm?'로컬 LLM 검토 후보':'LLM 미사용')+' · 수집 경고 '+(d.warnings?.join?.(', ')||'기록 없음');
+let result;
+function draw(){
+ const k=Math.min(n,Number($('k').value));
+ $('list').replaceChildren();
+ result={n,k,order:d.order,warnings:d.warnings,excludedReplies:d.replies,groups:[]};
+ const all=d.groups.slice();
+ if(rest.length)all.push({members:rest,rule:'미분류',weak:rest});
+ all.forEach((g,j)=>{
+  const m=g.members.length,f=g.members.filter(i=>i<k).length;
+  const box=add($('list'),'details',''),head=add(box,'summary','');
+  add(head,'strong',(j+1)+'　'+(g.rule||'이름 보류'));
+  if(!f)add(head,'b','　초반 배정 0개');
+  if(!f&&g.rule&&g.agreement!=null){const hits=g.rule.split(' · ').filter(w=>d.rows.slice(0,k).some(r=>r.text.toLowerCase().includes(w)));if(hits.length)add(head,'small','　다른 묶음에서 등장 · '+hits.join(', '));}
+  for(const [title,x,y] of [['처음',f,k],['전체 표본',m,n]]){
+   const line=add(head,'article','');add(line,'span',title);
+   const bar=add(line,'progress','');bar.max=y;bar.value=x;
+   add(line,'span',x+'/'+y+' ('+(100*x/y).toFixed(1)+'%)');
+  }
+  if(g.agreement!=null)add(head,'small','반복 일치율 '+(100*g.agreement).toFixed(1)+'% · 재검토 '+g.weak.length+'개');
+  if(d.llm)add(box,'p',g.llm?'LLM 후보 · '+g.llm.name+' / 근거 '+g.llm.quotes.join(' · '):g.failed?'LLM 실행 오류':'LLM 명명 보류');
+  g.members.forEach((i,t)=>add(box,'pre',(t===0&&g.agreement!=null?'대표 · ':'')+'#'+d.rows[i].pos+(g.weak.includes(i)?' · 재검토':'')+'　'+d.rows[i].text));
+  result.groups.push({rule:g.rule,llm:g.llm?.name||null,first:f,count:m,agreement:g.agreement,weak:g.weak.length});
+ });
+}
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+ a.download='topic-summary.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+};
+$('k').onchange=draw;draw();
+</script></html>
