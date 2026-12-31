@@ -84,3 +84,19 @@ test('fixed prefixes, signs and isolated scenario caches',()=>{
     assert.deepEqual(reveal(10,90,id),saved);
   }
 });
+
+test('each displayed edit agrees with an independent four-bucket recount',()=>{
+  for(const {id} of require('./cases')){
+    const {y,order,changes}=reveal(50,50,id);
+    assert.equal(changes.length,2*y.filter(x=>x!==null).length);
+    for(const {i,to,left,right} of changes){
+      const labels=y.with(i,to);
+      const distance=prefix=>[1,-1,0,null].reduce((sum,v)=>{
+        const count=a=>a.filter(x=>x===v).length;
+        return sum+Math.abs(count(prefix)/3-count(labels)/labels.length)/2;
+      },0);
+      assert.ok(Math.abs(distance(labels.slice(0,3))-left)<1e-12);
+      assert.ok(Math.abs(distance(order.slice(0,3).map(j=>labels[j]))-right)<1e-12);
+    }
+  }
+});

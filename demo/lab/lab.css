@@ -61,3 +61,11 @@ select{width:100%;margin-top:6px}
  #live{padding:8px 0}
 }
 @media(max-width:365px){header span{display:none}}
+
+#live table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+#live caption,#live th:first-child{text-align:left}
+#live caption{padding:8px 0;color:var(--green)}
+#live td,#live th{border-bottom:1px solid #577072;padding:6px 0}
+#live strong{font:inherit;color:var(--green);font-weight:bold}
+#undo{margin-top:12px}
+#undo:disabled{opacity:.6;cursor:default}
