@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{--ink:#152d33;--green:#c6ff59;--blue:#3447bd;--edge:#d3dcd5}
+body{margin:0;background:#f5f6ef;color:var(--ink);font:16px/1.6 "Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.wrap{width:min(1070px,92%);margin:auto}
+header,.dark{background:var(--ink);color:white}
+header .wrap,strong,nav,.line,.row{display:flex;align-items:center;gap:14px}
+header .wrap{height:72px}
+strong{font:bold 24px Arial;letter-spacing:-1px;gap:9px}
+header span{font-size:13px;color:var(--green);border-left:1px solid #607177;padding-left:15px}
+button,select,input{font:inherit;cursor:pointer}
+button,select{padding:12px 18px;border-radius:12px;background:white;color:var(--ink);border:1px solid var(--edge);font-weight:bold;min-height:44px}
+button:hover{box-shadow:0 0 0 2px #799682}
+button:disabled{opacity:.6}
+:focus-visible{outline:4px solid #fc8a46;outline-offset:4px}
+header button{margin-left:auto;font-size:14px;background:transparent;border-color:#718487;color:white;padding:7px 14px}
+nav{margin:30px 0;gap:6px}
+nav span{flex:1;border-top:4px solid var(--edge);padding-top:8px;color:#52615f;font-weight:bold;font-size:14px}
+nav [aria-current]{border-color:var(--blue);color:var(--blue)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4vw,51px);letter-spacing:-.065em;line-height:1.25;margin-bottom:12px}
+h1:focus{outline:none}
+h2{font-size:21px;letter-spacing:-.04em}
+p{color:#4b6061}
+.grid{display:grid;grid-template-columns:1.13fr 1fr;gap:22px;margin:28px 0}
+.card{border:1px solid var(--edge);background:white;border-radius:24px;padding:clamp(18px,3vw,32px);min-width:0}
+.dark{background:radial-gradient(#335056 1px,transparent 1px) 0 0/16px 16px,var(--ink);border:0}
+.dark h2{font-size:24px;margin:10px 0 24px}
+small,footer{font-size:14px;color:#50625f}
+.dark small{color:var(--green);font-weight:bold}
+.row{padding:16px;background:#fff;border-radius:4px 17px 17px;color:var(--ink);margin:12px 0;line-height:1.5}
+.row:nth-of-type(2){margin-left:6%;background:#e5e8ff}
+.row:nth-of-type(3){margin-left:2%;background:#e0f7b9}
+.num{display:inline-grid;place-items:center;background:var(--ink);color:white;flex:none;border-radius:50%;width:32px;height:32px;font:bold 13px Arial}
+.line{justify-content:space-between;flex-wrap:wrap}
+label{display:block;font-weight:bold;margin:22px 0}
+output,.big{font:bold 31px Arial;color:var(--blue);letter-spacing:-1px}
+input{width:100%;accent-color:var(--blue);height:30px;margin:5px 0 0}
+.cta{width:100%;border:1px solid var(--ink);background:var(--green);box-shadow:0 4px var(--ink);margin:10px 0 6px;min-height:55px}
+.cta:hover{background:#b5ee48;box-shadow:0 2px var(--ink)}
+footer{padding:18px 0 30px;border-top:1px solid var(--edge);margin-top:28px}
+details{border-top:1px solid var(--edge);padding:14px 0;margin-top:12px}
+summary{font-weight:bold;cursor:pointer;padding:8px 0}
+meter{width:100%;height:22px;display:block;margin-bottom:14px}
+meter::-webkit-meter-bar{background:#edf0ea;border:0}
+meter::-webkit-meter-optimum-value{background:var(--blue)}
+.note{background:#edf0ff;border-radius:14px;padding:15px;margin:16px 0;color:#29358b}
+select{width:100%;margin-top:6px}
+.track{display:flex;gap:4px;margin:10px 0 16px;flex-wrap:wrap}
+.track b{padding:5px 8px;border:1px solid #b0c2b8;border-radius:7px;font-size:14px}
+.track b:nth-child(-n+3){background:var(--green);border-color:var(--ink)}
+.verdict{display:block;font-size:26px;color:var(--green);margin:14px 0}
+.dark p{color:#e0e7e6}
+#error{color:#ad2132}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:15px;margin:20px 0}header span{display:none}header .wrap{height:62px}nav{margin:20px 0}nav span{font-size:12px}.row{font-size:15px;padding:12px}.dark h2{font-size:21px}.line{gap:6px}strong{font-size:21px}output{font-size:25px}.card{border-radius:18px}}
+@media(max-width:760px){
+ header span{display:block;font-size:11px;padding:0;border:0}
+ header .wrap{gap:7px}header button{font-size:12px;padding:6px 9px}
+ strong{font-size:18px;gap:4px}
+ .dark h2{margin:12px 0}
+ .verdict{margin:8px 0}
+ #live{padding:8px 0}
+}
+@media(max-width:365px){header span{display:none}}

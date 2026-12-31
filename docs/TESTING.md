@@ -141,3 +141,13 @@ Decision / residual risk / rollback / next owner
 ```
 
 PASS requires an observed result meeting the stated criterion. A missing dependency is BLOCKED. A skipped stage is NOT_TESTED. PARTIAL never satisfies a required gate. Keep sensitive traces out of public records. A repeated defect should leave a focused regression case at its earliest observable boundary.
+
+## Local verification after integration
+
+Run `node tools/verify.js --full` from a clean checkout with Node 24, Git and Python 3.12. The JSON report identifies HEAD, not uncommitted edits. Check `git status --short` separately. The runner executes the existing commands with two-minute timeouts, fails on skipped Node cases and stops at the first failed step. Reproduce with the reported command. Use `node tools/verify.js --quick` for integrity and replay checks only. A successful quick run is PARTIAL. Neither command replaces browser or remote checks.
+
+Before accepting CI evidence after retargeting, compare the actual checkout commit and its tree with the intended merge. Confirm capture-context test discovery. A green run can still refer to the old base.
+
+Run `node benchmarks/ranking/performance.js` outside CI. Each size cycles through four labels with synthetic Korean text. The runner warms each operation ten times, then times fifty calls. It reports median and nearest-rank p95 in milliseconds. Conversion includes label validation. Measurement includes ID validation, aggregation, distribution, ranking and both TVD series. The total is independently timed, excluding fixture creation, browser rendering and startup. Do not sum the separate medians or infer speedups from one machine.
+
+The ordered-input regression independently recounts every prefix of all sequences through length five and bounded longer fixtures. Preserve a failing sequence and depth before investigating a mismatch. Keep the Python comparison as a separate reference.
