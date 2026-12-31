@@ -38,7 +38,7 @@ def test_run():
               create table posts(id,uid,source_id,context_id,kind,grp,grp_confidence,year,lang,text);create table post_issues(post_id,issue,basis);
               create table post_meta(post_id,bot_label,link_share,repeat_n,stance_query);insert into sources values('s','n','u','l');''')
             for i in range(30):
-                c.execute('insert into posts values(?,?,?,?,?,?,?,?,?,?)', (i, f + str(i), 's', 1, 'post', '미상', None, 2026, 'en', 'made up post about gun laws number %d in %s' % (i, f)))
+                c.execute('insert into posts values(?,?,?,?,?,?,?,?,?,?)', (i, f + str(i), 's', 1, 'post', '미상', None, 2026, 'en', '%d made up post in %s about %d gun laws' % (i, f, i) if i < 28 else 'the very same campaign slogan about gun laws once more %d %s' % (i, f)))
                 c.execute('insert into post_meta values(?,?,0,1,?)', (i, int(i == 0), 'x' if i == 1 else '')); c.execute("insert into post_issues values(?,'guns','글')", (i,))
             c.commit(); c.close()
 
@@ -46,7 +46,7 @@ def test_run():
             assert '커뮤니티_' not in p.split('축:')[0]
             n = p.count('"제목"'); return json.dumps([dict(i=i, on=True, s=dict(stance=1 if i % 3 else -1, aggression=0, evidence=None)) for i in range(n)])
         raw, new = cp.run(S, ask, d)
-        assert len(raw['points']) == 56 and not any(x['id'].endswith(('스카이0', '스카이1')) for x in raw['points']) and new['correction']['after'] != new['correction']['before']
+        assert len(raw['points']) == 53 and not any(x['id'].endswith(('스카이0', '스카이1')) for x in raw['points']) and new['correction']['after'] != new['correction']['before']
 
 
 for k, f in list(globals().items()):

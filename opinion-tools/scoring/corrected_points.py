@@ -19,9 +19,9 @@ def check(spec):
 
 
 def find(spec, db_dir):
-    """커뮤니티마다 같은 수만큼 무작위로 뽑는다. 봇, 링크만 옮긴 글, 되풀이된 글, 찬반 표현으로 찾은 글은 뺀다."""
+    """커뮤니티마다 같은 수만큼 무작위로 뽑는다. 봇, 링크만 옮긴 글, 되풀이된 글, 같은 문구를 돌려쓴 글, 찬반 표현으로 찾은 글은 뺀다."""
     op.check_spec(dict(spec, search=spec.get('search') or [['-']])); check(spec)
-    o = dict(dict(per_community=50, seed=1), **spec.get('options', {})); items, matched, seen = [], 0, set()
+    o = dict(dict(per_community=50, seed=1), **spec.get('options', {})); items, matched, seen, runs = [], 0, set(), set()
     if not spec.get('issue') and not spec.get('search'): raise ValueError('issue나 search가 필요해요')
     clean = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>|https?://\S+', ' ', t or ''))).strip()
     for name in COMMUNITY:
@@ -41,8 +41,9 @@ def find(spec, db_dir):
         matched += len(rows); random.Random('%s-%s' % (o['seed'], name)).shuffle(rows); k = 0
         for uid, text, year, lang, kind, grp, conf, sn, su, sl, title, parent in rows:
             t = clean(text)
-            if len(t) < 30 or t.lower() in seen: continue
-            seen.add(t.lower()); k += 1
+            w = re.findall(r'\w+', t.lower()); run = {tuple(w[i:i + 8]) for i in range(len(w) - 7)}
+            if len(t) < 30 or t.lower() in seen or run & runs: continue      # 여덟 단어가 이어서 똑같으면 같은 문구를 돌려쓴 글로 본다
+            seen.add(t.lower()); runs |= run; k += 1
             items.append(dict(id=uid, text=t, text_cut=False, context=clean(parent or (title if COMMUNITY[name] == 'h' else ''))[:200] or None, kind=kind, genre='커뮤니티',
                               group=grp, group_confidence=conf, year=year, lang=lang, source=dict(file='커뮤니티_' + name, name=sn, url=su, license=sl)))
             if k == o['per_community']: break
