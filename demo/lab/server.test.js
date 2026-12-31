@@ -1,0 +1,62 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {server,reveal}=require('./server');
+
+test('pre-reveal contract, static allowlist and failed submissions',async t=>{
+  const app=server();
+  await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
+  t.after(()=>app.close());
+  const origin='http://127.0.0.1:'+app.address().port;
+  const preview=await (await fetch(origin+'/preview')).json();
+  assert.deepEqual(Object.keys(preview).sort(),['first','n','prompt','target']);
+  assert.equal(preview.first.length,3);
+  for(const route of ['/server.js','/reveal','/core/bridge/fixture.js'])
+    assert.equal((await fetch(origin+route)).status,404);
+  const post=(body,site=origin)=>fetch(origin+'/reveal',{body,method:'POST',
+    headers:{origin:site,'content-type':'application/json'}});
+  assert.equal((await post('{}','http://example.invalid')).status,403);
+  assert.equal((await post('x'.repeat(129))).status,413);
+  for(const value of [null,-1,101,0.5,'3'])
+    assert.equal((await post(JSON.stringify({topic:value,support:0}))).status,400);
+  assert.equal((await post('{"topic":0,"support":100}')).status,200);
+});
+
+test('independent prefix recount for each fixed-order edit and original',()=>{
+  const d=reveal(25,70);
+  assert.deepEqual([d.topic.first,d.topic.all,d.y.filter(x=>x===1).length],[0,4,6]);
+  assert.equal(d.changes.length,20);
+  const ids=d.y.map((_,i)=>i);
+  function tvd(y,order){
+    const frequency=(indices,x)=>indices.filter(i=>y[i]===x).length/indices.length;
+    return [1,-1,0,null].reduce((v,x)=>v+Math.abs(frequency(order.slice(0,3),x)-frequency(ids,x)),0)/2;
+  }
+  for(const edit of d.changes){
+    const z=d.y.slice();
+    assert.ok(z[edit.i]!==null && z[edit.i]!==edit.to);
+    z[edit.i]=edit.to;
+    assert.ok(Math.abs(edit.left-tvd(z,ids))<1e-12);
+    assert.ok(Math.abs(edit.right-tvd(z,d.order))<1e-12);
+  }
+  assert.deepEqual([d.original,d.frozen],[.5,.25]);
+  assert.ok(d.changes.some(c=>c.left<c.right));
+  assert.ok(d.radius && d.review && Number.isFinite(d.single));
+  assert.equal(d.radius.reverse.radius,1);
+  assert.equal(d.single,d.radius.singleMin);
+  assert.ok(d.review.impact>0);
+});
+
+test('fixed fixture reuses analysis without retaining answers or caller mutations',()=>{
+  const a=reveal(0,100);
+  a.radius.reverse.edits.length=0;
+  a.changes.length=0;
+  a.y.fill(null);
+  const b=reveal(100,0);
+  assert.deepEqual([a.topic.guess,a.support,b.topic.guess,b.support],[0,1,1,0]);
+  assert.equal(b.changes.length,20);
+  const [edit]=b.radius.reverse.edits;
+  const witness=b.changes.find(c=>c.i===edit.index && c.to===edit.to);
+  assert.ok(witness.left<witness.right);
+  assert.equal(b.y[edit.index],edit.from);
+  assert.equal(b.review.index,2);
+});
