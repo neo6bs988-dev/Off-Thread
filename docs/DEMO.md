@@ -1,4 +1,3 @@
-[DEMO.md](https://github.com/user-attachments/files/37048988/DEMO.md)
 # Off-Thread | The first three
 
 **Would you call this unanimous?**
