@@ -1,0 +1,124 @@
+'use strict';
+const $=id=>document.getElementById(id);
+const pct=x=>+(100*x).toFixed(1)+'%';
+const num=x=>x.toFixed(3);
+const label=x=>x===1?'찬성':x===-1?'반대':x===0?'중립':'판단 유보';
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const no=i=>String(i+1).padStart(2,'0');
+let result;
+$('reset').onclick=()=>location.reload();
+function page(step,title,intro,body){
+  document.querySelectorAll('nav span').forEach((el,i)=>{
+    if(i===step) el.setAttribute('aria-current','step');
+    else el.removeAttribute('aria-current');
+  });
+  $('error').textContent='';
+  $('stage').innerHTML='<h1 tabindex="-1">'+title+'</h1><p>'+intro+'</p>'+body;
+  document.querySelector('h1').focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+async function request(url,options){
+  const res=await fetch(url,options);
+  if(!res.ok) throw Error();
+  return res.json();
+}
+function slider(id,title){
+  return `<label for="${id}"><span class="line">${title}<output for="${id}">50%</output></span>
+    <input id="${id}" aria-label="${title}" type="range" min="0" max="100" value="50">
+    <small class="line"><span>0%</span><span>100%</span></small></label>`;
+}
+async function start(){
+  const p=await request('/preview');
+  page(0,'세 댓글로 전체를 알 수 있을까요?',`합성 댓글 중 처음 세 개를 읽고, 전체 ${p.n}개에서 두 비율을 예상해 보세요.`,
+    `<div class="grid"><article class="card dark"><small>오늘의 토론　 /　학교생활</small><h2>“${esc(p.target)}”</h2>
+    ${p.first.map((text,i)=>`<div class="row"><span class="num">${no(i)}</span>${esc(text)}</div>`).join('')}
+    <small>＋ 나머지 ${p.n-p.first.length}개는 예측 후 공개</small></article>
+    <form class="card"><h2>나의 첫인상</h2>
+    ${slider('topic',esc(p.prompt)+'을 언급한 비율')}${slider('support','금지에 찬성하는 비율')}
+    <small>두 조건은 겹칠 수 있어요. 합이 100%일 필요는 없어요.</small>
+    <button class="cta">전체 댓글 공개하기　→</button></form></div>`);
+  document.querySelectorAll('input').forEach(el=>el.oninput=()=>{
+    el.previousElementSibling.querySelector('output').value=el.value+'%';
+    el.setAttribute('aria-valuetext',el.value+'%');
+  });
+  document.querySelector('form').onsubmit=async e=>{
+    e.preventDefault();
+    const button=e.currentTarget.querySelector('button');
+    button.disabled=true;
+    try{
+      result=await request('/reveal',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({topic:+$('topic').value,support:+$('support').value})});
+      show();
+    }catch{
+      button.disabled=false;
+      $('error').textContent='결과를 불러오지 못했어요. 로컬 서버를 확인한 후 다시 시도하세요.';
+    }
+  };
+}
+function chart(title,guess,first,total){
+  const n=result.y.length, actual=total/n;
+  return `<article class="card"><h2>${title}</h2><div class="note">예측 오차 <b>${+(100*Math.abs(guess-actual)).toFixed(1)}%p</b></div>
+    ${[['내 예상',guess],['처음 3개 · '+first+'/3',first/3],['전체 · '+total+'/'+n,actual]].map(([name,value])=>
+      `<div class="line">${name}<b>${pct(value)}</b></div><meter aria-label="${name}" min="0" max="1" value="${value}"></meter>`).join('')}</article>`;
+}
+function evidence(){
+  return `<details><summary>전체 댓글과 분류 근거 보기</summary>
+    <p>원문에서 가족 연락을 언급했는지, 금지에 찬성하는지 각각 수작업으로 표시했습니다. 판단 유보도 전체에 포함합니다.</p>
+    ${result.comments.map((c,i)=>`<p><b>${no(i)} · ${label(result.y[i])}${c.tag?' · 가족 연락':''}</b>　${esc(c.text)} ${esc(c.reason||'')}</p>`).join('')}</details>`;
+}
+function show(){
+  const {topic,y,support}=result;
+  const count=a=>a.filter(v=>v===1).length;
+  page(1,`처음에 놓친 가족 연락 이야기, ${topic.all}개`,
+    '같은 댓글에서 무엇을 이야기했는지와 어떤 입장인지를 따로 셌습니다.',
+    `<div class="grid">${chart('주제 · 가족 연락',topic.guess,topic.first,topic.all)}
+    ${chart('입장 · 금지 찬성',support,count(y.slice(0,3)),count(y))}</div>
+    ${evidence()}<button class="cta" id="next">순서를 바꾸고 결론 시험하기　→</button>`);
+  $('next').onclick=experiment;
+}
+function experiment(){
+  const {comments,y,order,changes,original,frozen,radius,single,review}=result;
+  const worst=changes.reduce((a,b)=>a.left-a.right<=b.left-b.right?a:b);
+  const example=radius?.reverse.edits[0]??{index:worst.i,to:worst.to};
+  const track=(name,a)=>`<b>${name}</b><div class="track">${a.map(i=>'<b>'+no(i)+'</b>').join('')}</div>`;
+  page(2,'판단 하나로 결론이 바뀔까요?',
+    '초록색은 먼저 보이는 세 댓글입니다. 대안 순서는 입장별 전체 비율을 따라가며, 실험 중에는 두 순서가 고정됩니다.',
+    `<div class="grid"><article class="card">${track('원래 순서',y.map((_,i)=>i))}${track('대안 순서',order)}
+    <label>다시 읽을 댓글<select id="item">${comments.map((c,i)=>y[i]===null?'':`<option value="${i}">${no(i)} · ${label(y[i])}</option>`).join('')}</select></label>
+    <p id="quote" class="note"></p>
+    <label>가상 분류<select id="choice"></select></label>
+    <p id="short"></p><button id="example">결론이 뒤집히는 예시 적용</button></article>
+    <article class="card dark"><small>노출 차이 · TVD　 /　낮을수록 전체와 비슷함</small>
+    <h2>원래 순서 vs 대안 순서</h2>
+    <p>변경 전　${num(original)} → ${num(frozen)}</p>
+    <div id="live" role="status" aria-atomic="true"></div>
+    <p>첫 세 댓글과 전체 입장 분포의 차이를 0~1로 표시합니다. 0이면 두 분포가 같습니다.</p>
+    <h2>기존 판단의 안정성</h2>
+    <p>한 건 변경 시 최저 개선량　${num(single??(worst.left-worst.right))}</p>
+    ${radius?`<p>우위 소실 최소 ${radius.loss.radius}건 · 역전 최소 ${radius.reverse.radius}건</p>`:''}
+    ${review?`<p>검토 후보 ${no(review.index)}번 · 기대 절대 변화 ${num(review.impact)}</p><small>가정한 확률 80/10/10으로 계산한 참고 순위</small>`:''}
+    </article></div>
+    <p>찬성·반대·중립 사이만 변경합니다. 판단 유보는 고정하며 매번 원본에서 한 건만 바꿉니다. 실제 행동이나 모집단에 대한 결론은 내릴 수 없습니다.</p>
+    ${evidence()}<button id="back">← 예측 결과 다시 보기</button>`);
+  function update(){
+    const i=+$('item').value;
+    const c=changes.find(x=>x.i===i&&x.to===+$('choice').value);
+    const a=c?c.left:original,b=c?c.right:frozen;
+    $('short').textContent=c?(a>b?'대안 우세 유지':a===b?'동률':'원래 순서로 역전')+' · 개선량 '+num(a-b):'';
+    $('live').innerHTML=`<h2>${c?'변경 후':'현재'}　${num(a)} → ${num(b)}</h2>
+      <b class="verdict">${a>b?'대안 순서 우세':a===b?'두 순서 동률':'역전 · 원래 순서 우세'}</b>
+      <p>개선량 (원래 − 대안)　${num(a-b)}</p>`;
+  }
+  function select(){
+    const i=+$('item').value;
+    $('quote').textContent=comments[i].text;
+    $('choice').innerHTML=[1,-1,0].map(v=>`<option value="${v}">${label(v)}${v===y[i]?' (원본)':''}</option>`).join('');
+    $('choice').value=y[i];update();
+  }
+  $('item').onchange=select;
+  $('choice').onchange=update;
+  $('example').onclick=()=>{$('item').value=example.index;select();$('choice').value=example.to;update();$('live').scrollIntoView({block:'nearest'});};
+  $('back').onclick=show;
+  select();
+}
+start().catch(()=>{$('error').textContent='시작하지 못했어요. 로컬 서버를 확인하고 처음부터 다시 시도하세요.';});
