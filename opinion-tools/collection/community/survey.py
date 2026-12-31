@@ -9,7 +9,7 @@ EX='''create table issues(issue text primary key,name text,question text,words t
 create table post_issues(post_id integer references posts,issue text references issues,basis text);
 create table post_meta(post_id integer primary key references posts,community text,kind text,created_utc text,collected_utc text,likes integer,dislikes integer,replies integer,shares integer,bot_label integer,link_share integer,repeat_n integer,query text,stance_query text);
 create table community_stats(community text,metric text,value real,date text,url text);
-create table post_quality(post_id integer,issue text,drop_reason text,p_related real,p_opinion real,usable integer,primary key(post_id,issue));
+create table post_quality(post_id integer,issue text,drop_reason text,p_related real,usable integer,primary key(post_id,issue));
 create table own_ratings(post_id integer references posts,statement text,rating text,rating_scale text);'''
 one=lambda v:v[0] if hasattr(v,'__len__') and not isinstance(v,str) and len(v) else v
 def mk(no,fn,name,url,lic,pub,note):
@@ -26,7 +26,7 @@ def add(d,com,ctx,q,text,kind,date,st,raw,scale,seen,drop,stat=None):
     B={x:'질문' for x in I.tag(q)}
     for x in I.tag(t):B.setdefault(x,'글')
     for x,b in B.items():
-        d.c.execute('insert into post_issues values(?,?,?)',(i,x,b));d.c.execute('insert into post_quality values(?,?,?,?,?,?)',(i,x,None if b=='질문' else '질문은 다른 안건',None,None,int(b=='질문' and st in('support','oppose'))))
+        d.c.execute('insert into post_issues values(?,?,?)',(i,x,b));d.c.execute('insert into post_quality values(?,?,?,?,?)',(i,x,None if b=='질문' else '질문은 다른 안건',None,int(b=='질문' and st in('support','oppose'))))
     d.c.execute('insert into post_meta values(?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(i,com,kind,date,'2026-12-31',None,None,None,None,0,0,1,None,None))
     if raw:d.c.execute('insert into own_ratings values(?,?,?,?)',(i,stat or q,raw,scale))
     return i
