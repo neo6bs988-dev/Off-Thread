@@ -30,6 +30,7 @@ if N=='bluesky':
     for l in open('raw/bluesky_parents.jsonl'):
         r=json.loads(l);PT[r['id']]=r['text']
 def cl(t):
+    t=re.sub(r'(?:nostr:)?\b(?:npub|nprofile|nevent|naddr|note)1[a-z0-9]{20,}','[name]',t or '')
     t=re.sub(r'<pre>.*?</pre>',' [코드] ',t or '',flags=re.S);t=re.sub(r'<a [^>]*>.*?</a>',' [link] ',t,flags=re.S);t=re.sub(r'!?\[([^\]]*)\]\(https?:[^)]*\)',r'\1 [link]',t)
     t=re.sub(r'\b[\w-]+(?:\.[\w-]+)+/\S*(?:\.\.\.|…)?','[link]',t);t=clean(t,True);return re.sub(r'@[\w-]+(?:\.[\w-]+)*(?:@[\w.-]+)?','@[name]',re.sub(r'\b[\w-]+(?:\.[\w-]+)*\.bsky\.social\b','[name]',t))
 EN=re.compile(r'\b(?:the|and|to|of|is|are|in|that|it|for|on|this|be|not|they|we|you|i|a|with|was|have|but|as|by)\b',re.I)
