@@ -98,7 +98,7 @@ function experiment(){
     <label>다시 읽을 댓글<select id="item">${comments.map((c,i)=>y[i]===null?'':`<option value="${i}">${no(i)} · ${label(y[i])}</option>`).join('')}</select></label>
     <p id="quote" class="note"></p>
     <label>가상 분류<select id="choice"></select></label>
-    <p id="short"></p>${example?'<button id="example">결론이 뒤집히는 예시 적용</button>':''}</article>
+    <button id="undo" disabled>가상 변경 취소</button><p id="short"></p>${example?'<button id="example">결론이 뒤집히는 예시 적용</button>':''}</article>
     <article class="card dark"><small>노출 차이 · TVD　 /　낮을수록 전체와 비슷함</small>
     <h2>원래 순서 vs 대안 순서</h2>
     <p>변경 전　${num(original)} → ${num(frozen)}</p>
@@ -115,11 +115,25 @@ function experiment(){
     const i=+$('item').value;
     const c=changes.find(x=>x.i===i&&x.to===+$('choice').value);
     const a=c?c.left:original,b=c?c.right:frozen;
+    $('undo').disabled=!c;
+    const changed=y.slice();
+    if(c) changed[i]=c.to;
+    const indices=y.map((_,j)=>j);
+    function cells(value){
+      return [indices.slice(0,3),order.slice(0,3),indices].map(group=>{
+        const count=labels=>group.filter(j=>labels[j]===value).length;
+        const old=count(y),now=count(changed);
+        return `<td>${old===now?old:'<strong>'+old+'→'+now+'</strong>'}</td>`;
+      }).join('');
+    }
     const flip=(a-b)*direction<0;
     $('short').textContent=c?(flip?'역전':a===b?'동률':direction?'우세 유지':'동률 해소')+' · 개선량 '+num(a-b):'';
     $('live').innerHTML=`<h2>${c?'변경 후':'현재'}　${num(a)} → ${num(b)}</h2>
       <b class="verdict">${flip?'역전 · ':''}${a>b?'대안 순서 우세':a===b?'두 순서 동률':'원래 순서 우세'}</b>
-      <p>개선량 (원래 − 대안)　${num(a-b)}</p>`;
+      <p>개선량 (원래 − 대안)　${num(a-b)}</p>
+      <table><caption>${c?no(i)+'번 가정 · '+label(y[i])+' → '+label(c.to):'원본 분류'} · 댓글 수</caption>
+      <thead><tr><th>입장</th><th>원래 3</th><th>대안 3</th><th>전체 ${y.length}</th></tr></thead>
+      <tbody>${[1,-1,0,null].map(v=>`<tr><th scope="row">${label(v)}</th>${cells(v)}</tr>`).join('')}</tbody></table>`;
   }
   function select(){
     const i=+$('item').value;
@@ -127,6 +141,7 @@ function experiment(){
     $('choice').innerHTML=[1,-1,0].map(v=>`<option value="${v}">${label(v)}${v===y[i]?' (원본)':''}</option>`).join('');
     $('choice').value=y[i];update();
   }
+  $('undo').onclick=()=>{select();$('choice').focus();};
   $('item').onchange=select;
   $('choice').onchange=update;
   if(example) $('example').onclick=()=>{$('item').value=example.i;select();$('choice').value=example.to;update();$('live').scrollIntoView({block:'nearest'});};
