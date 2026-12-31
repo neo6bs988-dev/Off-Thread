@@ -1,4 +1,3 @@
-[FIRST_INTEGRATION.md](https://github.com/user-attachments/files/37048760/FIRST_INTEGRATION.md)
 # Off-Thread | First integration and development restart
 
 **Success condition.** A student predicts the support count from three comments, checks the full captured distribution, follows one objection across two orders and restores the original discussion. A teammate can reproduce the result from a clean checkout without credentials or an external model.

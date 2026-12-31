@@ -1,4 +1,3 @@
-[TEAM_WORKFLOW.md](https://github.com/user-attachments/files/37048515/TEAM_WORKFLOW.md)
 # Off-Thread | Four contributors, one working demonstration
 
 Use this as the working agreement for humans and coding tools. [Agent instructions](../AGENTS.md) govern execution. [Contracts](CONTRACT.md) govern meaning. [Verification](TESTING.md) governs test evidence. The proposed roles below grant no GitHub permission.

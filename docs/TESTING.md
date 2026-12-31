@@ -1,4 +1,3 @@
-[TESTING.md](https://github.com/user-attachments/files/37048732/TESTING.md)
 # Off-Thread | Testing and verification
 
 **Decision.** Which claim can this exact revision support? Start with the smallest check that could disprove it. Expand to adjacent consumers when a shared boundary changes. Keep the complete verification workflow intact.
