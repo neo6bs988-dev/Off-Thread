@@ -8,6 +8,15 @@ test('pre-reveal contract, static allowlist and failed submissions',async t=>{
   await new Promise(resolve=>app.listen(0,'127.0.0.1',resolve));
   t.after(()=>app.close());
   const origin='http://127.0.0.1:'+app.address().port;
+  const menu=await (await fetch(origin+'/cases')).json();
+  assert.equal(menu.length,4);
+  for(const item of menu){
+    assert.deepEqual(Object.keys(item),['id','title']);
+    const data=await (await fetch(origin+'/preview/'+item.id)).json();
+    assert.deepEqual(Object.keys(data).sort(),['first','n','prompt','target']);
+    assert.equal(data.first.length,3);
+    assert.equal(data.target,item.title);
+  }
   const preview=await (await fetch(origin+'/preview')).json();
   assert.deepEqual(Object.keys(preview).sort(),['first','n','prompt','target']);
   assert.equal(preview.first.length,3);
@@ -15,6 +24,7 @@ test('pre-reveal contract, static allowlist and failed submissions',async t=>{
     assert.equal((await fetch(origin+route)).status,404);
   const post=(body,site=origin)=>fetch(origin+'/reveal',{body,method:'POST',
     headers:{origin:site,'content-type':'application/json'}});
+  assert.equal((await post('{"id":"unknown","topic":0,"support":0}')).status,400);
   assert.equal((await post('{}','http://example.invalid')).status,403);
   assert.equal((await post('x'.repeat(129))).status,413);
   for(const value of [null,-1,101,0.5,'3'])
@@ -59,4 +69,18 @@ test('fixed fixture reuses analysis without retaining answers or caller mutation
   assert.ok(witness.left<witness.right);
   assert.equal(b.y[edit.index],edit.from);
   assert.equal(b.review.index,2);
+});
+
+test('fixed prefixes, signs and isolated scenario caches',()=>{
+  for(const [id,sign,r] of [['lunch',1,1],['park',-1,0],['books',0,null],['bus',1,null]]){
+    const d=reveal(10,90,id);
+    assert.equal(Math.sign(d.original-d.frozen),sign);
+    assert.equal(d.radius.reverse.radius,r);
+    if(id==='books') assert.ok(d.order.slice(0,3).every(i=>i<3));
+    if(id==='bus') assert.ok(d.single>0 && d.radius.loss.radius===2);
+    const saved=structuredClone(d);
+    d.changes.pop();
+    reveal(60,30,'lunch');
+    assert.deepEqual(reveal(10,90,id),saved);
+  }
 });
