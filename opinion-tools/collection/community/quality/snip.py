@@ -1,6 +1,6 @@
 # 글에서 안건 단어 둘레를 잘라 판정용 짧은 글로 만든다
-import sys,re
-sys.path.insert(0,'/tmp/c')
+import os,sys,re
+sys.path[:0]=[os.path.join(os.path.dirname(os.path.abspath(__file__)),'..'),'/tmp/c']
 import issues as I
 def snip(t,i,basis,title='',w=260):
     t=re.sub(r'\s+',' ',t).strip()

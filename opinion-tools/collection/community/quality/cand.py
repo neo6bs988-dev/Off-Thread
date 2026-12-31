@@ -1,7 +1,7 @@
 # 판정할 글 고르기: 본문에 안건 단어가 있는 글에서 복사 글, 링크 모음, 구인 광고를 규칙으로 먼저 빼고, 안건×커뮤니티마다 무작위로 CAP개까지
-import sqlite3,glob,re,random,json,collections,sys
+import os,sqlite3,glob,re,random,json,collections,sys
 from snip import snip
-CAP=int(sys.argv[1]) if len(sys.argv)>1 else 300;random.seed(7);O='/tmp/c/out/'
+CAP=int(sys.argv[1]) if len(sys.argv)>1 else 300;random.seed(7);O=os.environ.get('DB_OUT','/tmp/c/out/')
 AD=re.compile(r"\b(?:now hiring|we(?:'re| are) hiring|apply (?:here|now)|job offer|per hour|usd/hr|/hr\b|full[- ]time role|employees needed)\b",re.I)
 def key(t):
     w=re.sub(r'\[\w+\]|[^a-z ]',' ',t.lower()).split()
