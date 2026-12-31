@@ -1,6 +1,19 @@
+[Uploading ML_EVALUATION.md…]()
 # Off-Thread | ML evaluation and promotion protocol
 
-**Decision:** Can this method improve a student-facing comparison on unfamiliar discussions, at the same review cost and acceptable coverage? A better classifier can still make a worse decision about which order is more representative.
+**What would make us change the product?** A candidate should help a student compare two views of the same discussion more reliably at an acceptable cost. It must earn that decision on data it has not seen. A better classifier can still make a worse comparison.
+
+**Use this document selectively.** Sections 1–3 define the experiment. Sections 4–6 specify existing scoring behavior. Sections 7–11 guide model choices, verification and reporting. Sections 12–14 cover candidate integrations and a reproducible counterexample. Sections 15–18 define proposed experiments, automation and the release decision. Section 19 links the research.
+
+| Task | Start with | Stop when |
+|---|---|---|
+| Fix an evaluator | One hand-calculated case and the nearest existing test | The failure is reproduced, fixed and checked at the consumer |
+| Compare classifiers | One frozen group split and a cheap baseline | Coverage, quality and downstream effects are known or the evidence is exhausted |
+| Improve review allocation | One named loss, equal inspection budgets and locked queues | The measured benefit justifies the cost or the simpler method remains preferable |
+| Explain uncertainty | The fixed-order witness and the dependence stress test | The interface names its assumptions and supports an independent recount |
+| Prepare a public claim | A named build, a result record and independent review | The claim fits the tested population and failure cases are visible |
+
+This protocol does not authorize collection, training, external inference or publication. Follow [agent instructions](../AGENTS.md) and the [release review](RELEASE.md). New evaluation proposals below are specifications until an implementation and run record exist.
 
 [Architecture](ARCHITECTURE.md) · [Contracts](CONTRACT.md) · [Data](DATA_HANDLING.md) · [Tests](TESTING.md) · [Team review](TEAM_WORKFLOW.md)
 
@@ -223,7 +236,274 @@ Decision: keep baseline, restricted experiment, promote or rollback
 Reviewer / fallback / reproduction
 ```
 
-## 12. Research anchors
+## 12. What the integration branches add
+
+Scope checked against [main c669f6b](https://github.com/neo6bs988-dev/Off-Thread/tree/c669f6beff1147f47e9b6dc87aa59d701c1b688b). The analysis paths below were outside that main tree. Use a checkout containing the relevant source. Refresh the branch graph before acting. A PR description records the author's report. A passing run requires separate evidence.
+
+| Snapshot | Inspect | What to test |
+|---|---|---|
+| [#28](https://github.com/neo6bs988-dev/Off-Thread/blob/14a7064754a4317a0c654cc08dc77e114e87f0ad/demo/lab/server.test.js) | Reversible single-edit explanation | Recount before and after, check indices and restoration |
+| [#29](https://github.com/neo6bs988-dev/Off-Thread/blob/c478d1bb463c8a3f17e12d85a7abd59ae162e2f8/core/analysis/readiness.md) | Inventory, independent votes and predictor adapter | Reject overlap and omitted declared revisions, withhold adjudication from inference |
+| [#30](https://github.com/neo6bs988-dev/Off-Thread/blob/cf518362aa3d2ded212a92b66d74f930f24ccaae/core/analysis/cancellation.test.js) | Six-row cancellation panel | Compare realized errors for every binary reference key |
+| [#31](https://github.com/neo6bs988-dev/Off-Thread/blob/ff649200c4df730e8a011d731c3d9a4cb91151cf/core/analysis/downstream.js) | Aggregate integration reference | Check constituent changes before adding a duplicate implementation |
+| [#32](https://github.com/neo6bs988-dev/Off-Thread/blob/16306edb248705961ff2080d72c36b7c1613a0c5/core/analysis/uncertainty.js) | Joint synthetic uncertainty | Compare residual-state aggregation with direct enumeration under the same draw model |
+
+### Intake and reference quality
+
+The #29 readiness check is an opt-in diagnostic with a fixed reversed comparator, k=3 and one review slot. A reversal control must never be reported as the deployed greedy algorithm. A curator should freeze a complete inventory independently from the predictor's input. A group omitted from both declarations cannot be discovered by equality checks.
+
+- Preserve raw independent votes, evidence spans, missing context, disagreement reasons and final adjudication in separate records. Preserve disagreement even after a final hard label is assigned.
+- The candidate's pair agreement counts unresolved as a distinct vote. It does not correct for chance. Report per-class confusion, vote counts and adjudication rate. Compare matched rows under a second reasonable annotation policy.
+- Audit normalized duplicates, near duplicates and translation families. A short common reaction can trigger a false match. Review flagged pairs without consulting model wins. Keep unresolved split decisions out of confirmatory evaluation.
+- The adapter accepts a cooperative predictor. An AbortSignal cannot forcibly terminate synchronous work. Treat cancellation and process isolation as separate controls. Do not execute untrusted predictors in the scoring process.
+- Try an ID-only predictor and an order-only predictor on development data. Unexpected success can reveal target or split leakage. Preserve required order during scoring even when model access to position is deliberately ablated.
+
+### A test that logs a result may not enforce it
+
+In #30 the panel has 64 possible binary keys for one fixed set of six predictions. These are scenarios on one input, not 64 independent threads. The test checks the outcome count and a named adverse key. It prints the policy comparison. A green exit alone does not assert that the two policies tied in all 64 scenarios.
+
+For a parity claim, independently count wins, losses and ties from the same locked plans. If parity is an intended invariant for that frozen fixture, add a reviewed assertion for the entire outcome vector. If the policy changes deliberately, version the result and retain the old comparator. Never force a new selector to tie by construction.
+
+## 13. Three different meanings of uncertainty
+
+| Question | Object varied | Defensible statement |
+|---|---|---|
+| Is a reversal possible? | Permitted edits within a budget | A specific minimal witness exists, or no witness was found in the searched region |
+| How much scenario mass favors either order? | A declared joint distribution over label assignments | The stated assumptions imply these masses on this thread |
+| How often will the conclusion be correct in new discussions? | Independent unseen discussions with adjudicated references | A measured generalization result with sampling uncertainty, if supported |
+
+A witness is existential. Scenario mass depends on assumptions. Empirical reliability needs external observations. Keep these three outputs separately labeled even if they appear on the same screen.
+
+### Fixed-order experiment
+
+Define G as original TVD minus alternative TVD at one reading depth. Positive values favor the alternative. For every possible draw, use the **same** assignment for both prefixes and the full reference. Recompute the totals. Freeze the alternative permutation before the simulation. A ranking recomputed after each draw estimates a different procedure.
+
+Report expected original TVD, expected alternative TVD, expected G and the three masses P(G>0), P(G=0), P(G<0). Compare integer residual norms for ties. Verify unit mass and consistency of the means. Do not calculate TVD only once from expected counts. Absolute values make those operations inequivalent.
+
+A second quantity useful for a decision is expected regret. With zero switching cost, always choosing replay incurs mean max(−G,0). Always choosing original incurs mean max(G,0). This distinction matters when frequent small wins coexist with rare large losses. Define any indifference band or switching cost before inspecting results. Do not ship a behavioral recommendation from synthetic regret alone.
+
+### Candidate implementation limits
+
+At the pinned #32 revision, the uncertainty module accepts synthetic inputs of at most 12 rows. The lab comparison fixes depth three. Unresolved rows stay fixed and each resolved row draws independently among support, oppose and neutral. The implementation merges assignments with identical integer residuals. It rejects mass drift above 1e−10. “Exact” describes aggregation under those assumptions, subject to floating-point arithmetic.
+
+Record peak state count, elapsed time and memory separately. Compare the same fixture and runtime, warm both paths, alternate their execution order and report individual timings for small samples. An observed maximum from eleven runs is a maximum. Do not advertise it as production tail latency.
+
+## 14. A reproducible challenge to the independence assumption
+
+**Public synthetic regression only.** This example separates what the algorithm computes from what a user might infer. Its inputs are public. Keep it out of model selection and hidden evaluation.
+
+Use 12 rows in original order, with S for support, O for oppose, N for neutral and U for unresolved. The first three original positions are 0, 1, 2. The frozen alternative starts with 0, 3, 1. At depth three no later permutation entries affect the prefix. Every row still affects the full totals.
+
+The labeled baseline has gain +1/4. Changing only row zero from S to O yields −1/12. That establishes a reversal at one edit. It says nothing about the likelihood of the edit.
+
+### Experiment A · Independent draws
+
+For each resolved row keep its assigned label with probability r. Split the remaining mass equally between the other two resolved classes. Hold both U rows fixed. Directly sum all 3^10 = 59,049 assignments for each r. The following numbers are independent arithmetic references rounded for display.
+
+| r | Replay closer | Tie | Original closer | Mean original TVD | Mean replay TVD | Mean gain |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0.80 | 63.3691% | 22.7574% | 13.8735% | 0.430373 | 0.310394 | +0.119979 |
+| 0.60 | 39.6462% | 37.0055% | 23.3482% | 0.385994 | 0.347103 | +0.038891 |
+
+At 60% retention the replay has positive mean gain while winning fewer than half the draws. A tie is neither a win nor a loss. The retention settings are hypothetical, not fitted accuracy estimates.
+
+### Experiment B · Identical row probabilities, shared errors
+
+Draw **one** common shift for the entire discussion. With probability r keep every label. Otherwise rotate all resolved labels together by one or two steps around S, O, N with equal mass. Leave U unchanged.
+
+Every resolved row has exactly the same marginal class probabilities as in experiment A. Yet every draw simply renames the three resolved categories in both prefixes and the full discussion. TVD is invariant to that common permutation. Replay therefore wins **100%** of these scenarios with gain +1/4 at both retention settings.
+
+This is a constructed counterexample. It is not a realistic error model or a bound on all possible dependence structures. It proves that even perfect knowledge of row marginals alone cannot identify the chance of an order winning. A future evaluation should measure shared errors by discussion, topic, target and duplicated wording before attaching a real-world probability to the comparison.
+
+### Standalone reference implementation
+
+Run the following in Python 3.12. It needs no dependencies, network access or repository imports. It checks both constructions. Use the unrounded results for parity with candidate code. This small oracle is intentionally independent of the optimized residual-state implementation.
+
+```python
+from itertools import product
+from math import fsum
+
+y = (0, 0, 0, 1, 2, 0, 1, 3, 1, 3, 0, 0)
+active = [i for i, c in enumerate(y) if c != 3]
+prefixes = ((0, 1, 2), (0, 3, 1))
+
+def distance_ticks(labels, ids):
+    return sum(abs(4 * sum(labels[i] == c for i in ids)
+                   - labels.count(c)) for c in range(4))
+
+def score(labels):
+    a, b = (distance_ticks(labels, ids) for ids in prefixes)
+    return a, b
+
+assert score(y) == (12, 6)
+assert score((1,) + y[1:]) == (6, 8)
+for r in (0.8, 0.6):
+    buckets = [[], [], []]  # replay closer, tie, original closer
+    original, replay = [], []
+    for shifts in product(range(3), repeat=len(active)):
+        z = list(y)
+        w = 1.0
+        for i, shift in zip(active, shifts):
+            z[i] = (y[i] + shift) % 3
+            w *= r if shift == 0 else (1 - r) / 2
+        a, b = score(z)
+        buckets[0 if a > b else 1 if a == b else 2].append(w)
+        original.append(w * a / 24)
+        replay.append(w * b / 24)
+    masses = [fsum(group) for group in buckets]
+    assert len(original) == 59049
+    assert abs(fsum(masses) - 1) < 1e-10
+    for shift in range(3):
+        shared = [3 if c == 3 else (c + shift) % 3 for c in y]
+        assert score(shared) == (12, 6)
+    print(r, masses, fsum(original), fsum(replay),
+          fsum(original) - fsum(replay))
+```
+
+**Suggested interface wording:** “Under independent simulated label changes, replay was closer in about 63% of the scenario mass. Different patterns of shared mistakes can change this number.” Keep the assumptions available beside the result. Never present it as a confidence score about the student, the school or the truth of an opinion.
+
+## 15. Measure the cost of choosing the wrong order
+
+**Proposed extension.** Keep the #25 metrics unchanged for reproducibility. Add the following companion report when the product must choose whether to offer replay. A model may predict the sign correctly on many easy discussions and still fail badly on a few consequential ones.
+
+For each discussion compute the gold gain G at the declared depth using reviewed labels. Let H be predicted gain on the same two orders. Set a nonnegative practical margin m on development data. Choose replay for H > m, retain original for H < −m and display both without recommendation otherwise.
+
+| Quantity | Definition | What it catches |
+|---|---|---|
+| Gain MAE | Mean absolute value of H − G | Magnitude error even when the sign agrees |
+| False replay recommendation | Count of H > m and G < −m divided by all replay recommendations | Strong recommendations pointing the wrong way |
+| Recommendation coverage | Fraction of eligible discussions with absolute H above m | Apparent gains from avoiding difficult cases |
+| Realized decision regret | Best available gold TVD subtracted from the selected order's gold TVD | Size of the avoidable error |
+| Worst-slice harm | Largest predeclared slice increase in regret vs baseline, with group count | Averages hiding localized failure |
+| Abstention cost | Number of deferred decisions and measured review effort | Unfunded transfer of work to a person |
+
+Report ties and near-ties separately. A zero denominator produces an undefined rate. When both orders are shown without a recommendation, report conditional regret on decisions and a separate policy-level result with an explicit fallback such as retaining the original. Never assign zero loss to every deferral. Include a comparator that always retains original.
+
+### Separate prediction quality from ranking quality
+
+Use a crossed design to diagnose failures. Outcomes use the same eligible sample and depth.
+
+| Labels used to build order | Labels used to score | Interpretation |
+|---|---|---|
+| Reviewed | Reviewed | Reference behavior of the ranking method |
+| Predicted | Reviewed | Realized exposure quality of the proposed ranking |
+| Predicted | Predicted | What the interface would report about its own order |
+| Reviewed | Predicted | Measurement error on a fixed reference order |
+
+The gap between the middle two rows measures a potential reporting error on the same predicted order. The gap between the first two measures the effect of changing the order-construction labels while judging both with the same reference. The reviewed-label order is a diagnostic comparator. A greedy reference need not be globally optimal.
+
+For a deployable system freeze the prediction-built permutation before accessing reference labels. Keep the reviewed-order branch isolated from model inputs. Do not drop threads where the two rankings happen to coincide.
+
+## 16. Experiment plan and stopping rules
+
+Select one row at a time. Each experiment needs one primary endpoint, a practical improvement threshold, a budget and an owner before it begins. The rows below are proposals, not completed runs.
+
+| Priority | Question | Matched comparison | Decision |
+|---|---|---|---|
+| 1 | Does the conclusion depend on a hidden independence assumption? | Independent and shared-error scenarios at matched marginals | Require an assumption label whenever conclusions differ |
+| 2 | Does target context prevent polarity mistakes? | Same text, paired propositions, comment-only vs target-conditioned model | Require improvement on target-sensitive pairs and no predeclared guardrail breach |
+| 3 | Does semantic retrieval help with missing context? | No context, allowed parent only, retrieved context at the same token budget | Reject gains attributable to leaked labels or irrelevant quotes |
+| 4 | Can one review prevent more consequential errors? | Fixed one-slot budget across margin, impact and simpler queues | Retain the cheapest policy within the declared equivalence margin if equivalence is supported |
+| 5 | Does the exercise teach transferable judgment? | Independent unseen discussion after matched time with a table or replay | Report learning only with approved participant evidence |
+
+### Korean challenge pairs for development
+
+These are constructed checks. A second Korean-speaking reviewer should verify the target and ambiguity policy before treating them as reference judgments.
+
+| Proposition or context | Text | Expected check |
+|---|---|---|
+| Ban phones at lunch | 점심시간에는 휴대폰을 쓸 수 있어야 해요. | Oppose the ban |
+| Allow phones at lunch | 점심시간에는 휴대폰을 쓸 수 있어야 해요. | Same text, support the new proposition |
+| Ban phones at lunch | “금지하자”는 의견에는 동의하지 않아요. | Reported words must not override explicit disagreement |
+| Ban phones at lunch | 운동장도 포함인가요? | A scope question alone leaves stance unresolved |
+| Ban phones at lunch | 가족 연락은 중요하지만, 예외를 둔다면 금지에 찬성해요. | Preserve the condition and distinguish topic from stance |
+| Ban phones at lunch | 저도요. | Without a parent, do not infer agreement with the proposition |
+
+Add spacing, emoji and paraphrase variants as linked families. Reversing a proposition is not automatically a valid label inversion for conditional or ambiguous language. Preserve examples where a reviewer reasonably abstains.
+
+### Statistical decision card
+
+- Choose one independent unit. For related discussions, use the family as the resampling block. Preserve the full vector of baseline and candidate outcomes together.
+- Decide whether families or discussions carry equal weight. Recompute the same estimand in every bootstrap sample. Aggregate repeated generations inside each unit first.
+- For a planned paired analysis, record a fixed seed, number of draws, interval method and confidence level. A possible starting plan is 10,000 paired cluster draws with a 95% percentile interval. This cannot compensate for a tiny or biased sample.
+- Estimate the required independent group count from pilot variation and the minimum useful effect. Reserve an untouched sample. If precision is inadequate, report inconclusive and the observed deltas.
+- Name one primary endpoint and depth. For multiple confirmatory claims, prespecify a correction or hierarchical order. Avoid repeated unplanned checks of the same holdout.
+- For a cheaper replacement, predeclare a noninferiority margin and require the lower bound on benefit to exceed its negative. For a two-sided equivalence claim, require the entire chosen interval inside both margins. A nonsignificant difference alone establishes neither.
+
+## 17. Harness design for coding agents
+
+Adapt the [ECC evaluation harness](https://github.com/affaan-m/ECC/blob/main/skills/eval-harness/SKILL.md) to the current repository. Define the behavior and the regression before implementation. Use the repository's own commands. No external skill installation, hidden hook or background action is implied.
+
+| Trigger | Smallest relevant check | Evidence before expanding scope |
+|---|---|---|
+| Documentation edit | Check paths, anchors, fences, examples and changed numeric claims | Raw Markdown diff and successful reproduction of affected examples |
+| Readiness adapter | Inventory mismatch, duplicate family, span alignment and predictor input shape | No reference-only field reaches the predictor |
+| Review selector | Cancellation fixture and one equal-budget comparator | Report outcomes and selected indices, not exit code alone |
+| Probability aggregation | Exhaustive oracle on a small case plus invalid input | All three masses, means, unit mass and explicit assumptions |
+| Case or display change | Same case, depth, selected policy and reset in the browser | No stale scenario or changed source label |
+| Model or prompt change | Target-sensitive pairs, schema failure, unsupported evidence and one controlled baseline | Repeated outputs, coverage, cost and actual failure examples |
+
+Select commands after confirming the relevant branch contains each file.
+
+```sh
+node --test core/analysis/readiness.test.js
+node --test core/analysis/cancellation.test.js
+node --test core/analysis/uncertainty.test.js
+node --test demo/lab/server.test.js
+```
+
+For stochastic agents use independent attempts with identical starting state and budget. Record first-attempt success, at-least-one success in a fixed batch and all-attempt success separately. Report batch count, retries and tool failures. A system that selects the best attempt using hidden answers is invalid. Never accept an unauthorized side effect because the final answer looks correct.
+
+Use exact arithmetic and schema checks first. Use a human reviewer for ambiguous meaning. A model grader may triage only after agreement and bias checks on a separate set. Hide candidate identity where possible and reverse presentation order to test position effects.
+
+Keep an approved public regression set separate from the private evaluation store. When a confirmed failure is learned from, log the responsible layer, smallest reproducer, owner and preventive check. Retire any exposed holdout family from future confirmation. Do not automatically convert student guesses, hypothetical edits or user preferences into training labels.
+
+## 18. Promotion record
+
+A proposed record for an experiment tracker follows. It is not an API payload. Missing measurements stay null. No promotion follows from creating the record.
+
+```json
+{
+  "status": "NOT_TESTED",
+  "claim": "Lower fixed-order gain error on unseen target families",
+  "primary": "discussion_mean_absolute_gain_error",
+  "depth": 3,
+  "review_budget": 1,
+  "order_source": "frozen_before_reference_access",
+  "target_population": null,
+  "dataset_revision": null,
+  "split_manifest": null,
+  "baseline_revision": null,
+  "candidate_revision": null,
+  "independent_groups": null,
+  "minimum_useful_benefit": null,
+  "coverage_floor": null,
+  "maximum_slice_harm": null,
+  "latency_budget_ms": null,
+  "cost_budget_per_usable_decision": null,
+  "paired_benefit_interval": null,
+  "failed_checks": [],
+  "reviewer": null,
+  "rollback_revision": null,
+  "decision": "HOLD"
+}
+```
+
+| Verdict | Required action |
+|---|---|
+| INVALID | Quarantine contaminated or mismatched runs. Correct the protocol and use fresh evidence. |
+| HOLD | Preserve the baseline when decisive evidence, safety checks, budgets or independent review are missing. |
+| REJECT | Retain the failure case and remove the candidate from the proposed scope when a hard guardrail fails. |
+| LIMITED | Allow only the explicitly reviewed use, such as a labeled synthetic demonstration. |
+| PROMOTE | Require a predeclared benefit or noninferiority decision, all guardrails, a named reviewer and tested rollback. External release remains a separate decision. |
+
+After a change, track invalid output, missing references, abstention, latency and subgroup shifts on approved observations. A drift alert calls for review. It does not supply new gold labels. Restore the previous verified implementation if a binding or privacy control fails. Keep the deterministic offline exercise available.
+
+### What the team can responsibly demonstrate now
+
+The public example supports an inspectable explanation of how order and judgment assumptions affect a numerical comparison. The shared-shift construction adds a falsifiable test of the independence assumption. Neither establishes that a learned model is calibrated, that actual mistakes follow either mechanism or that students learn more. Demonstrate only controls available on the recorded revision.
+
+## 19. Research anchors
 
 | Method | How it changes this protocol |
 |---|---|
@@ -235,4 +515,13 @@ Reviewer / fallback / reproduction
 | [PPO](https://arxiv.org/abs/1707.06347) | Treat policy training as a separate controlled experiment |
 | [Model Cards](https://arxiv.org/abs/1810.03993) | Record intended use, limitations and slices before promotion |
 
-The references motivate tests. They do not establish performance for this project.
+### Additional methods used in this revision
+
+| Source | Local application |
+|---|---|
+| [Dealing with Disagreements](https://aclanthology.org/2022.tacl-1.6/) | Preserve independent judgments and test sensitivity to adjudication |
+| [Evaluating model calibration in classification](https://proceedings.mlr.press/v89/vaicenavicius19a.html) | Name the calibrated outcome and expose the limits of a single bin-based score |
+| [Can You Trust Your Model’s Uncertainty?](https://papers.nips.cc/paper_files/paper/2019/hash/8558cb408c1d76621371888657d2eb1d-Abstract.html) | Evaluate uncertainty again under domain shift |
+| [The Hitchhiker’s Guide to Testing Statistical Significance in NLP](https://aclanthology.org/P18-1128/) | Match the statistical comparison to the unit and task |
+
+The dependence counterexample is derived here from the public fixture and the definition of TVD. The references motivate tests. They do not establish performance for this project.
