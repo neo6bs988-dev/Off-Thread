@@ -7,6 +7,7 @@ const {normalizeYouTube} = require('../../core/normalize/observation');
 const {snapshot} = require('../../core/bridge/snapshot');
 const {stability} = require('../../core/analysis/stability');
 const {analyze,transitions} = require('../../core/analysis/sensitivity');
+const {uncertainty}=require('../../core/analysis/uncertainty');
 const {review} = require('../../core/analysis/review');
 
 const cases = new Map(require('./cases').map(item=>[item.id,prepare(item)]));
@@ -33,8 +34,10 @@ function analysis({binding,stance},target,fixture) {
   const radius=stability(y,order,3,'resolved');
   const single=analyze(y,3,'resolved',order).metrics.improvement.min;
   const input={target,revision:binding,y};
-  const entries=y.flatMap((v,index)=>v===null?[]:[{index,p:[1,-1,0].map(c=>c===v ? 0.8 : 0.1)}]);
-  const priority=review(input,{target:input.target,revision:binding,source:'synthetic',entries},
+  const vectors=(confidence,other)=>y.flatMap((v,index)=>v===null?[]:[{index,p:[1,-1,0].map(c=>c===v ? confidence : other)}]);
+  const batch={target,revision:binding,source:'synthetic',entries:vectors(.8,.1)};
+  const scenarios=[batch,{...batch,entries:vectors(.6,.2)}].map(b=>uncertainty(input,b,order,3));
+  const priority=review(input,batch,
     {policy:'impact',metric:'improvement',order,k:3,budget:1})[0];
 
   // Return to the integer TVD grid so that mathematically equal values tie in the UI.
@@ -49,7 +52,7 @@ function analysis({binding,stance},target,fixture) {
   }));
   if (!priority || (radius.gain>=0 && single!==radius.singleMin) || original!==radius.original || frozen!==radius.frozen)
     throw new Error('Inconsistent lab analysis');
-  fixture.cache={binding,value:{changes,radius,single,review:priority}};
+  fixture.cache={binding,value:{changes,radius,single,review:priority,scenarios}};
   return structuredClone(fixture.cache.value);
 }
 

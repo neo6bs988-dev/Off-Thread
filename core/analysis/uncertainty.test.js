@@ -43,7 +43,10 @@ function compare(args){
 test('joint exposure agrees with exhaustive labels on every lab discussion',()=>{
   for(const {id} of require('../../demo/lab/cases')){
     const {y,order}=reveal(50,50,id);
-    compare(setup(y,order));
+    const args=setup(y,order);
+    compare(args);
+    for(const e of args[1].entries) e.p=codes.map(c=>c===y[e.index] ? .6 : .2);
+    compare(args);
   }
 });
 test('unequal probabilities, fixed unknowns and every prefix',()=>{

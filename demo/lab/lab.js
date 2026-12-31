@@ -110,7 +110,25 @@ function experiment(){
     <p>검토 후보 ${no(review.index)}번 · 기대 절대 변화 ${num(review.impact)}</p><small>가정한 확률 80/10/10으로 계산한 참고 순위</small>
     </article></div>
     <p>찬성·반대·중립 사이만 변경합니다. 판단 유보는 고정하며 매번 원본에서 한 건만 바꿉니다. 실제 행동이나 모집단에 대한 결론은 내릴 수 없습니다.</p>
+    <article class="card">
+    <h2>여러 판단이 동시에 달라진다면?</h2>
+    <p>합성 확률 실험입니다. 실제 AI 정확도나 여론을 뜻하지 않습니다. 위에서 바꾼 한 건은 제외하고 원본 분류에서 다시 시작합니다.</p>
+    <label>각 원본 분류가 유지될 확률
+    <select id="assumption"><option value="0">80% 유지 · 다른 두 입장 각각 10%</option>
+    <option value="1">60% 유지 · 다른 두 입장 각각 20%</option></select></label>
+    <div id="joint" role="status" aria-atomic="true"></div>
+    <p>댓글별 판단은 서로 독립이라고 가정합니다. 판단 유보는 그대로 두고 두 순서의 처음 세 댓글을 비교합니다.
+    판단 오류가 함께 발생하거나 실제 오류율을 모르면 우열에 대한 판단을 보류하세요.</p></article>
     ${evidence()}<button id="back">← 예측 결과 다시 보기</button>`);
+  function joint(){
+    const s=result.scenarios[+$('assumption').value];
+    $('joint').innerHTML=[['원래 순서 우세',s.originalWins],['동률',s.tie],['대안 순서 우세',s.alternativeWins]]
+      .map(([name,p])=>`<div class="line">${name}<b>${pct(p)}</b></div>
+      <meter aria-label="${name}" min="0" max="1" value="${Math.min(1,p)}"></meter>`).join('')+
+      `<p>평균 TVD　원래 ${num(s.original)} · 대안 ${num(s.alternative)} · 평균 개선량 ${num(s.gain)}</p>`;
+  }
+  $('assumption').onchange=joint;
+  joint();
   function update(){
     const i=+$('item').value;
     const c=changes.find(x=>x.i===i&&x.to===+$('choice').value);

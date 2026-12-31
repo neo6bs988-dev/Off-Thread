@@ -47,6 +47,9 @@ function uncertainty(input,batch,order,k) {
     else if(a>b) alternativeWins+=mass;
     else tie+=mass;
   }
-  return {original,alternative,gain:original-alternative,originalWins,alternativeWins,tie,peak};
+  const total=originalWins+alternativeWins+tie;
+  if(Math.abs(total-1)>1e-10) throw new Error('Invalid joint mass');
+  return {original:original/total,alternative:alternative/total,gain:(original-alternative)/total,
+    originalWins:originalWins/total,alternativeWins:alternativeWins/total,tie:tie/total,peak};
 }
 module.exports={uncertainty};
