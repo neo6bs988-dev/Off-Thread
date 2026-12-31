@@ -5,7 +5,9 @@ const path = require('node:path');
 const schema = require('../../youtube-capture-demo/src/shared/schema');
 const {normalizeYouTube} = require('../../core/normalize/observation');
 const {snapshot} = require('../../core/bridge/snapshot');
-const {measure} = require('../engine');
+const {stability} = require('../../core/analysis/stability');
+const {analyze,transitions} = require('../../core/analysis/sensitivity');
+const {review} = require('../../core/analysis/review');
 
 // Synthetic, manually authored. Topic tags are independent of stance.
 const rows = [
@@ -38,37 +40,40 @@ function prepare() {
   return {start,preview:{...start().preview,target:target.text}};
 }
 const {start,preview}=prepare();
-const has=file=>fs.existsSync(path.join(__dirname,'../../core/analysis',file));
-function extensions(y,order) {
-  const extra={};
-  if (has('stability.js')) extra.radius=require('../../core/analysis/stability').stability(y,order,3,'resolved');
-  if (has('sensitivity.js')) extra.single=require('../../core/analysis/sensitivity')
-    .analyze(y,3,'resolved',order).metrics.improvement.min;
-  if (has('review.js')) {
-    const input={target:'lunch',revision:'manual-1',y};
-    const entries=y.flatMap((v,index)=>v===null?[]:[{index,p:[1,-1,0].map(c=>c===v ? 0.8 : 0.1)}]);
-    extra.review=require('../../core/analysis/review').review(input,
-      {target:input.target,revision:input.revision,source:'synthetic',entries},
-      {policy:'impact',metric:'improvement',order,k:3,budget:1})[0];
-  }
-  return extra;
+// Only one fixed synthetic case. Never cache a participant's guesses.
+let cache;
+function analysis({binding,stance}) {
+  if (cache?.binding===binding) return structuredClone(cache.value);
+  const {y,order,original,frozen}=stance;
+  const radius=stability(y,order,3,'resolved');
+  const single=analyze(y,3,'resolved',order).metrics.improvement.min;
+  const input={target:'lunch',revision:binding,y};
+  const entries=y.flatMap((v,index)=>v===null?[]:[{index,p:[1,-1,0].map(c=>c===v ? 0.8 : 0.1)}]);
+  const priority=review(input,{target:input.target,revision:binding,source:'synthetic',entries},
+    {policy:'impact',metric:'improvement',order,k:3,budget:1})[0];
+
+  // Return to the integer TVD grid so that mathematically equal values tie in the UI.
+  const scale=2*3*y.length;
+  const left=transitions(y,3,'original');
+  const right=transitions(y,3,'frozen',order);
+  const changes=y.flatMap((from,i)=>from===null?[]:[1,-1,0].flatMap((to,b)=>{
+    if (to===from) return [];
+    const j=3*i+b;
+    return [{i,to,left:Math.round((original+left[j])*scale)/scale,
+      right:Math.round((frozen+right[j])*scale)/scale}];
+  }));
+  if (!priority || single!==radius.singleMin || original!==radius.original || frozen!==radius.frozen)
+    throw new Error('Inconsistent lab analysis');
+  cache={binding,value:{changes,radius,single,review:priority}};
+  return structuredClone(cache.value);
 }
 
 function reveal(topic,support) {
   if (![topic,support].every(x=>Number.isInteger(x)&&x>=0&&x<=100)) throw new RangeError();
   const result=start().predict(topic);
   const {y,order,original,frozen}=result.stance;
-  // Keep both permutations fixed. Calculate every legal single edit after prediction.
-  const ids=y.map((_,i)=>i);
-  const distance=(z,indices)=>measure({version:'ot-demo-1',target:preview.target,
-    items:indices.map(i=>({id:String(i),text:rows[i][1],stance:z[i]}))}).originalTvd[2];
-  const changes=y.flatMap((from,i)=>from===null?[]:[1,-1,0].filter(v=>v!==from).map(to=>{
-    const z=y.slice();
-    z[i]=to;
-    return {i,to,left:distance(z,ids),right:distance(z,order)};
-  }));
-  return {topic:result.topic,support:support/100,y,order,original,frozen,changes,
-    comments:rows.map(([,text,tag,reason])=>({text,tag:!!tag,reason})),...extensions(y,order)};
+  return {topic:result.topic,support:support/100,y,order,original,frozen,
+    comments:rows.map(([,text,tag,reason])=>({text,tag:!!tag,reason})),...analysis(result)};
 }
 
 function server() {
@@ -93,9 +98,15 @@ function server() {
       let body='';
       for await(const chunk of req){body+=chunk;if(body.length>128)return send(413,null);}
       const {topic,support}=JSON.parse(body);
-      send(200,reveal(topic,support));
+      if (![topic,support].every(x=>Number.isInteger(x)&&x>=0&&x<=100)) return send(400,null);
+      try { send(200,reveal(topic,support)); }
+      catch { send(500,{error:'Analysis unavailable'}); }
     } catch {send(400,null);}
   });
 }
-if(require.main===module) server().listen(4173,'127.0.0.1',()=>console.log('http://127.0.0.1:4173'));
+if(require.main===module) {
+  const port=Number(process.env.LAB_PORT??4173);
+  if (!Number.isInteger(port)||port<1024||port>65535) throw new RangeError('Invalid LAB_PORT');
+  server().listen(port,'127.0.0.1',()=>console.log('http://127.0.0.1:'+port));
+}
 module.exports={server,reveal};

@@ -40,9 +40,23 @@ test('independent prefix recount for each fixed-order edit and original',()=>{
   }
   assert.deepEqual([d.original,d.frozen],[.5,.25]);
   assert.ok(d.changes.some(c=>c.left<c.right));
-  if(d.radius){
-    assert.equal(d.radius.reverse.radius,1);
-    assert.equal(d.single,d.radius.singleMin);
-    assert.ok(d.review.impact>0);
-  }
+  assert.ok(d.radius && d.review && Number.isFinite(d.single));
+  assert.equal(d.radius.reverse.radius,1);
+  assert.equal(d.single,d.radius.singleMin);
+  assert.ok(d.review.impact>0);
+});
+
+test('fixed fixture reuses analysis without retaining answers or caller mutations',()=>{
+  const a=reveal(0,100);
+  a.radius.reverse.edits.length=0;
+  a.changes.length=0;
+  a.y.fill(null);
+  const b=reveal(100,0);
+  assert.deepEqual([a.topic.guess,a.support,b.topic.guess,b.support],[0,1,1,0]);
+  assert.equal(b.changes.length,20);
+  const [edit]=b.radius.reverse.edits;
+  const witness=b.changes.find(c=>c.i===edit.index && c.to===edit.to);
+  assert.ok(witness.left<witness.right);
+  assert.equal(b.y[edit.index],edit.from);
+  assert.equal(b.review.index,2);
 });

@@ -78,8 +78,7 @@ function show(){
 }
 function experiment(){
   const {comments,y,order,changes,original,frozen,radius,single,review}=result;
-  const worst=changes.reduce((a,b)=>a.left-a.right<=b.left-b.right?a:b);
-  const example=radius?.reverse.edits[0]??{index:worst.i,to:worst.to};
+  const example=radius.reverse.edits[0];
   const track=(name,a)=>`<b>${name}</b><div class="track">${a.map(i=>'<b>'+no(i)+'</b>').join('')}</div>`;
   page(2,'판단 하나로 결론이 바뀔까요?',
     '초록색은 먼저 보이는 세 댓글입니다. 대안 순서는 입장별 전체 비율을 따라가며, 실험 중에는 두 순서가 고정됩니다.',
@@ -94,9 +93,9 @@ function experiment(){
     <div id="live" role="status" aria-atomic="true"></div>
     <p>첫 세 댓글과 전체 입장 분포의 차이를 0~1로 표시합니다. 0이면 두 분포가 같습니다.</p>
     <h2>기존 판단의 안정성</h2>
-    <p>한 건 변경 시 최저 개선량　${num(single??(worst.left-worst.right))}</p>
-    ${radius?`<p>우위 소실 최소 ${radius.loss.radius}건 · 역전 최소 ${radius.reverse.radius}건</p>`:''}
-    ${review?`<p>검토 후보 ${no(review.index)}번 · 기대 절대 변화 ${num(review.impact)}</p><small>가정한 확률 80/10/10으로 계산한 참고 순위</small>`:''}
+    <p>한 건 변경 시 최저 개선량　${num(single)}</p>
+    <p>우위 소실 최소 ${radius.loss.radius}건 · 역전 최소 ${radius.reverse.radius}건</p>
+    <p>검토 후보 ${no(review.index)}번 · 기대 절대 변화 ${num(review.impact)}</p><small>가정한 확률 80/10/10으로 계산한 참고 순위</small>
     </article></div>
     <p>찬성·반대·중립 사이만 변경합니다. 판단 유보는 고정하며 매번 원본에서 한 건만 바꿉니다. 실제 행동이나 모집단에 대한 결론은 내릴 수 없습니다.</p>
     ${evidence()}<button id="back">← 예측 결과 다시 보기</button>`);
