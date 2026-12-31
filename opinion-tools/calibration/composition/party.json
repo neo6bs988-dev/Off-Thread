@@ -1,0 +1,189 @@
+{
+ "뜻": "[찬성 %, 반대 %]. 숫자가 하나면 찬성만. 정당별 값이 전체 값과 맞지 않으면 계산에서 로짓을 같은 만큼 옮긴다",
+ "값": {
+  "tariffs": {
+   "보수": [
+    71,
+    28
+   ],
+   "진보": [
+    7,
+    93
+   ],
+   "질문": "관세 인상 찬성/반대",
+   "출처": "https://www.pewresearch.org/politics/2026/02/04/americans-largely-disapprove-of-trumps-tariff-increases/"
+  },
+  "drugs": {
+   "보수": [
+    40
+   ],
+   "진보": [
+    85
+   ],
+   "질문": "마리화나 합법화 찬성",
+   "출처": "https://norml.org/news/2025/11/13/gallup-nearly-two-thirds-of-adults-favor-legalizing-marijuana-but-support-dips-among-republicans/",
+   "참고": "찬성 비율만 공개됨. 갤럽 자료를 옮긴 곳"
+  },
+  "ai_rules": {
+   "보수": [
+    52
+   ],
+   "진보": [
+    73
+   ],
+   "질문": "AI 규제가 충분하지 않을까 봐 더 걱정",
+   "출처": "https://www.pewresearch.org/chart/large-shares-in-both-parties-are-more-concerned-about-not-enough-ai-regulation-a-sentiment-that-has-risen-among-democrats/",
+   "참고": "찬성 비율만 공개됨. 표의 열 순서가 불분명해 제목에 맞춰 읽음"
+  },
+  "healthcare": {
+   "보수": [
+    41,
+    59
+   ],
+   "진보": [
+    90,
+    10
+   ],
+   "질문": "정부가 의료 보장을 책임져야 함",
+   "출처": "https://www.pewresearch.org/short-reads/2025/12/10/most-americans-say-government-has-a-responsibility-to-ensure-health-care-coverage/"
+  },
+  "unions": {
+   "보수": [
+    52,
+    43
+   ],
+   "진보": [
+    89,
+    5
+   ],
+   "질문": "노조 지지",
+   "출처": "https://news.gallup.com/file/poll/713984/20260901LaborUnions.pdf"
+  },
+  "nuclear": {
+   "보수": [
+    69
+   ],
+   "진보": [
+    52
+   ],
+   "질문": "원전 확대 찬성",
+   "출처": "https://www.pewresearch.org/short-reads/2025/10/16/support-for-expanding-nuclear-power-is-up-in-both-parties-since-2020/",
+   "참고": "찬성 비율만 공개됨"
+  },
+  "guns": {
+   "보수": [
+    16,
+    81
+   ],
+   "진보": [
+    89,
+    10
+   ],
+   "질문": "총기 판매법을 더 엄격하게/그대로거나 덜",
+   "출처": "https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx"
+  },
+  "gaza": {
+   "보수": [
+    66,
+    30
+   ],
+   "진보": [
+    20,
+    74
+   ],
+   "질문": "이스라엘에 경제·군사 지원 추가",
+   "출처": "https://www.jta.org/2026/05/19/united-states/two-polls-find-growing-split-among-republicans-over-support-for-israel",
+   "참고": "민주당 값: https://www.timesofisrael.com/three-quarters-of-democrats-oppose-aid-to-israel-poll-finds/"
+  },
+  "death_penalty": {
+   "보수": [
+    73
+   ],
+   "진보": [
+    28
+   ],
+   "질문": "살인범 사형 찬성",
+   "출처": "https://news.gallup.com/poll/716483/death-penalty-support-drops-below-majority-level.aspx",
+   "참고": "찬성 비율만 공개됨"
+  },
+  "ukraine": {
+   "보수": [
+    54
+   ],
+   "진보": [
+    78
+   ],
+   "질문": "우크라이나 군사 지원 유지 또는 확대",
+   "출처": "https://globalaffairs.org/research/public-opinion-survey/fewer-americans-support-providing-economic-and-military-aid-ukraine",
+   "참고": "찬성 비율만 공개됨"
+  },
+  "abortion": {
+   "보수": [
+    36
+   ],
+   "진보": [
+    84
+   ],
+   "질문": "모두 또는 대부분의 경우 합법",
+   "출처": "https://www.pewresearch.org/politics/2026/03/12/majority-of-americans-continue-to-say-abortion-should-be-legal-in-all-or-most-cases/",
+   "참고": "찬성 비율만 공개됨"
+  },
+  "books": {
+   "보수": [
+    59
+   ],
+   "진보": [
+    16
+   ],
+   "질문": "공립학교의 책 제한",
+   "출처": "https://knightfoundation.org/wp-content/uploads/2024/08/Americans-Views-on-Book-Restrictions-in-U.S.-Public-Schools-2024.pdf",
+   "참고": "찬성 비율만 공개됨"
+  },
+  "religion": {
+   "보수": [
+    72,
+    27
+   ],
+   "진보": [
+    30,
+    69
+   ],
+   "질문": "교실에 십계명 걸기",
+   "출처": "https://www.pewresearch.org/short-reads/2026/06/22/many-americans-favor-prayer-in-public-schools-but-few-think-it-should-be-mandatory/"
+  },
+  "school_phones": {
+   "보수": [
+    55
+   ],
+   "진보": [
+    44
+   ],
+   "질문": "학교에서 하루 종일 휴대폰 금지",
+   "출처": "https://www.pewresearch.org/short-reads/2026/07/29/more-americans-now-support-than-oppose-all-day-school-cellphone-bans/",
+   "참고": "찬성 비율만 공개됨"
+  },
+  "vaccines": {
+   "보수": [
+    42
+   ],
+   "진보": [
+    68
+   ],
+   "질문": "정부가 부모에게 자녀 백신을 요구",
+   "출처": "https://news.gallup.com/poll/717203/perceived-importance-childhood-vaccines-edges.aspx",
+   "참고": "찬성 비율만 공개됨"
+  }
+ },
+ "못 찾음": [
+  "school_choice",
+  "gambling",
+  "immigration",
+  "police",
+  "remote_work",
+  "trans_rights",
+  "self_driving",
+  "same_sex_marriage",
+  "voting",
+  "meat"
+ ]
+}
