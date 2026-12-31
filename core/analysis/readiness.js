@@ -44,8 +44,8 @@ function audit({dataset,version,items},inventory){
       if(partitions.has(fingerprint)) duplicates++;
       lock(fingerprint,bucket);
     }
-    check(Array.isArray(item.topicIds)&&new Set(item.topicIds).size===item.topicIds.length&&
-      item.topicIds.every(id=>ids.has(id)));
+    check(Array.isArray(item.topicIds)&&item.topicIds.length<=rows.length&&new Set(item.topicIds).size===item.topicIds.length&&
+      Array.from(item.topicIds).every(id=>ids.has(id)));
   }
   check(!pending.size);
   return {discussions:items.length,duplicates};

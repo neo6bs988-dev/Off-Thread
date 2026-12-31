@@ -59,3 +59,7 @@ test('reject stale target, invalid evidence, invalid probabilities and timeout',
     }));
   await assert.rejects(score(record,()=>new Promise(()=>{})),/unavailable/);
 });
+
+test('missing topic slots cannot bypass membership validation',()=>{
+  assert.throws(()=>audit({...manifest,items:[{...item,topicIds:Array(1)}]},['r1']));
+});
