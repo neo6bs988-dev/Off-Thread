@@ -1824,7 +1824,3 @@ discover:
 
 The architecture exists to make that investigation reliable,
 understandable and reproducible.
-| PROPOSED | The [adapter and replay contract](CONTRACT.md) and student session still need an integrated test. |
-| NOT_VERIFIED | Live platform compatibility, classroom learning gains and classification accuracy require separate evidence. |
-
-Inspect each extension's `src/shared/schema.js` before mapping records. Instagram and YouTube expose `commentKey`. Reddit also carries `commentId`. Treat missing or colliding keys as validation failures until the adapter can demonstrate stable identity.
