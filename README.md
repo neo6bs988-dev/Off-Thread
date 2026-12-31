@@ -1,19 +1,91 @@
 # Off-Thread
 
-**Read three comments. Predict the rest.**
+## Read three comments. Predict the rest.
 
-Three students support a school policy. The fourth raises an objection. If you stopped scrolling at three, what would you think the school wanted?
+**How much of your first impression comes from what people
+said, and how much comes from what you happened to see first?**
 
-Off-Thread lets students test that inference. We hold the comments and their labels fixed, change the order, and measure which perspectives a reader encounters before leaving.
+Imagine opening a discussion about a school policy.
 
-**Built for [COSMO HACKS 2026](https://cosmohacks.devpost.com/) · Tech for Student & Community Life**
+The first three comments support it.
 
-[Try the exercise](#the-experience) · [Run the demos](#run-the-demos) · [Architecture](#architecture) · [Benchmarks](#benchmarks) · [Reproduce](#reproduce) · [Contributor guide](#engineering-and-reproducibility)
+You predict overwhelming agreement.
 
-> **Development snapshot · [a332cdd](https://github.com/neo6bs988-dev/Off-Thread/tree/a332cddb615f49f5b75fd79658be7e71a7e08bd0)**
->
-> Three capture extensions are public. The Korean analysis app runs as a separate local prototype. The exercise below works inside GitHub, and the embedded experiment runs with Python alone. The public extensions do not yet feed a shared analysis screen.
+The fourth comment introduces an objection that changes
+your understanding of the entire discussion.
 
+What if that fourth comment had appeared second?
+
+Off-Thread turns this question into an interactive,
+measurable experiment in media literacy.
+
+We investigate how exposure order, interpretation and
+uncertainty influence what a reader encounters in an
+observed discussion.
+
+Students can make a prediction, inspect the complete
+observed sample, compare alternative reading orders and
+investigate the assumptions behind an analysis.
+
+**Built for [COSMO HACKS 2026](https://cosmohacks.devpost.com/)
+· Tech for Student & Community Life**
+
+[Try the exercise](#the-experience) ·
+[Run locally](#run-the-demos) ·
+[Architecture](#architecture) ·
+[Benchmarks](#benchmarks) ·
+[Reproduce](#reproduce) ·
+[Contribute](CONTRIBUTING.md)
+
+---
+
+### The central idea
+
+The same discussion can create different first impressions.
+
+Off-Thread makes this difference measurable by holding
+the observed comments fixed and changing their exposure order.
+
+Our research extends this comparison with another question:
+
+**How much would the interpretation have to change before
+our analytical conclusion changes?**
+
+This connects media literacy with computational measurement,
+human judgment and uncertainty-aware AI engineering.
+
+### Start locally
+
+The offline exercise is available in
+[`demo/index.html`](demo/index.html).
+
+Open it from a local checkout in a supported browser.
+
+No capture extension or external inference service is
+required for the basic synthetic exercise.
+
+See the [demo guide](docs/DEMO.md) for reproduction steps.
+
+### Development status
+
+The repository contains an offline exercise, platform
+capture prototypes and reproducible mathematical evaluation
+components.
+
+Additional normalization, interpretation, reliability,
+machine learning and interactive research capabilities may
+be under development in separate branches.
+
+See [open pull requests](https://github.com/neo6bs988-dev/Off-Thread/pulls)
+for current integration candidates.
+
+Features under review are distinguished from functionality
+available on the checked-out main branch.
+
+The examples and benchmark results in this document must
+be interpreted according to their stated evaluation scope.
+
+---
 ## The Problem
 
 How many comments does it take to convince you that everyone agrees?
