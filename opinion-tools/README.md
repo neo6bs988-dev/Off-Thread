@@ -1,80 +1,82 @@
 # opinion-tools
 
-**Give it an issue, and it returns a small set of real comments whose balance of support and opposition follows an estimate of US opinion.**
+[English](README.en.md)
 
-Online communities lean one way or another, so a plain sample of their comments misrepresents how divided people are. This Python code collects community comments, scores them, estimates how the whole country would split on the issue, and then picks **representative comments** to match that split. Off-Thread can place them next to a captured discussion to show which views the discussion is missing.
+**안건을 넣으면, 추정한 미국 여론의 찬반 비율에 맞춰 실제 댓글 몇 개를 대표로 뽑아 줍니다.**
 
-This page explains the whole system. You do not need to open the subfolders to follow it. Nothing else in this repository calls this code yet.
+온라인 커뮤니티는 저마다 한쪽으로 치우쳐 있습니다. 그래서 댓글을 그냥 모으면 사람들의 의견이 실제로 어떻게 갈리는지 알 수 없습니다. 이 파이썬 코드는 커뮤니티 댓글을 모아 채점하고, 미국 전체의 찬반 비율을 추정한 다음, 그 비율에 맞는 **대표 댓글**을 고릅니다. Off-Thread에서 캡처한 댓글 옆에 놓으면 그 댓글창에 어떤 의견이 빠져 있는지 볼 수 있습니다.
 
-## What goes in and what comes out
+이 페이지만 읽어도 전체를 알 수 있습니다. 이 레포의 다른 코드와는 아직 연결되어 있지 않습니다.
 
-| Input | Example |
+## 입력과 출력
+
+| 입력 | 예시 |
 |---|---|
-| Issue | Should US gun control be stricter? |
-| Axes, each with a low (-1) and a high (+1) end | Stance: against to for. Aggressiveness: mild to aggressive |
-| Number of comments | 8 |
+| 안건 | 미국의 총기 규제를 강화해야 하는가? |
+| 축 (낮은 쪽 -1, 높은 쪽 +1) | 입장: 반대 ↔ 찬성, 공격성: 온건 ↔ 공격적 |
+| 댓글 수 | 8개 |
 
-The output is the estimate and the selected comments. Run this example from the repository root. It needs numpy and scipy, but no AI and no extra data.
+출력은 추정한 찬반 비율과 고른 댓글입니다. 아래 명령을 레포 맨 위 폴더에서 실행하면 바로 볼 수 있습니다. numpy와 scipy만 있으면 되고, AI나 다른 자료는 필요 없습니다.
 
 ```sh
 pip install numpy scipy
 python3 opinion-tools/scoring/example.py
 ```
 
-**The comments in this example are invented.** The vote counts behind the estimate are real totals. The example has 13 comments to choose from, and it returns these 8:
+**이 예시의 댓글은 지어낸 것입니다.** 비율 계산에 쓴 찬반 글 수는 실제로 센 값입니다. 댓글 13개 가운데 다음 8개가 뽑힙니다. 실제 출력은 영어이고, 여기서는 한국어로 옮겼습니다.
 
-| Stance | Aggressiveness | Comment |
+| 입장 | 공격성 | 댓글 |
 |--:|--:|---|
-| +1.0 | -1.0 | Background checks should cover every sale, including private ones. |
-| +0.5 | -0.5 | I lean toward tighter rules, mostly for high-capacity magazines. |
-| +1.0 | +1.0 | How many more times do we have to watch this before Congress grows a spine? |
-| +1.0 | 0.0 | Safe storage laws are the least we can ask of gun owners. |
-| -1.0 | -1.0 | Rural police can be an hour away. People there need a way to defend themselves. |
-| -1.0 | +0.5 | Criminals ignore the rules, so you only disarm everyone else. |
-| -1.0 | 0.0 | The laws we already have are not enforced, so new ones will not help. |
-| 0.0 | -1.0 | I can see both sides and would like better data first. |
+| +1.0 | -1.0 | 개인 간 거래까지 모든 총기 판매에 신원 조회를 해야 한다. |
+| +0.5 | -0.5 | 규제를 강화하는 쪽에 가깝다. 특히 대용량 탄창은. |
+| +1.0 | +1.0 | 이런 일을 몇 번이나 더 봐야 의회가 정신을 차릴까? |
+| +1.0 | 0.0 | 총을 가진 사람에게 안전 보관 의무 정도는 요구할 수 있다. |
+| -1.0 | -1.0 | 시골에서는 경찰이 오는 데 한 시간이 걸리기도 한다. 스스로 지킬 방법이 필요하다. |
+| -1.0 | +0.5 | 범죄자는 규칙을 무시하니, 결국 나머지 사람만 무장 해제된다. |
+| -1.0 | 0.0 | 있는 법도 제대로 집행하지 않는데 새 법이 도움이 될 리 없다. |
+| 0.0 | -1.0 | 양쪽 다 이해가 간다. 더 나은 자료부터 보고 싶다. |
 
-| Result | Value |
+| 결과 | 값 |
 |---|--:|
-| Support in the community posts | 50.8% |
-| Estimated US support | 55.9% |
-| 95% range of the estimate | 36.8% to 72.5% |
-| Support among the selected comments that take a side | 4 of 7 (57.1%) |
+| 커뮤니티 글의 찬성률 | 50.8% |
+| 추정한 미국 찬성률 | 55.9% |
+| 추정값의 95% 범위 | 36.8~72.5% |
+| 뽑힌 댓글 중 찬반이 있는 것의 찬성률 | 7개 중 4개 (57.1%) |
 
-## How it works
+## 전체 흐름
 
 ```mermaid
 flowchart TD
-    A["1. Collect community posts on an issue"] --> B["2. Score each post on the axes"]
-    B --> C["3. Count support and opposition per community"]
-    C --> D["4. Estimate US support and its 95% range"]
-    B --> E["Pool of scored comments"]
-    D --> F["5. Select comments that match the estimate"]
+    A["1. 안건에 대한 커뮤니티 글 모으기"] --> B["2. 글마다 축 점수 매기기"]
+    B --> C["3. 커뮤니티별 찬반 글 수 세기"]
+    C --> D["4. 미국 찬성률과 95% 범위 추정"]
+    B --> E["채점한 댓글 모음"]
+    D --> F["5. 추정한 비율에 맞춰 댓글 고르기"]
     E --> F
-    F --> G["Representative comments"]
+    F --> G["대표 댓글"]
 ```
 
-### 1. Collect
+### 1. 모으기
 
-Posts are found with neutral search words, so that the words themselves do not favor a side. The same number is drawn at random from each community. Bots, bare links, repeated posts and copied slogans are removed. Estimates use Bluesky, Hacker News and Nostr. Truth Social is left out by default because its terms restrict automated collection. Writer names are not stored.
+검색어 때문에 한쪽 의견이 더 많이 잡히지 않도록 중립적인 단어로 찾습니다. 커뮤니티마다 같은 수를 무작위로 뽑고, 봇, 링크만 있는 글, 반복된 글, 복사한 문구는 뺍니다. 추정에는 블루스카이, 해커뉴스, 노스트르를 씁니다. 트루스소셜은 약관이 자동 수집을 제한해서 기본으로 뺍니다. 글쓴이 이름은 저장하지 않습니다.
 
-Code: [`collection/community/`](collection/community/), and `find()` in [`corrected_points.py`](scoring/corrected_points.py)
+코드: [`collection/community/`](collection/community/), [`corrected_points.py`](scoring/corrected_points.py)의 `find()`
 
-### 2. Score
+### 2. 채점하기
 
-A language model reads each post and gives it one of five values from -1 to +1 on every axis. `0` means the middle. `null` means the post does not say. The model is not told which community a post came from. The axes are an input and can be anything, but one of them has to be support against opposition.
+AI가 글을 읽고 축마다 -1, -0.5, 0, 0.5, 1 가운데 하나를 매깁니다. `0`은 중간이고, `null`은 글만 보고는 알 수 없다는 뜻입니다. 어느 커뮤니티의 글인지는 AI에게 알려 주지 않습니다. 축은 입력으로 받으므로 자유롭게 정할 수 있지만, 비율을 보정하려면 찬반 축이 하나 있어야 합니다.
 
-Code: [`opinion_points.py`](scoring/opinion_points.py)
+코드: [`opinion_points.py`](scoring/opinion_points.py)
 
-### 3. Count
+### 3. 찬반 세기
 
-Only posts that take a side count toward the support share. For guns the counts are 37 supporting of 52 on Bluesky, 18 of 32 on Hacker News and 6 of 36 on Nostr. Many posts can be read for stance alone to make these counts larger, without scoring them on the other axes.
+찬성이나 반대가 드러난 글만 셉니다. 총기 규제에서 찬성 글은 블루스카이 52개 중 37개, 해커뉴스 32개 중 18개, 노스트르 36개 중 6개입니다. 다른 축은 채점하지 않고 찬반만 읽은 글을 더해 수를 늘릴 수도 있습니다.
 
-Code: `counts()` in [`corrected_points.py`](scoring/corrected_points.py), and the totals in [`counts_after.json`](calibration/more-posts/counts_after.json)
+코드: [`corrected_points.py`](scoring/corrected_points.py)의 `counts()`, 집계 값은 [`counts_after.json`](calibration/more-posts/counts_after.json)
 
-### 4. Estimate US opinion
+### 4. 미국 여론 추정하기
 
-Each community is treated as a mix of progressives and conservatives. For one issue, let $L$ and $C$ be the support among progressives and conservatives, and $w_j$ the share of progressives in community $j$.
+커뮤니티를 진보와 보수가 섞인 집단으로 봅니다. 한 안건에서 진보의 찬성률이 $L$, 보수의 찬성률이 $C$, 커뮤니티 $j$의 진보 비율이 $w_j$일 때:
 
 $$
 m_j = w_j L + (1-w_j)C
@@ -88,75 +90,75 @@ $$
 \pi = 0.522L + 0.478C
 $$
 
-- $y_j$ of the $n_j$ posts that take a side support the issue, and $\zeta_j$ is the support rate behind them.
-- $g_j$ is how much a community exaggerates its majority, and $\sigma_j$ is the error that remains.
-- $\pi$ is the estimated support in the whole country. The weights are the two parties' shares among US adults who lean to either one.
+- $n_j$: 찬반이 드러난 글 수, $y_j$: 그중 찬성 글 수, $\zeta_j$: 글의 찬성률
+- $g_j$: 커뮤니티가 다수 의견을 부풀리는 정도, $\sigma_j$: 남는 오차
+- $\pi$: 추정하려는 미국 전체 찬성률. 가중치는 미국 성인의 민주당 쪽과 공화당 쪽 비율입니다.
 
-The values of $w_j$, $g_j$ and $\sigma_j$ are learned from 22 issues that have published polls. Polls on the issue being estimated are left out, so the code never looks up its own answer. The estimate is the median of $\pi$, and the range covers 2.5% to 97.5%.
+$w_j$, $g_j$, $\sigma_j$의 사후분포는 여론조사가 있는 안건 22개로 구합니다. 추정하려는 안건의 여론조사는 빼고 배우므로 답을 미리 보지 않습니다. 추정값은 $\pi$의 중앙값, 95% 범위는 2.5~97.5 백분위수입니다.
 
-Code: [`ratio_model.py`](calibration/composition/ratio_model.py), called by `estimate()` in [`corrected_points.py`](scoring/corrected_points.py)
+코드: [`ratio_model.py`](calibration/composition/ratio_model.py). [`corrected_points.py`](scoring/corrected_points.py)의 `estimate()`가 불러 씁니다.
 
-### 5. Select representative comments
+### 5. 대표 댓글 고르기
 
-1. The requested number is split into support and opposition by the estimate. Comments in the middle keep the share they had in the collected posts.
-2. Within each side, comments are picked one at a time so that the scores on the other axes and the mix of communities stay as close as possible to all collected comments on that side.
-3. If one side has too few comments, fewer are returned. Comments are never invented or copied to fill a gap.
+1. 요청한 댓글 수를 추정한 비율대로 찬성과 반대로 나눕니다. 중간인 댓글은 모은 글에서의 비율만큼 둡니다.
+2. 찬성과 반대 안에서는 나머지 축의 점수 분포와 커뮤니티 비율이 모은 댓글과 최대한 비슷해지도록 하나씩 고릅니다.
+3. 한쪽 댓글이 모자라면 적게 돌려줍니다. 댓글을 지어내거나 복사해서 채우지 않습니다.
 
-Code: [`representative_comments.py`](scoring/representative_comments.py) collects and scores on request. [`prepared_samples.py`](scoring/prepared_samples.py) picks from comments scored in advance and needs no AI when the issue and axes match.
+코드: [`representative_comments.py`](scoring/representative_comments.py)는 요청을 받으면 그 자리에서 모으고 채점합니다. [`prepared_samples.py`](scoring/prepared_samples.py)는 미리 채점해 둔 댓글에서 고르며, 안건과 축이 같으면 AI를 쓰지 않습니다.
 
-## How accurate it is
+## 데이터
 
-We estimated 109 issues one at a time, each time leaving that issue out of the learning, and compared the result with a published poll.
-
-| Method | Mean absolute error |
-|---|--:|
-| Community posts without correction | 24.9 percentage points |
-| Answering 50% for every issue | 16.9 percentage points |
-| This method | **14.5 percentage points** |
-| This method without reading any posts | 14.5 percentage points |
-
-- **The estimate is experimental.** It is much closer to the polls than raw community posts, but that gain comes from knowing which political side a claim belongs to. Reading the posts added no measurable accuracy.
-- The 95% range contained the poll for 94 of 109 issues (86%). The ranges are wide, so always show them with the estimate.
-- It fails most on claims from the conservative side that a majority of all Americans supports, such as limits on transgender athletes (poll 82%, estimate 25%).
-
-## What to keep in mind
-
-- **Only the balance of support and opposition is corrected.** Aggressiveness, emotion, evidence and every other axis keep the distribution of the collected comments.
-- Claude read and labeled the posts once. No person has checked those labels.
-- The comments are in English and the polls are American. The result says nothing about other countries.
-- "Representative" refers to the scores. It does not promise that every reason people give is covered.
-- Scoring new posts with a real AI connected has not been run from start to finish. That path was checked with made-up answers.
-
-## Data
-
-| Data | In this repository |
+| 자료 | 이 레포에 있는 것 |
 |---|---|
-| 19,194 opinions by UK adults, with the agreement each writer chose | Full text |
-| 24,574 posts and comments from five openly licensed forums | Full text |
-| Hacker News, Bluesky, Nostr and Lemmy posts | Ids and a script that fetches the texts again |
-| Reddit and Marginal Revolution posts | Ids, counts per issue and a fetch script for each |
-| Poll values and support rates by population group | Values only |
-| The scored comments that step 5 selects from | Not included, because they contain texts we may not redistribute |
+| 영국 성인의 의견 19,194개와 본인이 고른 찬반 | 원문 |
+| 공개 라이선스 게시판 5곳의 글과 댓글 24,574개 | 원문 |
+| 해커뉴스, 블루스카이, 노스트르, 레미 | 글 번호와 원문을 다시 받는 코드 |
+| 레딧, Marginal Revolution | 글 번호, 안건별 글 수, 원문을 다시 받는 코드 |
+| 여론조사 값과 집단별 찬성률 | 숫자만 |
+| 5단계에서 고를 채점된 댓글 | 없음. 다시 배포할 수 없는 글이 들어 있습니다 |
 
-Columns, licenses and examples are in the [data README](data/README.md).
+열 설명과 이용 조건은 [데이터 README](data/README.md)(영어)에 있습니다.
 
-## Run it on real comments
+## 정확도
+
+안건 109개를 하나씩 빼고 추정한 뒤 실제 여론조사와 비교했습니다.
+
+| 방법 | 평균 절대 오차 |
+|---|--:|
+| 보정하지 않은 커뮤니티 글 | 24.9%p |
+| 모든 안건을 50%로 답하기 | 16.9%p |
+| 이 방법 | **14.5%p** |
+| 이 방법에서 글을 읽지 않은 경우 | 14.5%p |
+
+- **아직 시험 단계입니다.** 보정하지 않은 글보다는 여론조사에 훨씬 가깝습니다. 하지만 좋아진 이유는 그 주장이 진보 쪽인지 보수 쪽인지를 알기 때문이고, 글을 읽어서 더 정확해진 것은 확인되지 않았습니다.
+- 95% 범위 안에 여론조사 값이 든 안건은 109개 중 94개(86%)입니다. 범위가 넓으므로 추정값을 보여 줄 때는 범위도 함께 보여 줘야 합니다.
+- 보수 쪽 주장인데 미국인 다수가 찬성하는 안건에서 가장 크게 틀립니다. 예를 들어 트랜스젠더 선수 출전 제한은 여론조사가 82%인데 25%로 추정했습니다.
+
+## 한계
+
+- **보정되는 것은 찬반 비율뿐입니다.** 공격성, 감정, 근거 수준 같은 다른 축은 모은 댓글의 분포를 따릅니다.
+- 글의 찬반은 Claude가 한 번 읽고 표시했고, 사람이 점검하지 않았습니다.
+- 댓글은 영어이고 여론조사는 미국 것입니다. 다른 나라의 여론으로 읽으면 안 됩니다.
+- '대표'는 점수 분포를 기준으로 한 말입니다. 사람들이 드는 이유가 빠짐없이 담겼다는 뜻은 아닙니다.
+- 진짜 AI를 연결해 새 글을 처음부터 끝까지 자동으로 채점해 본 적은 아직 없습니다. 이 과정은 지어낸 답으로만 확인했습니다.
+
+## 실제 댓글로 실행하기
 
 ```python
 import sys; sys.path.insert(0, 'opinion-tools/scoring')
 from prepared_samples import Samples
 
-samples = Samples('SAMPLE_FOLDER')                      # comments scored in advance, one file per issue
-result = samples.serve(topic, axes, 40, issue='guns')   # no AI needed if the axes match the sample
+samples = Samples('표본_폴더')                            # 안건마다 미리 채점해 둔 댓글 파일
+result = samples.serve(topic, axes, 40, issue='guns')   # 축이 표본과 같으면 AI가 필요 없음
 
-result['points']       # the selected comments, with text, scores and source
-result['correction']   # the estimate, its range, and the support share before and after
-result['selection']    # requested and selected numbers, and whether it fell short
+result['points']       # 고른 댓글: 내용, 점수, 출처
+result['correction']   # 추정값, 95% 범위, 보정 전후 찬성률
+result['selection']    # 요청한 수, 고른 수, 모자랐는지
 ```
 
-For an issue without a prepared sample, `run(topic, axes, count, ask, db_dir)` in `representative_comments.py` performs all five steps. It needs the community databases and `ask`, a function that sends a prompt to a language model and returns the answer.
+준비한 표본이 없는 안건은 `representative_comments.py`의 `run(topic, axes, count, ask, db_dir)`가 다섯 단계를 모두 실행합니다. 커뮤니티 DB와, 프롬프트를 AI에 보내고 답을 돌려주는 함수 `ask`가 필요합니다.
 
-Tests use invented comments and run without an AI:
+테스트는 지어낸 댓글을 쓰고 AI 없이 돌아갑니다.
 
 ```sh
 cd opinion-tools/scoring
@@ -166,13 +168,13 @@ python3 test_representative_comments.py
 python3 test_prepared_samples.py
 ```
 
-## Where to find details
+## 더 자세한 문서
 
-You only need these to change or check a part. Notes marked * are in Korean, as are the code comments and some identifiers.
+코드를 고치거나 한 부분을 깊이 확인할 때만 보면 됩니다.
 
-| Folder | What it holds | Details |
+| 폴더 | 내용 | 문서 |
 |---|---|---|
-| `scoring/` | Scoring, correction, selection and group statistics | [Formats and commands](scoring/README.md), [correction](scoring/CORRECTED.md)\*, [selection](scoring/REPRESENTATIVE.md)\* |
-| `calibration/` | The formula and the experiments that led to it | [Formula](calibration/composition/METHOD.md)\*, [result on 22 issues](calibration/composition/RESULT.md)\*, [papers](calibration/evidence/METHOD_PAPERS.md)\* |
-| `data/` | Public databases and the issue matrix | [Data](data/README.md), [evaluation on 109 issues](data/issue-matrix/REPORT.md)\* |
-| `collection/` | Scripts that build one database per source | [Collection](collection/README.md) |
+| `scoring/` | 채점, 보정, 댓글 고르기, 집단별 통계 | [형식과 명령](scoring/README.md)(영어), [보정](scoring/CORRECTED.md), [댓글 고르기](scoring/REPRESENTATIVE.md) |
+| `calibration/` | 계산식과 그 식을 정한 시험 | [식](calibration/composition/METHOD.md), [안건 22개 결과](calibration/composition/RESULT.md), [논문](calibration/evidence/METHOD_PAPERS.md) |
+| `data/` | 공개 데이터베이스와 안건 행렬 | [데이터](data/README.md)(영어), [안건 109개 평가](data/issue-matrix/REPORT.md) |
+| `collection/` | 출처마다 데이터베이스를 만드는 코드 | [수집](collection/README.md)(영어) |

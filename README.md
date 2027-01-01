@@ -369,7 +369,7 @@ Additional work is developed through independently reviewable pull requests.
 
 The estimate is experimental. On 109 issues its mean error against published polls was 14.5 percentage points, compared with 24.9 for uncorrected community posts. Reading the posts added no measurable accuracy beyond knowing which political side a claim belongs to.
 
-The [opinion-tools README](opinion-tools/README.md) explains the method, the data and the limits, with a runnable example.
+The [opinion-tools README](opinion-tools/README.en.md) explains the method, the data and the limits, with a runnable example.
 
 ## Research and integration references
 
