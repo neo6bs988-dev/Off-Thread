@@ -365,29 +365,11 @@ Additional work is developed through independently reviewable pull requests.
 
 ## Opinion tools
 
-[opinion-tools](opinion-tools/) is a separate Python component. It supplies opinions from outside a captured thread, so that a discussion can be compared with something other than itself. The offline exercise does not use it yet.
+[opinion-tools](opinion-tools/) is a separate Python component. Given an issue, it returns real community comments whose balance of support and opposition follows an estimate of US opinion, so that a discussion can be compared with views from outside the thread. The offline exercise does not use it yet.
 
-| Part | Contents |
-|---|---|
-| [data](opinion-tools/data/) | 19,194 opinions by UK adults with the agreement each writer chose, 24,574 posts and comments from openly licensed forums, and scripts that fetch other communities again from post ids |
-| [scoring](opinion-tools/scoring/) | Scores posts on supplied axes with a language model, compares groups and selects representative comments |
-| [calibration](opinion-tools/calibration/) | Experiments that compare the support share in community posts with US opinion polls and correct it |
-| [collection](opinion-tools/collection/) | Scripts that build one SQLite file per source |
+The estimate is experimental. On 109 issues its mean error against published polls was 14.5 percentage points, compared with 24.9 for uncorrected community posts. Reading the posts added no measurable accuracy beyond knowing which political side a claim belongs to.
 
-The correction is experimental. Each of 109 issues was left out in turn and its estimate was compared with a published poll.
-
-| Method | Mean absolute error |
-|---|---:|
-| Community posts without correction | 24.9 percentage points |
-| Answering 50% for every issue | 16.9 percentage points |
-| Current correction | **14.5 percentage points** |
-| Current correction without reading any posts | 14.5 percentage points |
-
-The correction is much closer to the polls than the raw posts. That gain comes from knowing which political side a claim belongs to. Reading the posts added no measurable accuracy. The 95% ranges contained the poll for 94 of 109 issues and are wide, so an estimate must be shown with its range.
-
-The code path from community posts to corrected comments is described in [opinion-tools](opinion-tools/README.md#from-community-posts-to-corrected-comments).
-
-See the [evaluation report](opinion-tools/data/issue-matrix/REPORT.md) (in Korean) for methods and limits.
+The [opinion-tools README](opinion-tools/README.md) explains the method, the data and the limits, with a runnable example.
 
 ## Research and integration references
 

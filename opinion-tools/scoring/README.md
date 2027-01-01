@@ -65,7 +65,7 @@ python3 point_stats.py missing points.json comments.json -o missing.json
 
 ## More tools
 
-How these fit together is shown in [From community posts to corrected comments](../README.md#from-community-posts-to-corrected-comments).
+How these fit together is explained in the [opinion-tools README](../README.md).
 
 - [CORRECTED.md](CORRECTED.md) (Korean): `corrected_points.py` selects real posts so that their support share matches the estimated US opinion
 - [REPRESENTATIVE.md](REPRESENTATIVE.md) (Korean): `representative_comments.py` selects as many representative comments as the screen shows. `prepared_samples.py` does the same from samples scored in advance, without calling an AI when the issue and axes match
