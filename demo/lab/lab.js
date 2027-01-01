@@ -6,6 +6,7 @@ const label=x=>x===1?'찬성':x===-1?'반대':x===0?'중립':'판단 유보';
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const no=i=>String(i+1).padStart(2,'0');
 let result;
+window.addEventListener('hashchange',()=>location.reload());
 $('reset').onclick=()=>location.reload();
 function page(step,title,intro,body){
   document.querySelectorAll('nav span').forEach((el,i)=>{
@@ -40,7 +41,7 @@ async function start(){
     ${slider('topic',esc(p.prompt)+' 언급 비율')}${slider('support','제안에 찬성하는 비율')}
     <small>두 조건은 겹칠 수 있어요. 합이 100%일 필요는 없어요.</small>
     <button class="cta">전체 댓글 공개하기　→</button></form></div>`);
-  $('scenario').onchange=e=>{location.replace('/#'+e.target.value);location.reload();};
+  $('scenario').onchange=e=>location.replace('/#'+e.target.value);
   document.querySelectorAll('input').forEach(el=>el.oninput=()=>{
     el.previousElementSibling.querySelector('output').value=el.value+'%';
     el.setAttribute('aria-valuetext',el.value+'%');
@@ -116,17 +117,34 @@ function experiment(){
     <label>각 원본 분류가 유지될 확률
     <select id="assumption"><option value="0">80% 유지 · 다른 두 입장 각각 10%</option>
     <option value="1">60% 유지 · 다른 두 입장 각각 20%</option></select></label>
-    <div id="joint" role="status" aria-atomic="true"></div>
-    <p>댓글별 판단은 서로 독립이라고 가정합니다. 판단 유보는 그대로 두고 두 순서의 처음 세 댓글을 비교합니다.
-    판단 오류가 함께 발생하거나 실제 오류율을 모르면 우열에 대한 판단을 보류하세요.</p></article>
+    <label>어떤 판단이 함께 바뀔까요?
+    <select id="linkage"><option value="independent">각 댓글이 독립적으로 변함</option>
+    <option value="tagged">${esc(result.prompt)} 관련 ${result.topicCount}건이 함께 변함</option>
+    <option value="all">판단 유보를 제외한 모든 댓글이 함께 변함</option></select></label>
+    <div id="joint"  role="status" aria-atomic="true"></div>
+    <p>함께 변하는 그룹은 같은 난수를 써서 원래 입장을 유지하거나 동시에 바꿉니다. 각 댓글의 유지 확률은 같습니다. 판단 유보는 그대로 두고 두 순서의 처음 세 댓글을 비교합니다.
+    판단 오류가 함께 발생하거나 실제 오류율을 모르면 우열에 대한 판단을 보류하세요.</p>
+    <details><summary>같은 확률인데 우열이 바뀌는 반례 보기</summary>
+    <p>별도 합성 실험입니다. 세 댓글 A, B, C의 찬성 확률은 80%, 60%, 60%이고 나머지는 반대입니다.
+    맨 앞에 A를 둔 순서와 B를 둔 순서에서 한 개만 읽습니다.</p>
+    <p>모두 독립일 때 평균 개선량은 ${num(result.example.independent)}입니다.
+    B와 C가 항상 같은 입장이면 ${num(result.example.paired)}입니다.
+    각 댓글의 확률만으로는 어느 순서가 더 나은지 확정할 수 없습니다.</p></details></article>
     ${evidence()}<button id="back">← 예측 결과 다시 보기</button>`);
   function joint(){
-    const s=result.scenarios[+$('assumption').value];
+    const stress=result.stress[+$('assumption').value];
+    const s=stress[$('linkage').value];
+    const verdict={tie:'세 조건의 평균 개선량이 모두 0입니다.',abstain:'조건마다 결론이 달라 판단을 보류합니다.',
+      alternative:'세 조건 모두 평균적으로 대안 순서가 더 가깝습니다.',
+      original:'세 조건 모두 평균적으로 원래 순서가 더 가깝습니다.'};
     $('joint').innerHTML=[['원래 순서 우세',s.originalWins],['동률',s.tie],['대안 순서 우세',s.alternativeWins]]
       .map(([name,p])=>`<div class="line">${name}<b>${pct(p)}</b></div>
       <meter aria-label="${name}" min="0" max="1" value="${Math.min(1,p)}"></meter>`).join('')+
-      `<p>평균 TVD　원래 ${num(s.original)} · 대안 ${num(s.alternative)} · 평균 개선량 ${num(s.gain)}</p>`;
+      `<p>평균 TVD　원래 ${num(s.original)} · 대안 ${num(s.alternative)} · 평균 개선량 ${num(s.gain)}</p>
+      <p class="note">${verdict[stress.verdict]}<br>세 조건의 평균 개선량 범위　${num(stress.low)} ~ ${num(stress.high)}</p>
+      <small>선택한 유지 확률에서 비교한 세 조건에만 해당합니다. 가능한 모든 경우의 최악값은 아닙니다.</small>`;
   }
+  $('linkage').onchange=joint;
   $('assumption').onchange=joint;
   joint();
   function update(){
