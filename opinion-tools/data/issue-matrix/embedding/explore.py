@@ -7,9 +7,9 @@ import variables as v
 from clusters import C
 F = np.load(sys.argv[1]); key = {k: i for i, k in enumerate(F["keys"])}; B = 10000; rng = np.random.default_rng(7)
 K, y, raw, X0 = v.setup(); prog = X0[0][3]; I = len(K); cl = np.array([C[k] for k in K]); d = np.array([F["pos"][key[k]] - F["neg"][key[k]] for k in K]); ap = np.array([F["pos"][key[k]] for k in K]); s = np.array([(F["pos"][key[k]] + F["neg"][key[k]]) / 2 for k in K])
-idx = {}; [idx.setdefault((a, c), []).append(i) for i, (a, c) in enumerate(zip(F["issue"], F["com"]))]; post, sign = F["post"], F["sign"]; unit = lambda x: x / (np.linalg.norm(x, axis=-1, keepdims=True) + 1e-12)
+idx = {}; [idx.setdefault((a, c), []).append(i) for i, (a, c) in enumerate(zip(F["issue"], F["com"]))]; post, sign = F["post"], F["sign"]; D_ = post.shape[1]; unit = lambda x: x / (np.linalg.norm(x, axis=-1, keepdims=True) + 1e-12)
 # 안건 × 커뮤니티 글 평균, 안건 평균, 찬성 − 반대, 퍼짐
-mc = np.full((I, 3, 384), np.nan); spread = np.full((I, 3), np.nan); var = np.full((I, 384), np.nan); mi = np.full((I, 384), np.nan); yn = np.full((I, 384), np.nan); sep = np.full(I, np.nan)
+mc = np.full((I, 3, D_), np.nan); spread = np.full((I, 3), np.nan); var = np.full((I, D_), np.nan); mi = np.full((I, D_), np.nan); yn = np.full((I, D_), np.nan); sep = np.full(I, np.nan)
 for a, k in enumerate(K):
     al = [i for c in v.COM for i in idx.get((k, c), [])]; var[a] = post[al].var(0); mi[a] = post[al].mean(0); p, n = [i for i in al if sign[i] > 0], [i for i in al if sign[i] < 0]
     if len(p) >= 3 and len(n) >= 3: yn[a] = post[p].mean(0) - post[n].mean(0); sep[a] = 1 - unit(post[p].mean(0)) @ unit(post[n].mean(0))
