@@ -1,10 +1,12 @@
 # opinion-tools
 
-비교 집단(학생·비학생 의견) 자료를 모으고, 주어진 축으로 채점하고, 통계를 내고, 여론조사와 비교하는 파이썬 코드. 이 레포의 다른 코드는 아직 이 폴더를 쓰지 않는다.
+Python code that collects comparison opinions (students and non-students), scores them on supplied axes, computes statistics and compares the results with opinion polls. No other code in this repository uses this folder yet.
 
-- `scoring/`: 축을 받아 글을 점으로 바꾸는 코드와 집단별 통계
-- `calibration/`: 커뮤니티 글의 찬반 비율을 여론조사와 비교하고 보정한 시험
-- `collection/`: 출처별로 글을 모아 SQLite 파일로 만드는 코드
-- `data/`: 공개용 의견·댓글 데이터베이스와, 나머지 커뮤니티의 글과 댓글을 다시 받는 코드. [설명](data/README.md)
+- [`scoring/`](scoring/README.md): turns posts into points on supplied axes, and computes statistics per group
+- [`calibration/`](calibration/): experiments that compare the support share in community posts with opinion polls and correct it
+- [`collection/`](collection/README.md): collects posts source by source into SQLite files
+- [`data/`](data/README.md): public opinion and comment databases, and code that fetches the posts and comments of the other communities again
 
-실제 글, 원글 주소, 글 번호, 글마다의 채점 결과는 넣지 않았다. `data/`만 예외다. 다시 배포해도 되는 자료의 글과 댓글, 그리고 글을 다시 받는 데 필요한 번호가 들어 있다. 필요한 자료는 각 폴더의 README에 적었다.
+The code does not come with real posts, links to posts, post ids or per-post scores. `data/` is the only exception. It holds posts and comments that may be redistributed, and the ids needed to fetch the others again. Each folder's README lists the material it needs.
+
+The READMEs are in English. Detailed method notes, code comments and some identifiers are still in Korean.
