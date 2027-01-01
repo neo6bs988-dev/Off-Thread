@@ -63,3 +63,12 @@ test('reject stale target, invalid evidence, invalid probabilities and timeout',
 test('missing topic slots cannot bypass membership validation',()=>{
   assert.throws(()=>audit({...manifest,items:[{...item,topicIds:Array(1)}]},['r1']));
 });
+
+test('changing gold cannot change dependence outputs',async()=>{
+  const copy=structuredClone(record);
+  for(const vote of copy.rows[0].votes) vote.label=-1;
+  const a=await score(), b=await score(copy);
+  assert.equal(a.metrics.dependence.method,'exact');
+  assert.notEqual(a.metrics.macroF1,b.metrics.macroF1);
+  assert.deepEqual(a.metrics.dependence,b.metrics.dependence);
+});

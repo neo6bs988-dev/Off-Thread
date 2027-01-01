@@ -129,6 +129,7 @@ async function run(manifest,inventory,revision,record,predict,timeout=1000){
     order:predictions.map((_,i)=>predictions.length-1-i)};
   return {quality,...agreement,dataset,version,revision,
     target,targetRevision,annotationVersion,modelVersion:output.modelVersion,
-    metrics:evaluate(partitions,batch,reference)};
+    orderPolicy:'reverse-observed',calibration:'unverified',k:batch.k,
+    metrics:evaluate(partitions,batch,reference,item.topicIds)};
 }
 module.exports={audit,adjudicate,run};
