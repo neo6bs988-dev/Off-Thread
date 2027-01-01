@@ -3,7 +3,7 @@
 - DB에는 원문이 있으니 공개 레포에 올리지 않는다.
 - 공개 폴더에는 post-ids.txt.gz(순서를 섞은 글 번호)와 글 수 표만 쓴다.
 """
-import collections, csv, datetime as D, gzip, json, os, random, re, sys
+import collections, csv, datetime as D, gzip, json, os, random, re, sqlite3, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [HERE, os.path.join(HERE, '..', 'shared')]
@@ -131,3 +131,27 @@ create view posts_issue_view as select p.*,c.title,m.community,m.created_utc,m.l
         mine = collections.Counter(r['sub'] for r in people)
         w.writerows([s, period, everything[s], mine[s]] for s in subs)
     print('읽음', sum(drop.values()) - drop['안건 단어 없음'] - drop['성적·비하 표현이나 개인의 병·피해'], '상태', dict(drop), 'DB', len(chosen), '봇', len(chosen) - len(people))
+
+
+LOCAL_SCHEMA = '''
+create table threads(thread_id integer primary key,source text,title text,key text unique);
+create table comments(id integer primary key,key text unique,thread_id integer,parent_key text,parent_id integer,kind text,text text not null,posted_on text,likes integer);
+create table comment_issues(comment_id integer,issue text,basis text,primary key(comment_id,issue));'''
+
+
+def write_local(path, rows, title):
+    """data/*/fetch.py가 다시 받은 글을 내 컴퓨터용 DB로 쓴다."""
+    db = sqlite3.connect(path)
+    db.executescript(LOCAL_SCHEMA)
+    thread = {}
+    for r in rows:
+        if r['root'] not in thread:
+            t = title.get(r['root']) or r['slug']
+            thread[r['root']] = (db.execute('insert into threads(source,title,key) values(?,?,?)', (r['sub'], t, r['root'])).lastrowid, I.tag(t))
+        number, about = thread[r['root']]
+        new = db.execute('insert into comments(key,thread_id,parent_key,kind,text,posted_on,likes) values(?,?,?,?,?,?,?)',
+                         (r['key'], number, r['parent'], 'comment' if r['parent'] else 'post', r['text'], r['at'][:10], r['likes'])).lastrowid
+        found = dict.fromkeys(about, 'thread_title') | dict.fromkeys(r['tags'][0], 'text')
+        db.executemany('insert into comment_issues values(?,?,?)', [(new, k, b) for k, b in found.items()])
+    db.execute('update comments set parent_id=(select id from comments p where p.key=comments.parent_key) where parent_key is not null')
+    db.commit()
