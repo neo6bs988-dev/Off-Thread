@@ -1,0 +1,2785 @@
+{
+ "summary": {
+  "전체": {
+   "issues": 179,
+   "new": 15.1,
+   "old": 15.6,
+   "new_minus_old": [
+    -0.5,
+    -1.3,
+    0.5
+   ],
+   "new_right_side": 0.68,
+   "old_right_side": 0.69,
+   "new_inside": 171,
+   "old_inside": 154,
+   "new_width": 75,
+   "old_width": 56
+  },
+  "축 벡터가 있는 안건": {
+   "issues": 102,
+   "new": 13.7,
+   "old": 14.2,
+   "new_minus_old": [
+    -0.5,
+    -1.3,
+    0.5
+   ],
+   "new_right_side": 0.62,
+   "old_right_side": 0.65,
+   "new_inside": 95,
+   "old_inside": 88,
+   "new_width": 75,
+   "old_width": 58
+  },
+  "축 벡터가 없는 안건": {
+   "issues": 77,
+   "new": 16.9,
+   "old": 17.4,
+   "new_minus_old": [
+    -0.5,
+    -2.8,
+    1.9
+   ],
+   "new_right_side": 0.75,
+   "old_right_side": 0.75,
+   "new_inside": 76,
+   "old_inside": 66,
+   "new_width": 75,
+   "old_width": 54
+  },
+  "표본이 준비된 안건 22개": {
+   "issues": 22,
+   "new": 10.4,
+   "old": 10.5,
+   "new_minus_old": [
+    -0.1,
+    -2.5,
+    2.9
+   ],
+   "new_right_side": 0.77,
+   "old_right_side": 0.77,
+   "new_inside": 21,
+   "old_inside": 21,
+   "new_width": 75,
+   "old_width": 55
+  },
+  "나머지": {
+   "issues": 157,
+   "new": 15.8,
+   "old": 16.3,
+   "new_minus_old": [
+    -0.5,
+    -1.5,
+    0.5
+   ],
+   "new_right_side": 0.66,
+   "old_right_side": 0.68,
+   "new_inside": 150,
+   "old_inside": 133,
+   "new_width": 75,
+   "old_width": 57
+  },
+  "배운 값(모든 안건)": {
+   "글_계수": [
+    0.075,
+    0.122,
+    0.023
+   ],
+   "축_계수": [
+    0.017,
+    -0.507,
+    0.245
+   ],
+   "벌점": 78.5,
+   "반폭_로짓": 1.95
+  }
+ },
+ "issues": {
+  "voter_id": {
+   "poll": 83.0,
+   "new": [
+    51.7,
+    13.2,
+    88.3
+   ],
+   "axis_used": true,
+   "zero_axis": 52.6,
+   "old": [
+    53.2,
+    22.4,
+    82.2
+   ]
+  },
+  "proof_citizenship": {
+   "poll": 84.7,
+   "new": [
+    41.9,
+    9.3,
+    83.5
+   ],
+   "axis_used": false,
+   "zero_axis": 41.9,
+   "old": [
+    33.4,
+    9.5,
+    64.8
+   ]
+  },
+  "mail_voting": {
+   "poll": 58.0,
+   "new": [
+    58.3,
+    16.5,
+    90.8
+   ],
+   "axis_used": true,
+   "zero_axis": 56.1,
+   "old": [
+    60.1,
+    29.7,
+    87.3
+   ]
+  },
+  "electoral_college": {
+   "poll": 64.3,
+   "new": [
+    61.9,
+    18.6,
+    92.0
+   ],
+   "axis_used": false,
+   "zero_axis": 61.9,
+   "old": [
+    72.4,
+    41.4,
+    93.3
+   ]
+  },
+  "gerrymander": {
+   "poll": 88.5,
+   "new": [
+    59.7,
+    17.3,
+    91.3
+   ],
+   "axis_used": false,
+   "zero_axis": 59.7,
+   "old": [
+    69.6,
+    38.3,
+    91.5
+   ]
+  },
+  "ranked_choice": {
+   "poll": 66.0,
+   "new": [
+    58.9,
+    16.8,
+    91.0
+   ],
+   "axis_used": true,
+   "zero_axis": 56.8,
+   "old": [
+    60.7,
+    30.4,
+    87.3
+   ]
+  },
+  "campaign_money": {
+   "poll": 86.7,
+   "new": [
+    64.3,
+    20.3,
+    92.8
+   ],
+   "axis_used": false,
+   "zero_axis": 64.3,
+   "old": [
+    75.1,
+    44.2,
+    94.5
+   ]
+  },
+  "filibuster": {
+   "poll": 47.0,
+   "new": [
+    61.5,
+    18.4,
+    91.9
+   ],
+   "axis_used": true,
+   "zero_axis": 54.7,
+   "old": [
+    62.5,
+    30.0,
+    89.3
+   ]
+  },
+  "court_expand": {
+   "poll": 50.0,
+   "new": [
+    57.0,
+    15.8,
+    90.4
+   ],
+   "axis_used": true,
+   "zero_axis": 54.4,
+   "old": [
+    59.1,
+    27.5,
+    86.7
+   ]
+  },
+  "election_2020": {
+   "poll": 63.3,
+   "new": [
+    62.3,
+    19.0,
+    92.1
+   ],
+   "axis_used": true,
+   "zero_axis": 58.9,
+   "old": [
+    62.5,
+    32.2,
+    88.1
+   ]
+  },
+  "third_term": {
+   "poll": 14.0,
+   "new": [
+    39.9,
+    8.6,
+    82.5
+   ],
+   "axis_used": false,
+   "zero_axis": 39.9,
+   "old": [
+    28.9,
+    6.6,
+    61.9
+   ]
+  },
+  "impeach": {
+   "poll": 53.9,
+   "new": [
+    63.5,
+    19.7,
+    92.5
+   ],
+   "axis_used": false,
+   "zero_axis": 63.5,
+   "old": [
+    74.1,
+    43.2,
+    93.9
+   ]
+  },
+  "border_wall": {
+   "poll": 40.9,
+   "new": [
+    41.5,
+    8.3,
+    84.7
+   ],
+   "axis_used": false,
+   "zero_axis": 41.5,
+   "old": [
+    34.6,
+    9.5,
+    66.1
+   ]
+  },
+  "birthright": {
+   "poll": 68.0,
+   "new": [
+    60.6,
+    16.4,
+    92.3
+   ],
+   "axis_used": true,
+   "zero_axis": 55.2,
+   "old": [
+    62.5,
+    30.5,
+    89.3
+   ]
+  },
+  "sanctuary": {
+   "poll": 55.7,
+   "new": [
+    55.4,
+    13.7,
+    90.6
+   ],
+   "axis_used": true,
+   "zero_axis": 53.6,
+   "old": [
+    60.7,
+    27.4,
+    88.6
+   ]
+  },
+  "ice_abolish": {
+   "poll": 56.2,
+   "new": [
+    65.5,
+    19.5,
+    93.7
+   ],
+   "axis_used": true,
+   "zero_axis": 57.4,
+   "old": [
+    65.3,
+    33.9,
+    90.4
+   ]
+  },
+  "ice_masks": {
+   "poll": 65.6,
+   "new": [
+    66.0,
+    19.9,
+    93.8
+   ],
+   "axis_used": false,
+   "zero_axis": 66.0,
+   "old": [
+    74.6,
+    43.9,
+    94.4
+   ]
+  },
+  "national_guard": {
+   "poll": 42.3,
+   "new": [
+    41.0,
+    8.2,
+    84.4
+   ],
+   "axis_used": false,
+   "zero_axis": 41.0,
+   "old": [
+    29.6,
+    7.1,
+    62.0
+   ]
+  },
+  "assault_ban": {
+   "poll": 55.1,
+   "new": [
+    49.5,
+    11.4,
+    88.1
+   ],
+   "axis_used": true,
+   "zero_axis": 49.0,
+   "old": [
+    46.9,
+    18.5,
+    77.0
+   ]
+  },
+  "concealed_carry": {
+   "poll": 24.0,
+   "new": [
+    52.4,
+    12.7,
+    89.3
+   ],
+   "axis_used": true,
+   "zero_axis": 49.0,
+   "old": [
+    46.8,
+    16.9,
+    78.7
+   ]
+  },
+  "free_college": {
+   "poll": 63.6,
+   "new": [
+    60.2,
+    16.2,
+    92.2
+   ],
+   "axis_used": true,
+   "zero_axis": 57.6,
+   "old": [
+    64.4,
+    33.5,
+    89.4
+   ]
+  },
+  "rent_control": {
+   "poll": 82.0,
+   "new": [
+    51.5,
+    12.3,
+    89.0
+   ],
+   "axis_used": true,
+   "zero_axis": 51.6,
+   "old": [
+    53.3,
+    22.7,
+    81.5
+   ]
+  },
+  "build_housing": {
+   "poll": 58.0,
+   "new": [
+    63.6,
+    18.6,
+    93.0
+   ],
+   "axis_used": false,
+   "zero_axis": 63.6,
+   "old": [
+    71.6,
+    40.3,
+    92.7
+   ]
+  },
+  "childcare": {
+   "poll": 89.8,
+   "new": [
+    61.2,
+    17.2,
+    92.3
+   ],
+   "axis_used": false,
+   "zero_axis": 61.2,
+   "old": [
+    71.0,
+    40.0,
+    92.4
+   ]
+  },
+  "four_day": {
+   "poll": 57.0,
+   "new": [
+    60.7,
+    16.5,
+    92.4
+   ],
+   "axis_used": true,
+   "zero_axis": 58.8,
+   "old": [
+    68.4,
+    37.7,
+    91.8
+   ]
+  },
+  "right_to_work": {
+   "poll": 76.3,
+   "new": [
+    45.9,
+    9.8,
+    87.0
+   ],
+   "axis_used": false,
+   "zero_axis": 45.9,
+   "old": [
+    37.9,
+    11.0,
+    70.4
+   ]
+  },
+  "socialism": {
+   "poll": 44.8,
+   "new": [
+    56.9,
+    14.4,
+    91.2
+   ],
+   "axis_used": true,
+   "zero_axis": 55.8,
+   "old": [
+    59.4,
+    28.9,
+    86.3
+   ]
+  },
+  "welfare": {
+   "poll": 49.0,
+   "new": [
+    58.9,
+    15.9,
+    91.6
+   ],
+   "axis_used": true,
+   "zero_axis": 56.0,
+   "old": [
+    62.5,
+    31.0,
+    88.8
+   ]
+  },
+  "snap_work": {
+   "poll": 63.0,
+   "new": [
+    42.0,
+    8.7,
+    84.6
+   ],
+   "axis_used": false,
+   "zero_axis": 42.0,
+   "old": [
+    30.2,
+    7.6,
+    62.0
+   ]
+  },
+  "estate_tax": {
+   "poll": 59.6,
+   "new": [
+    37.7,
+    7.2,
+    82.6
+   ],
+   "axis_used": false,
+   "zero_axis": 37.7,
+   "old": [
+    30.9,
+    7.8,
+    62.0
+   ]
+  },
+  "tip_tax": {
+   "poll": 75.6,
+   "new": [
+    56.2,
+    14.1,
+    91.0
+   ],
+   "axis_used": false,
+   "zero_axis": 56.2,
+   "old": [
+    66.9,
+    31.8,
+    91.9
+   ]
+  },
+  "drug_prices": {
+   "poll": 85.0,
+   "new": [
+    58.0,
+    15.5,
+    91.2
+   ],
+   "axis_used": false,
+   "zero_axis": 58.0,
+   "old": [
+    68.3,
+    35.2,
+    92.3
+   ]
+  },
+  "obamacare": {
+   "poll": 61.6,
+   "new": [
+    57.8,
+    15.4,
+    91.2
+   ],
+   "axis_used": true,
+   "zero_axis": 55.2,
+   "old": [
+    58.6,
+    28.4,
+    85.4
+   ]
+  },
+  "contraception": {
+   "poll": 84.0,
+   "new": [
+    60.7,
+    16.9,
+    92.2
+   ],
+   "axis_used": false,
+   "zero_axis": 60.7,
+   "old": [
+    67.9,
+    36.9,
+    91.4
+   ]
+  },
+  "abortion_pill": {
+   "poll": 67.9,
+   "new": [
+    58.1,
+    15.4,
+    91.3
+   ],
+   "axis_used": true,
+   "zero_axis": 52.7,
+   "old": [
+    61.5,
+    28.6,
+    88.8
+   ]
+  },
+  "covid_mandate": {
+   "poll": 65.0,
+   "new": [
+    58.2,
+    15.4,
+    91.4
+   ],
+   "axis_used": true,
+   "zero_axis": 56.1,
+   "old": [
+    62.5,
+    31.5,
+    88.6
+   ]
+  },
+  "mask_mandate": {
+   "poll": 68.0,
+   "new": [
+    56.0,
+    14.3,
+    90.7
+   ],
+   "axis_used": false,
+   "zero_axis": 56.0,
+   "old": [
+    64.5,
+    31.8,
+    90.3
+   ]
+  },
+  "decriminalize_hard": {
+   "poll": 55.6,
+   "new": [
+    62.5,
+    17.6,
+    92.8
+   ],
+   "axis_used": false,
+   "zero_axis": 62.5,
+   "old": [
+    75.7,
+    44.7,
+    94.3
+   ]
+  },
+  "psychedelics": {
+   "poll": 23.0,
+   "new": [
+    61.7,
+    17.2,
+    92.6
+   ],
+   "axis_used": false,
+   "zero_axis": 61.7,
+   "old": [
+    71.2,
+    39.6,
+    93.3
+   ]
+  },
+  "vape_ban": {
+   "poll": 54.2,
+   "new": [
+    53.4,
+    12.8,
+    89.9
+   ],
+   "axis_used": true,
+   "zero_axis": 53.1,
+   "old": [
+    59.7,
+    26.8,
+    87.9
+   ]
+  },
+  "defund_police": {
+   "poll": 33.8,
+   "new": [
+    45.1,
+    10.5,
+    85.2
+   ],
+   "axis_used": true,
+   "zero_axis": 46.0,
+   "old": [
+    41.2,
+    14.6,
+    73.0
+   ]
+  },
+  "body_cameras": {
+   "poll": 92.0,
+   "new": [
+    54.7,
+    14.7,
+    89.5
+   ],
+   "axis_used": true,
+   "zero_axis": 52.9,
+   "old": [
+    55.5,
+    25.1,
+    83.9
+   ]
+  },
+  "private_prisons": {
+   "poll": 70.1,
+   "new": [
+    63.6,
+    20.0,
+    92.5
+   ],
+   "axis_used": false,
+   "zero_axis": 63.6,
+   "old": [
+    75.0,
+    44.2,
+    93.9
+   ]
+  },
+  "tough_crime": {
+   "poll": 77.2,
+   "new": [
+    43.5,
+    9.9,
+    84.4
+   ],
+   "axis_used": false,
+   "zero_axis": 43.5,
+   "old": [
+    38.7,
+    12.1,
+    70.0
+   ]
+  },
+  "dp_fair": {
+   "poll": 48.5,
+   "new": [
+    35.7,
+    7.3,
+    79.6
+   ],
+   "axis_used": false,
+   "zero_axis": 35.7,
+   "old": [
+    23.5,
+    5.2,
+    54.8
+   ]
+  },
+  "same_sex": {
+   "poll": 65.0,
+   "new": [
+    60.0,
+    16.5,
+    91.9
+   ],
+   "axis_used": true,
+   "zero_axis": 60.5,
+   "old": [
+    69.5,
+    39.6,
+    92.0
+   ]
+  },
+  "gender_care": {
+   "poll": 56.0,
+   "new": [
+    37.7,
+    7.9,
+    81.0
+   ],
+   "axis_used": true,
+   "zero_axis": 40.8,
+   "old": [
+    36.4,
+    11.0,
+    67.1
+   ]
+  },
+  "trans_bathroom": {
+   "poll": 65.3,
+   "new": [
+    36.7,
+    7.6,
+    80.4
+   ],
+   "axis_used": false,
+   "zero_axis": 36.7,
+   "old": [
+    27.1,
+    6.2,
+    58.8
+   ]
+  },
+  "reparations": {
+   "poll": 30.6,
+   "new": [
+    52.8,
+    12.6,
+    89.7
+   ],
+   "axis_used": true,
+   "zero_axis": 51.5,
+   "old": [
+    51.6,
+    22.3,
+    81.5
+   ]
+  },
+  "christian_nation": {
+   "poll": 17.3,
+   "new": [
+    31.9,
+    5.8,
+    78.2
+   ],
+   "axis_used": true,
+   "zero_axis": 34.2,
+   "old": [
+    24.8,
+    6.1,
+    54.4
+   ]
+  },
+  "campus_protest": {
+   "poll": 37.3,
+   "new": [
+    59.7,
+    16.0,
+    92.0
+   ],
+   "axis_used": false,
+   "zero_axis": 59.7,
+   "old": [
+    69.9,
+    38.1,
+    92.8
+   ]
+  },
+  "social_moderation": {
+   "poll": 60.0,
+   "new": [
+    52.3,
+    12.6,
+    89.3
+   ],
+   "axis_used": true,
+   "zero_axis": 52.6,
+   "old": [
+    57.3,
+    25.5,
+    85.6
+   ]
+  },
+  "low_birthrate": {
+   "poll": 35.2,
+   "new": [
+    55.9,
+    14.2,
+    90.7
+   ],
+   "axis_used": true,
+   "zero_axis": 56.7,
+   "old": [
+    61.9,
+    29.5,
+    87.2
+   ]
+  },
+  "legacy_admission": {
+   "poll": 75.0,
+   "new": [
+    62.6,
+    17.6,
+    92.9
+   ],
+   "axis_used": false,
+   "zero_axis": 62.6,
+   "old": [
+    72.8,
+    42.2,
+    93.5
+   ]
+  },
+  "charter": {
+   "poll": 55.0,
+   "new": [
+    43.2,
+    8.9,
+    85.6
+   ],
+   "axis_used": true,
+   "zero_axis": 44.8,
+   "old": [
+    41.2,
+    13.8,
+    71.6
+   ]
+  },
+  "homeschool": {
+   "poll": 65.0,
+   "new": [
+    47.3,
+    10.3,
+    87.5
+   ],
+   "axis_used": true,
+   "zero_axis": 47.5,
+   "old": [
+    46.8,
+    18.5,
+    77.2
+   ]
+  },
+  "dept_education": {
+   "poll": 31.2,
+   "new": [
+    38.2,
+    7.3,
+    82.8
+   ],
+   "axis_used": true,
+   "zero_axis": 41.9,
+   "old": [
+    34.7,
+    10.2,
+    65.2
+   ]
+  },
+  "standard_tests": {
+   "poll": 85.0,
+   "new": [
+    50.0,
+    11.3,
+    88.7
+   ],
+   "axis_used": true,
+   "zero_axis": 49.4,
+   "old": [
+    45.4,
+    15.3,
+    77.9
+   ]
+  },
+  "college_worth": {
+   "poll": 34.4,
+   "new": [
+    48.3,
+    10.6,
+    88.0
+   ],
+   "axis_used": true,
+   "zero_axis": 48.3,
+   "old": [
+    51.1,
+    18.7,
+    83.3
+   ]
+  },
+  "homework": {
+   "poll": 28.0,
+   "new": [
+    50.6,
+    11.6,
+    88.9
+   ],
+   "axis_used": true,
+   "zero_axis": 51.2,
+   "old": [
+    56.2,
+    22.5,
+    86.4
+   ]
+  },
+  "nato": {
+   "poll": 68.0,
+   "new": [
+    53.7,
+    14.4,
+    88.9
+   ],
+   "axis_used": true,
+   "zero_axis": 54.1,
+   "old": [
+    58.0,
+    27.4,
+    85.4
+   ]
+  },
+  "iran_strike": {
+   "poll": 44.0,
+   "new": [
+    32.2,
+    6.4,
+    76.6
+   ],
+   "axis_used": false,
+   "zero_axis": 32.2,
+   "old": [
+    21.6,
+    4.9,
+    51.9
+   ]
+  },
+  "venezuela": {
+   "poll": 22.3,
+   "new": [
+    32.6,
+    6.6,
+    76.9
+   ],
+   "axis_used": false,
+   "zero_axis": 32.6,
+   "old": [
+    25.8,
+    6.1,
+    55.8
+   ]
+  },
+  "greenland": {
+   "poll": 40.2,
+   "new": [
+    36.3,
+    7.6,
+    79.7
+   ],
+   "axis_used": true,
+   "zero_axis": 36.2,
+   "old": [
+    33.4,
+    9.6,
+    64.3
+   ]
+  },
+  "foreign_aid": {
+   "poll": 85.3,
+   "new": [
+    39.8,
+    8.8,
+    82.0
+   ],
+   "axis_used": true,
+   "zero_axis": 39.7,
+   "old": [
+    38.5,
+    13.1,
+    67.1
+   ]
+  },
+  "military_spend": {
+   "poll": 47.1,
+   "new": [
+    35.8,
+    7.5,
+    79.4
+   ],
+   "axis_used": false,
+   "zero_axis": 35.8,
+   "old": [
+    34.7,
+    10.2,
+    65.2
+   ]
+  },
+  "palestine_state": {
+   "poll": 58.0,
+   "new": [
+    55.1,
+    15.1,
+    89.4
+   ],
+   "axis_used": true,
+   "zero_axis": 54.0,
+   "old": [
+    53.4,
+    23.4,
+    81.7
+   ]
+  },
+  "genocide": {
+   "poll": 58.8,
+   "new": [
+    64.5,
+    20.9,
+    92.6
+   ],
+   "axis_used": true,
+   "zero_axis": 61.0,
+   "old": [
+    70.3,
+    39.6,
+    91.8
+   ]
+  },
+  "taiwan": {
+   "poll": 29.2,
+   "new": [
+    53.0,
+    14.1,
+    88.6
+   ],
+   "axis_used": true,
+   "zero_axis": 53.2,
+   "old": [
+    59.1,
+    25.4,
+    88.1
+   ]
+  },
+  "nukes": {
+   "poll": 66.7,
+   "new": [
+    46.9,
+    11.4,
+    85.9
+   ],
+   "axis_used": true,
+   "zero_axis": 45.0,
+   "old": [
+    43.2,
+    15.2,
+    75.2
+   ]
+  },
+  "draft": {
+   "poll": 18.4,
+   "new": [
+    43.2,
+    10.0,
+    84.0
+   ],
+   "axis_used": false,
+   "zero_axis": 43.2,
+   "old": [
+    32.8,
+    8.2,
+    66.5
+   ]
+  },
+  "epstein": {
+   "poll": 92.0,
+   "new": [
+    65.0,
+    20.7,
+    92.9
+   ],
+   "axis_used": false,
+   "zero_axis": 65.0,
+   "old": [
+    78.8,
+    48.3,
+    95.4
+   ]
+  },
+  "doge": {
+   "poll": 40.8,
+   "new": [
+    39.7,
+    8.5,
+    82.4
+   ],
+   "axis_used": true,
+   "zero_axis": 42.4,
+   "old": [
+    36.4,
+    11.8,
+    66.8
+   ]
+  },
+  "tiktok_ban": {
+   "poll": 51.5,
+   "new": [
+    49.4,
+    11.3,
+    88.2
+   ],
+   "axis_used": true,
+   "zero_axis": 49.3,
+   "old": [
+    48.3,
+    14.9,
+    82.7
+   ]
+  },
+  "ai_art": {
+   "poll": 68.8,
+   "new": [
+    50.2,
+    11.7,
+    88.5
+   ],
+   "axis_used": true,
+   "zero_axis": 49.0,
+   "old": [
+    49.2,
+    19.3,
+    79.7
+   ]
+  },
+  "ai_jobs": {
+   "poll": 73.7,
+   "new": [
+    56.9,
+    14.7,
+    91.0
+   ],
+   "axis_used": true,
+   "zero_axis": 56.1,
+   "old": [
+    60.0,
+    29.8,
+    86.3
+   ]
+  },
+  "ai_harm": {
+   "poll": 61.8,
+   "new": [
+    56.0,
+    14.3,
+    90.7
+   ],
+   "axis_used": true,
+   "zero_axis": 54.1,
+   "old": [
+    57.3,
+    25.9,
+    85.3
+   ]
+  },
+  "data_centers": {
+   "poll": 73.0,
+   "new": [
+    57.1,
+    14.8,
+    91.0
+   ],
+   "axis_used": true,
+   "zero_axis": 54.6,
+   "old": [
+    58.6,
+    28.5,
+    85.2
+   ]
+  },
+  "prediction_markets": {
+   "poll": 59.0,
+   "new": [
+    57.4,
+    15.1,
+    91.0
+   ],
+   "axis_used": true,
+   "zero_axis": 55.7,
+   "old": [
+    63.6,
+    31.7,
+    88.8
+   ]
+  },
+  "crypto": {
+   "poll": 79.5,
+   "new": [
+    49.6,
+    11.5,
+    88.1
+   ],
+   "axis_used": true,
+   "zero_axis": 49.9,
+   "old": [
+    48.9,
+    19.4,
+    78.9
+   ]
+  },
+  "gambling_ads": {
+   "poll": 68.1,
+   "new": [
+    58.7,
+    15.8,
+    91.5
+   ],
+   "axis_used": false,
+   "zero_axis": 58.7,
+   "old": [
+    69.8,
+    38.0,
+    92.2
+   ]
+  },
+  "tariffs": {
+   "poll": 38.1,
+   "new": [
+    37.1,
+    7.1,
+    82.0
+   ],
+   "axis_used": true,
+   "zero_axis": 40.1,
+   "old": [
+    31.8,
+    9.1,
+    62.0
+   ]
+  },
+  "drugs": {
+   "poll": 69.4,
+   "new": [
+    60.9,
+    16.7,
+    92.4
+   ],
+   "axis_used": true,
+   "zero_axis": 57.7,
+   "old": [
+    64.0,
+    33.9,
+    88.8
+   ]
+  },
+  "ai_rules": {
+   "poll": 76.5,
+   "new": [
+    59.1,
+    15.9,
+    91.7
+   ],
+   "axis_used": false,
+   "zero_axis": 59.1,
+   "old": [
+    68.2,
+    36.7,
+    91.7
+   ]
+  },
+  "healthcare": {
+   "poll": 66.7,
+   "new": [
+    65.8,
+    20.3,
+    93.5
+   ],
+   "axis_used": true,
+   "zero_axis": 63.4,
+   "old": [
+    72.5,
+    43.5,
+    93.0
+   ]
+  },
+  "unions": {
+   "poll": 77.2,
+   "new": [
+    62.1,
+    17.3,
+    92.8
+   ],
+   "axis_used": true,
+   "zero_axis": 61.7,
+   "old": [
+    69.8,
+    39.6,
+    91.8
+   ]
+  },
+  "nuclear": {
+   "poll": 60.2,
+   "new": [
+    54.2,
+    13.3,
+    90.1
+   ],
+   "axis_used": true,
+   "zero_axis": 54.5,
+   "old": [
+    58.8,
+    27.1,
+    85.5
+   ]
+  },
+  "school_choice": {
+   "poll": 51.9,
+   "new": [
+    43.0,
+    8.8,
+    85.5
+   ],
+   "axis_used": true,
+   "zero_axis": 42.6,
+   "old": [
+    39.9,
+    13.6,
+    70.0
+   ]
+  },
+  "guns": {
+   "poll": 57.1,
+   "new": [
+    50.6,
+    11.9,
+    88.6
+   ],
+   "axis_used": true,
+   "zero_axis": 51.1,
+   "old": [
+    50.8,
+    22.7,
+    78.7
+   ]
+  },
+  "gaza": {
+   "poll": 39.4,
+   "new": [
+    35.9,
+    7.5,
+    79.4
+   ],
+   "axis_used": true,
+   "zero_axis": 36.2,
+   "old": [
+    30.1,
+    8.3,
+    60.4
+   ]
+  },
+  "death_penalty": {
+   "poll": 52.1,
+   "new": [
+    50.0,
+    12.5,
+    87.5
+   ],
+   "axis_used": true,
+   "zero_axis": 48.9,
+   "old": [
+    49.0,
+    19.3,
+    78.7
+   ]
+  },
+  "ukraine": {
+   "poll": 64.9,
+   "new": [
+    54.4,
+    14.8,
+    89.2
+   ],
+   "axis_used": true,
+   "zero_axis": 53.0,
+   "old": [
+    53.5,
+    24.3,
+    82.2
+   ]
+  },
+  "gambling": {
+   "poll": 14.0,
+   "new": [
+    40.0,
+    8.1,
+    83.5
+   ],
+   "axis_used": false,
+   "zero_axis": 40.0,
+   "old": [
+    30.4,
+    7.8,
+    61.8
+   ]
+  },
+  "abortion": {
+   "poll": 61.2,
+   "new": [
+    58.3,
+    15.5,
+    91.4
+   ],
+   "axis_used": true,
+   "zero_axis": 56.3,
+   "old": [
+    59.2,
+    29.7,
+    85.1
+   ]
+  },
+  "immigration": {
+   "poll": 40.2,
+   "new": [
+    47.4,
+    10.4,
+    87.6
+   ],
+   "axis_used": true,
+   "zero_axis": 46.6,
+   "old": [
+    41.0,
+    14.4,
+    72.6
+   ]
+  },
+  "vaccines": {
+   "poll": 58.3,
+   "new": [
+    51.7,
+    12.3,
+    89.1
+   ],
+   "axis_used": true,
+   "zero_axis": 50.2,
+   "old": [
+    57.3,
+    25.4,
+    86.3
+   ]
+  },
+  "books": {
+   "poll": 34.3,
+   "new": [
+    34.7,
+    6.4,
+    80.5
+   ],
+   "axis_used": true,
+   "zero_axis": 36.7,
+   "old": [
+    27.1,
+    6.9,
+    56.5
+   ]
+  },
+  "religion": {
+   "poll": 51.0,
+   "new": [
+    40.0,
+    8.0,
+    83.6
+   ],
+   "axis_used": true,
+   "zero_axis": 42.7,
+   "old": [
+    35.9,
+    12.6,
+    68.2
+   ]
+  },
+  "school_phones": {
+   "poll": 52.7,
+   "new": [
+    59.4,
+    15.8,
+    91.9
+   ],
+   "axis_used": true,
+   "zero_axis": 59.5,
+   "old": [
+    66.6,
+    36.4,
+    89.8
+   ]
+  },
+  "police": {
+   "poll": 63.5,
+   "new": [
+    65.4,
+    21.2,
+    93.0
+   ],
+   "axis_used": true,
+   "zero_axis": 61.3,
+   "old": [
+    69.8,
+    39.1,
+    92.0
+   ]
+  },
+  "remote_work": {
+   "poll": 84.7,
+   "new": [
+    60.3,
+    16.2,
+    92.3
+   ],
+   "axis_used": true,
+   "zero_axis": 57.8,
+   "old": [
+    64.4,
+    34.0,
+    88.9
+   ]
+  },
+  "trans_rights": {
+   "poll": 81.5,
+   "new": [
+    32.4,
+    6.4,
+    77.1
+   ],
+   "axis_used": true,
+   "zero_axis": 31.8,
+   "old": [
+    24.2,
+    6.1,
+    53.1
+   ]
+  },
+  "self_driving": {
+   "poll": 37.2,
+   "new": [
+    50.2,
+    12.5,
+    87.6
+   ],
+   "axis_used": true,
+   "zero_axis": 50.7,
+   "old": [
+    51.2,
+    21.3,
+    80.4
+   ]
+  },
+  "corp_profit": {
+   "poll": 63.9,
+   "new": [
+    59.3,
+    15.6,
+    91.9
+   ],
+   "axis_used": false,
+   "zero_axis": 59.3,
+   "old": [
+    71.4,
+    39.6,
+    93.1
+   ]
+  },
+  "aid_dependency": {
+   "poll": 45.4,
+   "new": [
+    37.3,
+    7.3,
+    81.9
+   ],
+   "axis_used": true,
+   "zero_axis": 41.9,
+   "old": [
+    35.5,
+    9.7,
+    67.0
+   ]
+  },
+  "inequality": {
+   "poll": 62.5,
+   "new": [
+    65.3,
+    19.3,
+    93.7
+   ],
+   "axis_used": false,
+   "zero_axis": 65.3,
+   "old": [
+    76.6,
+    45.4,
+    94.8
+   ]
+  },
+  "econ_fair": {
+   "poll": 28.8,
+   "new": [
+    40.0,
+    7.8,
+    84.0
+   ],
+   "axis_used": true,
+   "zero_axis": 43.6,
+   "old": [
+    32.9,
+    8.8,
+    65.1
+   ]
+  },
+  "social_security": {
+   "poll": 73.6,
+   "new": [
+    58.8,
+    15.8,
+    91.6
+   ],
+   "axis_used": false,
+   "zero_axis": 58.8,
+   "old": [
+    69.5,
+    36.4,
+    92.5
+   ]
+  },
+  "infrastructure": {
+   "poll": 85.4,
+   "new": [
+    59.5,
+    17.5,
+    91.0
+   ],
+   "axis_used": false,
+   "zero_axis": 59.5,
+   "old": [
+    69.9,
+    37.8,
+    92.8
+   ]
+  },
+  "science_funding": {
+   "poll": 81.5,
+   "new": [
+    54.8,
+    14.9,
+    89.3
+   ],
+   "axis_used": false,
+   "zero_axis": 54.8,
+   "old": [
+    59.8,
+    28.5,
+    87.3
+   ]
+  },
+  "school_funding": {
+   "poll": 91.8,
+   "new": [
+    57.1,
+    16.1,
+    90.2
+   ],
+   "axis_used": true,
+   "zero_axis": 52.7,
+   "old": [
+    60.0,
+    28.4,
+    87.8
+   ]
+  },
+  "parks": {
+   "poll": 89.8,
+   "new": [
+    57.5,
+    16.4,
+    90.4
+   ],
+   "axis_used": false,
+   "zero_axis": 57.5,
+   "old": [
+    68.0,
+    34.9,
+    92.2
+   ]
+  },
+  "voting_right": {
+   "poll": 58.8,
+   "new": [
+    63.9,
+    20.1,
+    92.6
+   ],
+   "axis_used": false,
+   "zero_axis": 63.9,
+   "old": [
+    72.9,
+    42.5,
+    93.5
+   ]
+  },
+  "illegal_voting": {
+   "poll": 56.8,
+   "new": [
+    52.0,
+    13.3,
+    88.4
+   ],
+   "axis_used": true,
+   "zero_axis": 52.7,
+   "old": [
+    53.5,
+    24.3,
+    83.3
+   ]
+  },
+  "compromise": {
+   "poll": 26.2,
+   "new": [
+    50.6,
+    12.6,
+    87.9
+   ],
+   "axis_used": false,
+   "zero_axis": 50.6,
+   "old": [
+    51.7,
+    19.6,
+    83.1
+   ]
+  },
+  "two_parties": {
+   "poll": 9.4,
+   "new": [
+    57.7,
+    16.1,
+    90.6
+   ],
+   "axis_used": true,
+   "zero_axis": 57.7,
+   "old": [
+    66.6,
+    35.1,
+    89.9
+   ]
+  },
+  "us_democracy": {
+   "poll": 42.5,
+   "new": [
+    37.0,
+    7.6,
+    80.6
+   ],
+   "axis_used": false,
+   "zero_axis": 37.0,
+   "old": [
+    24.3,
+    5.4,
+    55.8
+   ]
+  },
+  "us_greatest": {
+   "poll": 77.2,
+   "new": [
+    42.4,
+    9.4,
+    83.9
+   ],
+   "axis_used": false,
+   "zero_axis": 42.4,
+   "old": [
+    32.3,
+    8.5,
+    63.6
+   ]
+  },
+  "trust_press": {
+   "poll": 13.9,
+   "new": [
+    39.9,
+    8.0,
+    83.5
+   ],
+   "axis_used": false,
+   "zero_axis": 39.9,
+   "old": [
+    29.5,
+    7.8,
+    63.6
+   ]
+  },
+  "trust_court": {
+   "poll": 40.7,
+   "new": [
+    34.8,
+    7.1,
+    78.8
+   ],
+   "axis_used": false,
+   "zero_axis": 34.8,
+   "old": [
+    22.4,
+    4.9,
+    53.1
+   ]
+  },
+  "trust_banks": {
+   "poll": 43.6,
+   "new": [
+    39.3,
+    8.5,
+    81.9
+   ],
+   "axis_used": false,
+   "zero_axis": 39.3,
+   "old": [
+    26.0,
+    5.8,
+    59.1
+   ]
+  },
+  "trust_bigbiz": {
+   "poll": 40.6,
+   "new": [
+    38.9,
+    8.4,
+    81.6
+   ],
+   "axis_used": false,
+   "zero_axis": 38.9,
+   "old": [
+    27.5,
+    6.6,
+    58.8
+   ]
+  },
+  "trust_science": {
+   "poll": 80.0,
+   "new": [
+    58.7,
+    16.9,
+    90.9
+   ],
+   "axis_used": false,
+   "zero_axis": 58.7,
+   "old": [
+    68.3,
+    36.4,
+    92.0
+   ]
+  },
+  "trust_military": {
+   "poll": 79.7,
+   "new": [
+    39.9,
+    8.7,
+    82.3
+   ],
+   "axis_used": false,
+   "zero_axis": 39.9,
+   "old": [
+    30.1,
+    7.6,
+    61.8
+   ]
+  },
+  "churches_good": {
+   "poll": 63.8,
+   "new": [
+    46.7,
+    10.3,
+    87.0
+   ],
+   "axis_used": false,
+   "zero_axis": 46.7,
+   "old": [
+    38.6,
+    10.6,
+    74.6
+   ]
+  },
+  "tech_companies": {
+   "poll": 52.9,
+   "new": [
+    37.9,
+    7.4,
+    82.4
+   ],
+   "axis_used": false,
+   "zero_axis": 37.9,
+   "old": [
+    24.9,
+    5.8,
+    55.9
+   ]
+  },
+  "public_schools": {
+   "poll": 62.4,
+   "new": [
+    59.0,
+    15.5,
+    91.8
+   ],
+   "axis_used": true,
+   "zero_axis": 55.4,
+   "old": [
+    62.5,
+    30.3,
+    89.3
+   ]
+  },
+  "european_union": {
+   "poll": 63.0,
+   "new": [
+    43.5,
+    10.1,
+    84.2
+   ],
+   "axis_used": true,
+   "zero_axis": 44.5,
+   "old": [
+    41.4,
+    15.1,
+    73.1
+   ]
+  },
+  "china_view": {
+   "poll": 19.9,
+   "new": [
+    50.6,
+    11.7,
+    88.8
+   ],
+   "axis_used": true,
+   "zero_axis": 49.1,
+   "old": [
+    48.8,
+    20.3,
+    78.9
+   ]
+  },
+  "china_tough": {
+   "poll": 52.7,
+   "new": [
+    39.1,
+    7.7,
+    83.2
+   ],
+   "axis_used": false,
+   "zero_axis": 39.1,
+   "old": [
+    30.8,
+    8.2,
+    62.9
+   ]
+  },
+  "foreign_students": {
+   "poll": 82.5,
+   "new": [
+    52.8,
+    12.5,
+    89.8
+   ],
+   "axis_used": true,
+   "zero_axis": 50.7,
+   "old": [
+    50.6,
+    20.4,
+    80.8
+   ]
+  },
+  "world_affairs": {
+   "poll": 49.5,
+   "new": [
+    44.8,
+    10.5,
+    84.8
+   ],
+   "axis_used": true,
+   "zero_axis": 47.0,
+   "old": [
+    42.2,
+    14.7,
+    74.1
+   ]
+  },
+  "peace_strength": {
+   "poll": 29.3,
+   "new": [
+    57.0,
+    16.1,
+    90.1
+   ],
+   "axis_used": true,
+   "zero_axis": 54.2,
+   "old": [
+    55.8,
+    23.0,
+    83.9
+   ]
+  },
+  "citizenship_path": {
+   "poll": 50.5,
+   "new": [
+    59.4,
+    15.8,
+    91.9
+   ],
+   "axis_used": false,
+   "zero_axis": 59.4,
+   "old": [
+    66.6,
+    33.9,
+    91.2
+   ]
+  },
+  "immig_crime": {
+   "poll": 35.2,
+   "new": [
+    62.8,
+    17.8,
+    92.9
+   ],
+   "axis_used": true,
+   "zero_axis": 45.6,
+   "old": [
+    52.6,
+    21.5,
+    82.2
+   ]
+  },
+  "immig_jobs": {
+   "poll": 31.8,
+   "new": [
+    42.1,
+    8.5,
+    85.0
+   ],
+   "axis_used": true,
+   "zero_axis": 44.1,
+   "old": [
+    36.3,
+    10.2,
+    68.4
+   ]
+  },
+  "immig_economy": {
+   "poll": 77.4,
+   "new": [
+    64.4,
+    18.8,
+    93.4
+   ],
+   "axis_used": false,
+   "zero_axis": 64.4,
+   "old": [
+    72.9,
+    41.4,
+    93.9
+   ]
+  },
+  "race_attention": {
+   "poll": 51.6,
+   "new": [
+    57.7,
+    14.9,
+    91.4
+   ],
+   "axis_used": true,
+   "zero_axis": 59.1,
+   "old": [
+    63.6,
+    30.4,
+    88.7
+   ]
+  },
+  "racial_equality": {
+   "poll": 45.6,
+   "new": [
+    58.9,
+    15.6,
+    91.8
+   ],
+   "axis_used": false,
+   "zero_axis": 58.9,
+   "old": [
+    67.8,
+    36.4,
+    91.4
+   ]
+  },
+  "blm": {
+   "poll": 41.8,
+   "new": [
+    58.7,
+    15.5,
+    91.7
+   ],
+   "axis_used": true,
+   "zero_axis": 56.7,
+   "old": [
+    62.0,
+    30.7,
+    88.1
+   ]
+  },
+  "slavery_history": {
+   "poll": 67.6,
+   "new": [
+    55.0,
+    13.6,
+    90.5
+   ],
+   "axis_used": false,
+   "zero_axis": 55.0,
+   "old": [
+    64.0,
+    30.7,
+    90.3
+   ]
+  },
+  "women_obstacles": {
+   "poll": 53.3,
+   "new": [
+    54.6,
+    13.5,
+    90.3
+   ],
+   "axis_used": false,
+   "zero_axis": 54.6,
+   "old": [
+    62.5,
+    29.9,
+    89.6
+   ]
+  },
+  "harassment": {
+   "poll": 49.5,
+   "new": [
+    56.4,
+    14.3,
+    90.9
+   ],
+   "axis_used": false,
+   "zero_axis": 56.4,
+   "old": [
+    65.4,
+    33.0,
+    91.0
+   ]
+  },
+  "feminism": {
+   "poll": 33.5,
+   "new": [
+    52.2,
+    12.4,
+    89.4
+   ],
+   "axis_used": true,
+   "zero_axis": 48.1,
+   "old": [
+    47.4,
+    18.2,
+    78.0
+   ]
+  },
+  "birth_sex": {
+   "poll": 55.0,
+   "new": [
+    43.8,
+    10.0,
+    84.6
+   ],
+   "axis_used": true,
+   "zero_axis": 46.1,
+   "old": [
+    44.5,
+    16.5,
+    74.9
+   ]
+  },
+  "trans_acceptance": {
+   "poll": 54.8,
+   "new": [
+    62.9,
+    19.4,
+    92.3
+   ],
+   "axis_used": true,
+   "zero_axis": 62.0,
+   "old": [
+    69.2,
+    38.3,
+    91.8
+   ]
+  },
+  "gay_ok": {
+   "poll": 60.0,
+   "new": [
+    61.6,
+    17.4,
+    92.4
+   ],
+   "axis_used": true,
+   "zero_axis": 58.0,
+   "old": [
+    67.5,
+    35.2,
+    91.6
+   ]
+  },
+  "affairs": {
+   "poll": 85.4,
+   "new": [
+    61.8,
+    17.6,
+    92.5
+   ],
+   "axis_used": false,
+   "zero_axis": 61.8,
+   "old": [
+    72.6,
+    37.6,
+    93.2
+   ]
+  },
+  "stay_home": {
+   "poll": 58.0,
+   "new": [
+    49.6,
+    11.4,
+    88.3
+   ],
+   "axis_used": true,
+   "zero_axis": 53.6,
+   "old": [
+    53.9,
+    21.6,
+    83.7
+   ]
+  },
+  "sex_education": {
+   "poll": 87.9,
+   "new": [
+    64.1,
+    18.6,
+    93.3
+   ],
+   "axis_used": false,
+   "zero_axis": 64.1,
+   "old": [
+    73.8,
+    42.8,
+    93.9
+   ]
+  },
+  "bible_literal": {
+   "poll": 33.0,
+   "new": [
+    40.4,
+    8.1,
+    83.9
+   ],
+   "axis_used": false,
+   "zero_axis": 40.4,
+   "old": [
+    30.8,
+    7.7,
+    63.6
+   ]
+  },
+  "free_speech": {
+   "poll": 47.9,
+   "new": [
+    51.4,
+    12.0,
+    89.1
+   ],
+   "axis_used": true,
+   "zero_axis": 49.8,
+   "old": [
+    49.8,
+    20.0,
+    80.3
+   ]
+  },
+  "campus_speech": {
+   "poll": 87.5,
+   "new": [
+    49.9,
+    11.4,
+    88.5
+   ],
+   "axis_used": true,
+   "zero_axis": 50.7,
+   "old": [
+    50.8,
+    20.6,
+    79.6
+   ]
+  },
+  "offended": {
+   "poll": 66.3,
+   "new": [
+    50.6,
+    11.7,
+    88.8
+   ],
+   "axis_used": true,
+   "zero_axis": 50.1,
+   "old": [
+    46.5,
+    15.7,
+    77.7
+   ]
+  },
+  "prison_time": {
+   "poll": 47.6,
+   "new": [
+    60.1,
+    17.7,
+    91.4
+   ],
+   "axis_used": false,
+   "zero_axis": 60.1,
+   "old": [
+    69.9,
+    38.3,
+    92.2
+   ]
+  },
+  "police_force": {
+   "poll": 66.9,
+   "new": [
+    42.9,
+    9.7,
+    84.1
+   ],
+   "axis_used": true,
+   "zero_axis": 46.0,
+   "old": [
+    39.4,
+    12.6,
+    71.4
+   ]
+  },
+  "more_guns": {
+   "poll": 71.7,
+   "new": [
+    56.4,
+    14.6,
+    90.7
+   ],
+   "axis_used": true,
+   "zero_axis": 56.1,
+   "old": [
+    55.9,
+    25.4,
+    83.6
+   ]
+  },
+  "gun_permit": {
+   "poll": 67.4,
+   "new": [
+    54.8,
+    13.8,
+    90.2
+   ],
+   "axis_used": false,
+   "zero_axis": 54.8,
+   "old": [
+    64.1,
+    31.1,
+    90.4
+   ]
+  },
+  "additives": {
+   "poll": 52.4,
+   "new": [
+    51.7,
+    12.3,
+    89.1
+   ],
+   "axis_used": true,
+   "zero_axis": 54.5,
+   "old": [
+    56.9,
+    25.2,
+    85.4
+   ]
+  },
+  "pesticides": {
+   "poll": 80.7,
+   "new": [
+    56.5,
+    14.5,
+    90.8
+   ],
+   "axis_used": false,
+   "zero_axis": 56.5,
+   "old": [
+    67.4,
+    33.9,
+    91.6
+   ]
+  },
+  "gene_edit": {
+   "poll": 72.8,
+   "new": [
+    55.2,
+    13.8,
+    90.5
+   ],
+   "axis_used": false,
+   "zero_axis": 55.2,
+   "old": [
+    62.0,
+    28.5,
+    89.3
+   ]
+  },
+  "medical_cost": {
+   "poll": 83.7,
+   "new": [
+    60.6,
+    16.9,
+    92.1
+   ],
+   "axis_used": false,
+   "zero_axis": 60.6,
+   "old": [
+    73.0,
+    42.2,
+    93.5
+   ]
+  },
+  "covid_lockdown": {
+   "poll": 72.0,
+   "new": [
+    50.5,
+    11.8,
+    88.6
+   ],
+   "axis_used": true,
+   "zero_axis": 49.0,
+   "old": [
+    48.3,
+    18.6,
+    79.3
+   ]
+  },
+  "robot_work": {
+   "poll": 32.9,
+   "new": [
+    49.0,
+    11.1,
+    88.1
+   ],
+   "axis_used": true,
+   "zero_axis": 48.7,
+   "old": [
+    46.1,
+    16.8,
+    76.7
+   ]
+  },
+  "safety_driver": {
+   "poll": 87.4,
+   "new": [
+    44.8,
+    10.3,
+    85.0
+   ],
+   "axis_used": true,
+   "zero_axis": 46.8,
+   "old": [
+    44.5,
+    16.2,
+    75.7
+   ]
+  },
+  "social_news": {
+   "poll": 37.0,
+   "new": [
+    45.6,
+    9.9,
+    86.5
+   ],
+   "axis_used": false,
+   "zero_axis": 45.6,
+   "old": [
+    39.3,
+    9.9,
+    76.8
+   ]
+  },
+  "factcheck": {
+   "poll": 52.1,
+   "new": [
+    49.7,
+    11.5,
+    88.3
+   ],
+   "axis_used": true,
+   "zero_axis": 46.6,
+   "old": [
+    53.4,
+    20.9,
+    84.2
+   ]
+  },
+  "housing_right": {
+   "poll": 51.0,
+   "new": [
+    58.2,
+    15.4,
+    91.4
+   ],
+   "axis_used": false,
+   "zero_axis": 58.2,
+   "old": [
+    69.9,
+    38.1,
+    92.4
+   ]
+  },
+  "national_debt": {
+   "poll": 90.3,
+   "new": [
+    64.0,
+    18.9,
+    93.1
+   ],
+   "axis_used": false,
+   "zero_axis": 64.0,
+   "old": [
+    77.5,
+    43.8,
+    94.6
+   ]
+  },
+  "work_culture": {
+   "poll": 25.4,
+   "new": [
+    59.6,
+    15.8,
+    92.0
+   ],
+   "axis_used": false,
+   "zero_axis": 59.6,
+   "old": [
+    69.1,
+    37.8,
+    92.2
+   ]
+  },
+  "better_life": {
+   "poll": 76.1,
+   "new": [
+    41.7,
+    8.4,
+    84.9
+   ],
+   "axis_used": false,
+   "zero_axis": 41.7,
+   "old": [
+    29.7,
+    7.2,
+    62.0
+   ]
+  },
+  "world_war": {
+   "poll": 60.6,
+   "new": [
+    53.7,
+    14.4,
+    88.9
+   ],
+   "axis_used": false,
+   "zero_axis": 53.7,
+   "old": [
+    60.7,
+    28.4,
+    87.6
+   ]
+  },
+  "elites": {
+   "poll": 23.1,
+   "new": [
+    37.9,
+    7.9,
+    81.2
+   ],
+   "axis_used": false,
+   "zero_axis": 37.9,
+   "old": [
+    23.0,
+    5.1,
+    55.3
+   ]
+  },
+  "experts": {
+   "poll": 92.2,
+   "new": [
+    56.0,
+    15.4,
+    89.9
+   ],
+   "axis_used": true,
+   "zero_axis": 55.9,
+   "old": [
+    62.5,
+    31.7,
+    88.5
+   ]
+  },
+  "nanny_state": {
+   "poll": 61.8,
+   "new": [
+    49.2,
+    11.2,
+    88.1
+   ],
+   "axis_used": true,
+   "zero_axis": 48.9,
+   "old": [
+    46.3,
+    17.7,
+    77.4
+   ]
+  },
+  "corp_power": {
+   "poll": 83.0,
+   "new": [
+    63.5,
+    18.1,
+    93.2
+   ],
+   "axis_used": false,
+   "zero_axis": 63.5,
+   "old": [
+    75.1,
+    44.1,
+    94.5
+   ]
+  },
+  "lgbt_rights": {
+   "poll": 56.7,
+   "new": [
+    61.8,
+    17.5,
+    92.5
+   ],
+   "axis_used": false,
+   "zero_axis": 61.8,
+   "old": [
+    71.4,
+    41.0,
+    93.1
+   ]
+  },
+  "nra": {
+   "poll": 42.7,
+   "new": [
+    52.4,
+    12.7,
+    89.3
+   ],
+   "axis_used": true,
+   "zero_axis": 50.3,
+   "old": [
+    52.6,
+    22.4,
+    81.3
+   ]
+  },
+  "own_interest": {
+   "poll": 35.6,
+   "new": [
+    35.5,
+    7.4,
+    79.1
+   ],
+   "axis_used": false,
+   "zero_axis": 35.5,
+   "old": [
+    22.9,
+    4.9,
+    54.7
+   ]
+  }
+ }
+}
