@@ -281,7 +281,7 @@
  "snap_work": {
   "statement": "푸드스탬프(SNAP)를 받으려면 일하게 하기",
   "topic": "경제",
-  "progressive": 1,
+  "progressive": -1,
   "restrict": 1,
   "change": 1,
   "government": -1,
