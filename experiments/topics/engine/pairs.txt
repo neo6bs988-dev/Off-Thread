@@ -1,0 +1,48 @@
+school_phones|learning|My grades suffered when notifications kept interrupting every lesson.
+school_phones|learning|One notification can distract the entire class during a lesson.
+school_phones|learning|I lose concentration during lessons whenever alerts interrupt.
+school_phones|storage|Our campus needs spare locker keys in case a lock breaks.
+school_phones|storage|Replacing a broken locker lock requires new keys.
+school_phones|storage|Who pays for lost keys and replacement locker doors?
+kids_social|privacy|An age check would require uploading identity documents.
+kids_social|privacy|How long will identity documents be retained after age checks?
+kids_social|privacy|I worry about the privacy of uploaded documents used for age verification.
+kids_social|appeals|Wrongful account suspensions need an appeals process.
+kids_social|appeals|Our appeals process should reverse account suspensions quickly.
+kids_social|appeals|Who handles appeals when account suspensions are mistaken?
+ai_rules|jobs|Automation might replace thousands of skilled workers.
+ai_rules|jobs|How many workers could lose their jobs to automation?
+ai_rules|jobs|Automation puts jobs at risk for translators and writers.
+ai_rules|inspection|Independent inspectors should review audit logs before each release.
+ai_rules|inspection|The audit logs must remain available for inspectors.
+ai_rules|inspection|Every release should include audit logs for independent inspectors.
+guns|enforcement|A private sale can bypass a background check.
+guns|enforcement|Private transactions need the same background checks as retail sales.
+guns|enforcement|Dealers already run a background check on every buyer.
+guns|storage|A locked safe keeps a child from opening the cabinet.
+guns|storage|How often do families lock their storage cabinet?
+guns|storage|A storage cabinet needs a separate lock and key.
+min_wage|jobs|Some restaurants might cut hours instead of hiring new staff.
+min_wage|jobs|A cut in hours could leave staff earning less overall.
+min_wage|jobs|Employers may stop hiring or shorten shifts for staff.
+min_wage|regional|The same rate ignores regional differences between rural and urban areas.
+min_wage|regional|A regional rate might suit rural counties better.
+min_wage|regional|Rural towns should decide on a regional rate together.
+death_penalty|errors|What if an innocent person is convicted by mistake?
+death_penalty|errors|Wrongful convictions cannot be reversed after execution.
+death_penalty|errors|A wrongful conviction might kill an innocent defendant.
+death_penalty|cost|Legal appeals consume a large part of the county budget.
+death_penalty|cost|The county budget pays for years of appeals.
+death_penalty|cost|How much of the budget is left after repeated appeals?
+climate|energy|Clean electricity could replace fossil fuels in the grid.
+climate|energy|A stronger grid can handle more solar electricity.
+climate|energy|Solar power and batteries reduce our reliance on fossil fuels.
+climate|insurance|Home insurance premiums are rising along the coast.
+climate|insurance|The coast has become expensive because of insurance premiums.
+climate|insurance|Several families cannot afford insurance premiums anymore.
+remote_work|team|New hires need mentoring to collaborate with teammates.
+remote_work|team|I miss the mentoring and collaboration our team enjoyed.
+remote_work|team|Informal mentoring helps new hires share ideas.
+remote_work|equipment|Who pays for an ergonomic chair and desk?
+remote_work|equipment|Our office reimburses the cost of a chair and desk.
+remote_work|equipment|An adjustable desk and chair should be standard equipment.
