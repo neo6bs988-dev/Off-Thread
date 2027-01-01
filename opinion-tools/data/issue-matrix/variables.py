@@ -80,7 +80,7 @@ def test(K, y, X, B=10000, seed=0):
         keep = (np.isfinite(x) & np.isfinite(yy)).any(1); xx, yk = x[keep], yy[keep]; I = keep.sum(); d = dict(name=name, kind=kind, use=use, issues=int(I), cells=int((np.isfinite(xx) & np.isfinite(yk)).sum()))
         if I >= 10:
             r = stat(xx, yk, kind); perm = np.argsort(rng.random((B, I)), 1); z = np.concatenate([stat(xx[p], yk[None], kind) for p in np.array_split(perm, 20)]); bt = rng.integers(0, I, (5000, I)); b = np.concatenate([stat(xx[p], yk[p], kind) for p in np.array_split(bt, 10)])
-            d.update(r=float(r), lo=float(np.nanpercentile(b, 2.5)), hi=float(np.nanpercentile(b, 97.5)), p=float((1 + (abs(z) >= abs(r) - 1e-12).sum()) / (B + 1)), by={c: round(float(stat(xx[:, [j]], yk[:, [j]], kind)), 2) if (np.isfinite(xx[:, j]) & np.isfinite(yk[:, j])).sum() >= 10 else None for j, c in enumerate(COM)})
+            d.update(r=float(r), lo=float(np.nanpercentile(b, 2.5)), hi=float(np.nanpercentile(b, 97.5)), p=float((1 + (abs(z) >= abs(r) - 1e-12).sum()) / (B + 1)), by={c: round(float(stat(xx[:, [j]], yk[:, [j]], kind)), 2) if (np.isfinite(xx[:, j]) & np.isfinite(yk[:, j])).sum() >= 10 and np.isfinite(stat(xx[:, [j]], yk[:, [j]], kind)) else None for j, c in enumerate(COM)})
             if kind: f = rng.choice([-1, 1], (B, I, 1)); z = np.concatenate([stat(xx[None], yk * g, 1) for g in np.array_split(f, 20)]); d["p_flip"] = float((1 + (abs(z) >= abs(r) - 1e-12).sum()) / (B + 1))
         out.append(d)
     for key in ("p", "p_flip"):
