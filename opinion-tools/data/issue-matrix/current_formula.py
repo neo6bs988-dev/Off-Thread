@@ -7,10 +7,10 @@ from scipy.special import logit
 sys.path.insert(0, os.path.join(sys.argv[1], "composition")); sys.argv = sys.argv[:1]
 import ratio_model as m
 SH = json.load(open(os.path.join(os.path.dirname(m.__file__), "shares.json"))); BETA = {c: SH[k]["beta"] for c, k in (("b", "블루스카이"), ("h", "해커뉴스"), ("n", "노스트르"))}
-db = sqlite3.connect("issue_matrix.db"); POLL = {i: min(max(s, 1), 99) / 100 for i, s in db.execute("SELECT issue, share FROM cells WHERE dim='all' AND issue NOT LIKE 'gss_%'")}
+db = sqlite3.connect("issue_matrix.db"); POLL = {i: min(max(s, 1), 99) / 100 for i, s in db.execute("SELECT issue, share FROM cells WHERE dim='all' AND issue IN (SELECT issue FROM community)")}
 CELL = {}; [CELL.setdefault(i, {}).update({c: (y, n)}) for i, c, y, n in db.execute("SELECT issue, community, yes, n FROM community")]
 SIGN = dict(db.execute("SELECT issue, progressive FROM issues")); K = [k for k in POLL if sum(n for y, n in CELL[k].values())]
-PT = {}; [PT.setdefault(i, {}).update({g: min(max(s, 1), 99) / 100}) for i, g, s in db.execute("SELECT issue, grp, share FROM cells WHERE dim='party' AND grp IN ('R', 'D') AND issue NOT LIKE 'gss_%'")]
+PT = {}; [PT.setdefault(i, {}).update({g: min(max(s, 1), 99) / 100}) for i, g, s in db.execute("SELECT issue, grp, share FROM cells WHERE dim='party' AND grp IN ('R', 'D') AND issue IN (SELECT issue FROM community)")]
 PARTY = {k: np.array([m.match(logit(v["D"]), logit(v["R"]), POLL[k])]) for k, v in PT.items() if len(v) == 2 and k in K}
 def one(i):
     k = K[i]; tr = [a for a in K if a != k]; rng = np.random.default_rng(i)

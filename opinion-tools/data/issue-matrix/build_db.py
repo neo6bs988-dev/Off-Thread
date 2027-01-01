@@ -48,7 +48,7 @@ for q, i in PW.items():
     ex("INSERT INTO issues VALUES(?,?,?,?,?,?,?,?,?)", ("pew_" + q, "pew", f"{i['text']} → {' / '.join(i['yes'])}", None, None, None, None, None, "있음"))
     for c, (p, n, se) in i["cells"].items(): cell("pew_" + q, *c.split(":"), p, None, None, n, se, None, "Pew", str(i["year"]), None, None)
 F = "read n yes emotion aggression length reply year likes emotion_diff aggression_diff length_diff likes_diff".split()
-for k, cs in C.items():
+for k, cs in {**C, **L("wider/counts.json")}.items():
     for c, v in cs.items(): ex(f"INSERT INTO community(issue, community, {','.join(F)}) VALUES(?,?{',?' * len(F)})", (k, c, *[v.get(f) for f in F]))
 ex("INSERT INTO about VALUES('communities', 'b 블루스카이, h 해커뉴스, n 노스트르')")
 ex("INSERT INTO about VALUES('kind', 'new 웹에서 조사 값을 찾은 안건 97개, learned 전부터 배우는 데 쓰던 22개, wider 퓨·GSS 값이 있는 안건 115개, gss와 pew는 행렬을 만드는 데만 쓰는 조사 문항(커뮤니티 글 없음)')")
