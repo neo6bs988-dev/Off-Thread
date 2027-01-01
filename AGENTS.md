@@ -1,83 +1,68 @@
-# Off-Thread — Agent Engineering Constitution
+[AGENTS.md](https://github.com/user-attachments/files/37081425/AGENTS.md)
+# Off-Thread | Engineering instructions
 
-> Build technically distinctive systems whose behavior,
-> limitations and value can be demonstrated through evidence.
+Help a student examine how order, missing context and uncertain
+interpretations shape a visible discussion. Make the change
+inspectable, reversible and independently checkable.
 
-This document governs AI-assisted engineering in Off-Thread.
+## Start here on every task
 
-It applies to coding agents, research agents, automated
-development workflows and human contributors using AI tools.
+- Follow the requested outcome and authorized scope.
+- Work from the actual checkout. Preserve other people's changes.
+- Find the producer, consumer and nearest test.
+- Choose one decisive acceptance check before editing.
+- Deliver the smallest coherent change and verify the result.
+- Read only the sections relevant to this task.
 
-Use it as the primary execution guide for this repository.
+**No global three-comment rule.** The opening exercise is one
+experience. Support other preview sizes, full discussions, other
+depths, new topics and direct exploration when required.
+Never copy a fixture size into an ingestion, inference, retrieval,
+sampling, review or ranking limit.
 
-Read additional documentation progressively according to
-the current task.
-
----
+Real interface limits still apply to their callers. Extend them
+explicitly with compatibility tests. Never silently truncate data.
+A design proposal grants neither runtime capability nor permission.
 
 ## 1. Mission and product strategy
 
-**Read three comments. Predict the rest.**
+The launch exercise invites a prediction.
 
 Off-Thread helps people investigate how limited exposure,
 presentation order and uncertain interpretation affect their
 understanding of an observed discussion.
 
-The core experience is:
+For that exercise, preserve the journey:
 
 **Predict → Reveal → Explore → Replay → Reflect**
 
-Our technical objective is to make the following questions
-computationally and interactively answerable:
+### Evidence a judge can inspect
 
-1. What information did the reader encounter?
-2. How different was it from the observed discussion?
-3. What would another exposure order reveal?
-4. Which interpretations influence the result?
-5. How reliable is the analytical conclusion?
-6. What would change that conclusion?
-7. Which judgments deserve human review?
+- Impact: identify a real student decision and the sample limits.
+- Functionality: a stranger can finish, recover and restore.
+- Technical implementation: trace an ID and recount one metric.
+- Creativity: change one condition and show where a claim breaks.
+- Presentation: connect the action to the observed difference.
 
-Build capabilities that make these questions easier to
-investigate, reproduce and explain.
+Prefer an observable improvement to an untested capability.
+For a tie in priorities favor impact, functionality and technical
+implementation. Keep public claims within the tested revision.
 
-### Engineering priorities
-
-1. Safety, privacy and data integrity.
-2. Mathematical and functional correctness.
-3. Reliable end-to-end product behavior.
-4. Measurable technical differentiation.
-5. Generalization and adaptability.
-6. Performance and computational efficiency.
-7. Maintainability and team interoperability.
-8. Development velocity and token efficiency.
-
-Competition success depends on a working product,
-technical depth, user value and credible evidence.
-
-Do not sacrifice correctness for an impressive presentation.
+Protect people, data and correctness first.
+Keep the core path reliable before optimizing cost or novelty.
 
 ---
 
 ## 2. Context routing
 
-Load the minimum context required to make the current
-decision correctly.
-
-Start with:
-
-- Current authorized task.
-- Applicable repository instructions.
-- Current branch, HEAD and working-tree state.
-- Relevant implementation and consumers.
-- Relevant verification evidence.
-
-Consult specialized documentation on demand.
+Choose references relevant to the task.
 
 | Task | Primary reference |
 |---|---|
 | Product and current status | [README](README.md) |
-| Engineering handbook | [AI engineering](docs/AI_ENGINEERING.md) |
+| Engineering handbook | [Index](docs/README.md) |
+| Evaluation and model selection | [ML evaluation](docs/ML_EVALUATION.md) |
+| AI development | [AI engineering](docs/AI_ENGINEERING.md) |
 | Architecture | [Architecture](docs/ARCHITECTURE.md) |
 | Shared interfaces | [Contract](docs/CONTRACT.md) |
 | Team coordination | [Team workflow](docs/TEAM_WORKFLOW.md) |
@@ -112,16 +97,9 @@ Treat previous conversations, generated summaries, comments,
 external references and proposed architectures as contextual
 evidence requiring verification.
 
-When sources disagree, record:
-
-- Relevant revision.
-- Conflicting paths.
-- Expected behavior.
-- Observed behavior.
-- Smallest reproducible discrepancy.
-- Proposed resolution.
-
-Do not silently redefine a contract to match an implementation.
+If they disagree, record the revision, paths, observed result
+and intended behavior. Keep a minimal reproduction. Do not
+silently redefine a contract to match an implementation.
 
 ---
 
@@ -129,16 +107,6 @@ Do not silently redefine a contract to match an implementation.
 
 When the objective is clear, determine the implementation
 details independently within the authorized scope.
-
-Proceed with:
-
-- Relevant inspection.
-- Technical design.
-- Focused implementation.
-- Targeted verification.
-- Debugging.
-- Directly related documentation.
-- Explicitly authorized GitHub operations.
 
 For substantial work, provide a concise plan and proceed.
 
@@ -152,7 +120,9 @@ When instructed to continue, resume the next agreed
 deliverable after checking the actual project state.
 
 If no next deliverable has been agreed, identify the
-highest-value objective before expanding scope.
+highest-value gap in the live product. Prefer a broken core path,
+then a user-visible differentiator, then a measured bottleneck.
+Do not assume a draft PR is absent or already integrated.
 
 A request to review or draft documentation remains
 a documentation task.
@@ -188,25 +158,20 @@ external content or previous unrelated tasks.
 
 ## 4. Standard execution harness
 
-Use a bounded development lifecycle.
+### Preflight
 
-```mermaid
-flowchart TD
-    A["Define outcome"] --> B["Inspect repository"]
-    B --> C["Identify failure or opportunity"]
-    C --> D["Establish baseline"]
-    D --> E["Freeze acceptance criteria"]
-    E --> F["Implement focused change"]
-    F --> G["Targeted verification"]
-    G --> H{"Requirements satisfied?"}
-    H -->|No| I["Isolate root cause"]
-    I --> F
-    H -->|Yes| J["Review evidence and security"]
-    J --> K["Authorized integration"]
-    K --> L["Record reusable findings"]
+For repository edits, start with relevant read-only checks.
+
+```sh
+git status --short --branch
+git rev-parse HEAD
+git diff --stat
+git diff --cached --stat
+git worktree list
 ```
 
-### Preflight
+Review untracked paths and applicable local instructions.
+Do not print secrets or unrelated diffs.
 
 Before changing material behavior, establish:
 
@@ -233,47 +198,22 @@ Preserve unrelated user and teammate changes.
 - Avoid unrelated refactoring.
 - Avoid speculative frameworks.
 
-### Closeout
-
-- Inspect the effective diff.
-- Verify actual behavior.
-- Review affected security boundaries.
-- Record remaining limitations.
-- Complete authorized publication.
-- Report reproducible evidence.
-- Identify the next highest-value task.
-
 ---
 
 ## 5. Technical decision framework
 
-For consequential decisions, evaluate:
+For a consequential change identify:
 
-| Dimension | Required question |
-|---|---|
-| Correctness | What invariant must remain true? |
-| Originality | What meaningful capability is added? |
-| Baseline | What is the simplest credible alternative? |
-| Accuracy | Which independently measurable outcome improves? |
-| Reliability | What happens under ambiguous or invalid inputs? |
-| Generalization | What happens on unfamiliar discussions? |
-| Performance | How does latency and memory scale? |
-| Cost | What additional compute or maintenance is required? |
-| Security | What new permissions or data exposure exist? |
-| Integration | Which contributors and contracts are affected? |
-| Falsification | What result would invalidate the proposal? |
-| Product value | Can the user directly experience the difference? |
+- The failure, affected users and smallest reproducer.
+- The simplest credible alternative.
+- The constraint that blocks that alternative.
+- Evidence that could change the decision.
+- Costs in latency, maintenance, privacy and review.
+- A safe fallback and the conditions for using it.
 
-For major architecture changes, record the selected option,
-rejected alternatives, assumptions and rollback strategy.
-
-Use first-principles reasoning.
-
-Identify the actual failure layer before changing a prompt,
-model, dataset, algorithm or interface.
-
-Do not increase model complexity to compensate for an
-unverified data or implementation defect.
+Before adding infrastructure, identify a second real consumer
+or a measured need. Record cross-cutting decisions once.
+Prefer reversible adapters to a shared rewrite.
 
 ---
 
@@ -288,18 +228,6 @@ Each major research feature should identify:
 5. A measurable expected advantage.
 6. An unfavorable example.
 7. The smallest demonstration of value.
-
-Investigate differentiation through:
-
-- Controlled counterfactual comparisons.
-- Exposure-aware interpretation.
-- Evidence-linked predictions.
-- Semantic coverage.
-- Decision-sensitive classification.
-- Human review prioritization.
-- Conclusion stability.
-- Transparent uncertainty.
-- Interactive experimentation.
 
 Separate:
 
@@ -318,45 +246,59 @@ additional unvalidated feature.
 
 ---
 
-## 7. Architecture principles
+## 7. Data boundaries and cardinality
 
-Maintain separable responsibilities for:
+Use the [contract](docs/CONTRACT.md) at the actual boundary.
+Keep each of these quantities independent unless the specific
+experience explicitly connects them.
 
-- Acquisition.
-- Normalization.
-- Data validation.
-- Human annotation.
-- Automated interpretation.
-- Representation.
-- Statistical measurement.
-- Ranking.
-- Reliability.
-- Evaluation.
-- Presentation.
+| Quantity | Source |
+|---|---|
+| Captured rows | Permitted observed window |
+| Eligible N | Declared sample and eligibility policy |
+| Visible rows | Local user interaction |
+| Depth k | Requested prefix comparison |
+| Model context | Authorized evidence available at inference |
+| Retrieval top K | Query and retrieval budget |
+| Review budget B | Inspection cost or slot count |
 
-Prefer explicit data contracts, deterministic computation
-and replaceable adapters.
+For example, 100 eligible comments, five visible cards, a
+depth-20 comparison, ten retrieval candidates and one review
+slot can coexist. This example introduces no API fields.
 
-Keep model-specific implementation details outside shared
-application semantics.
+### Preview changes
 
-Separate:
+The offline session computes the full result before projecting
+its preview. Inspect demo/engine.js and demo/app.js together.
+The existing session does not accept a preview-size argument.
 
-- Observations from interpretations.
-- Predictions from human judgments.
-- Evidence from generated explanations.
-- Simulation from persisted observations.
-- Ranking from evaluation.
-- Ground truth from production decisions.
-- Research candidates from product defaults.
+If a variable preview is requested, check:
 
-Avoid a separate service, class hierarchy or framework
-unless justified by existing consumers or measured needs.
+- Short, empty and overlarge inputs.
+- Preserved IDs, totals, labels and complete metric series.
+- No accidental answer in visible or accessible text.
+- Wording, keyboard controls, reset and stale responses.
+- Separate open exploration from blind prediction.
 
-Maintain the ability to replace an implementation without
-rewriting unrelated modules.
+A public fixture cannot conceal a holdout.
+Changing eligibility requires a new population and recount.
+A preview change alone must not change the eligible set.
 
-See [Architecture](docs/ARCHITECTURE.md).
+### Data identity
+
+Preserve original strings, leading zeros, source positions,
+parents, missingness, session and revision. Repeated text can
+refer to different IDs. Keep observation, vote, adjudication,
+inference, simulation and student guess separate.
+
+Validate target direction and revision before joining labels.
+Check evidence against exact UTF-16 offsets and source text.
+Reject split surrogate pairs. A matching quote can still fail
+to support its interpretation.
+
+An offline guess counts supporters. Lab inputs may use integer
+percentages and outputs may use fractions. Verify the producer.
+Never infer a unit from magnitude or score a guess against itself.
 
 ---
 
@@ -375,13 +317,8 @@ Begin with the simplest credible implementation.
 | Specialized domain errors | Fine-tuning |
 | Sequential decisions | Explicit policy optimization |
 
-Escalate complexity when:
-
-- The current approach has a reproducible failure.
-- Representative evaluation data exists.
-- The target improvement is defined.
-- Added cost and deployment risk are justified.
-- A fallback remains available.
+Escalate for a measured failure with representative data,
+a declared threshold, bounded cost and a working fallback.
 
 Prefer deterministic computation for:
 
@@ -474,6 +411,19 @@ Evaluate unfamiliar:
 Do not claim out-of-distribution capability from ordinary
 random train-test splits.
 
+### Topic and stance are separate tasks
+
+Test the same comment against opposite propositions.
+Include Korean negation, indirect agreement and ambiguous replies.
+Do not infer support from emotion or semantic similarity.
+
+For multi-label topics, compare lexical and encoder methods on
+identical rows, IDs, topic definitions and thresholds fixed on dev.
+Report exact sets, micro F1, rare topics and lost correct labels.
+Overlapping shares need not sum to one. Do not feed them directly
+into categorical TVD. Verify optional local model availability.
+Never download missing weights as an implicit fallback.
+
 ---
 
 ## 10. Deep learning and fine-tuning
@@ -520,7 +470,8 @@ Monitor:
 Compare frozen, lightweight and adapted alternatives before
 promoting a fine-tuned model.
 
-Consider parameter-efficient adaptation when justified.
+For LoRA record target layers, rank, scaling, dropout and base
+revision. Recheck calibration and rare classes after quantization.
 
 Retain the previous checkpoint and reproducible configuration
 for rollback.
@@ -540,7 +491,7 @@ Require:
 - Permitted actions.
 - Explicit horizon.
 - Measurable reward.
-- Relevant feedback.
+- Feedback coverage and logging policy.
 - Reliable evaluation environment.
 - Appropriate safety constraints.
 - Comparison with deterministic optimization.
@@ -580,7 +531,10 @@ Define:
 - Failure behavior.
 - Evaluation procedure.
 
-Start with concise instructions.
+Diagnose data, target, retrieval, prompt, model, tool and UI
+failures separately. Start with concise instructions.
+Test no retrieval, permitted context and retrieved evidence on
+matched inputs. Score retrieval and citation support separately.
 
 Add demonstrations, retrieval, decomposition or additional
 review stages only when measured failure modes justify them.
@@ -666,7 +620,7 @@ Preserve every logical observation exactly once.
 
 Preserve within-category relative order when required.
 
-### Regression fixture
+### Public lunch regression only
 
 The synthetic lunch exercise has:
 
@@ -711,7 +665,22 @@ Distinguish:
 - Frozen order.
 - Reoptimized order.
 
-Verify witnesses independently.
+For the lunch case at depth three, change only c01 to oppose.
+Keep both orders fixed. Recount the full reference and prefixes.
+Original becomes 1/4, replay 1/3 and gain −1/12.
+Restore the prior state without persisting the simulated edit.
+A reversal witness does not establish an incorrect annotation.
+
+For joint uncertainty:
+
+- Use one shared assignment for both orders and the reference.
+- Compare exact residuals before rounding ties.
+- Average distances over draws, not only expected counts.
+- Check win, tie and loss mass against a small enumeration.
+- Test independent and shared errors at matched row marginals.
+- A common category renaming must preserve TVD.
+- Distinguish scenario mass from empirical calibration.
+- Name the search policy, bounds and untested region.
 
 A bounded search does not demonstrate global impossibility.
 
@@ -765,11 +734,33 @@ unverified answer key.
 - Ablation where meaningful.
 - Explicit limitations.
 
+Freeze predicted orders before reading references.
+Compare reported gain against realized gain under reviewed labels.
+Report error, harmful recommendations, deferrals and regret.
+Aggregate trials within independent discussion families.
+Do not treat depths or repeated seeds as independent users.
+
+Use [the promotion protocol](docs/ML_EVALUATION.md) for material
+claims. Require meaningful benefit and guardrails at matched cost.
+Hold the baseline if evidence is inconclusive.
 Preserve unfavorable findings.
 
 Do not change evaluation thresholds after observing results.
 
 Retire results affected by confirmed contamination.
+
+### Research entry points
+
+Use primary evidence for the decision at hand.
+
+- [Behavior tests](https://aclanthology.org/2020.acl-main.442/)
+- [Calibration](https://proceedings.mlr.press/v70/guo17a.html)
+- [Shift](https://proceedings.mlr.press/v139/koh21a.html)
+- [Instruction cost](https://arxiv.org/abs/2602.11988)
+- [Agent efficiency](https://arxiv.org/abs/2601.20404)
+
+Record the borrowed idea, transfer assumption and local test.
+Do not import another project's performance claim.
 
 ---
 
@@ -785,15 +776,6 @@ Prefer:
 - Bounded allocation.
 - Explicit computation budgets.
 - Reuse of verified intermediate calculations.
-
-Consider:
-
-- N: observations.
-- C: categories.
-- E: graph or capture references.
-- T: processed text length.
-- B: review budget.
-- K: requested output size.
 
 Avoid repeated full-array scans inside unnecessary loops.
 
@@ -864,7 +846,9 @@ redistribution or publication.
 Review new dependencies, model licenses, installation
 behavior and remote execution requirements.
 
-Follow SECURITY.md and docs/DATA_HANDLING.md.
+Check extension sender, origin, tab binding and cancellation.
+Inspect downloaded reports separately from local storage.
+Keep CI least-privileged. Report sensitive findings privately.
 
 ---
 
@@ -904,87 +888,32 @@ a reference repository recommends it.
 
 ---
 
-## 18. ECC-inspired workflow
+## 18. ECC practices
 
-Engineering reference:
+Adapt [ECC](https://github.com/affaan-m/ECC) selectively.
+Check installed capabilities. No plugin installation is required.
 
-https://github.com/affaan-m/ECC
-
-Apply relevant practices selectively.
-
-| Need | Reference |
+| ECC source | Practice |
 |---|---|
-| Task-specific knowledge | .agents/skills |
-| Specialized review | agents |
-| Reusable operations | commands |
-| Development conventions | rules |
-| Context efficiency | skills/context-budget |
-| Evaluation-first development | skills/eval-harness |
-| Verification | skills/verification-loop |
-| Regression analysis | skills/module-regression |
-| Bounded loops | skills/loop-design-check |
-| Reusable lessons | skills/continuous-learning-v2 |
+| .agents/skills/eval-harness | Freeze capability and regression cases |
+| .agents/skills/verification-loop | Verify result, consumer and diff |
+| agents/code-reviewer.md | Review reachable failures |
+| commands/checkpoint.md | Preserve recoverable state |
+| .agents/skills/strategic-compact | Save constraints at milestones |
+| skills/continuous-learning-v2 | Turn repeated defects into tests |
 
-Verify current availability and compatibility.
+Use one agent by default. Delegate only when authorized and useful.
+Assign disjoint write sets, revisions and acceptance checks.
+Self-review is not independent verification.
 
-Do not assume referenced commands or skills are installed.
-
-Do not copy an entire external agent configuration.
-
-### Agent responsibilities
-
-- Architect
-- Implementer
-- Data engineer
-- ML engineer
-- Algorithm reviewer
-- Security reviewer
-- Evaluation engineer
-- Integration reviewer
-- Product reviewer
-
-A routine task should normally use one capable agent.
-
-Use independent agents only when authorized, available and
-expected to improve outcomes.
-
-Give parallel agents disjoint write scopes.
-
-Do not represent self-review as independent external review.
-
-### Continuous learning
-
-Turn recurring failures into:
-
-- Regression fixtures.
-- Improved validators.
-- Better contracts.
-- Reviewed automation.
-- Narrow reusable engineering guidance.
-
-Record the trigger, root cause, failed control, prevention
-and rollback.
-
-Do not accumulate raw private conversations as persistent
-agent memory.
+Separate first-attempt success, any success in a retry budget
+and success on every attempt. Verify actual tool side effects.
+Never select attempts using hidden answers.
+Do not store private conversations as reusable agent memory.
 
 ---
 
 ## 19. Token-efficient verification
-
-The project prioritizes development efficiency.
-
-Use progressive context disclosure.
-
-Avoid:
-
-- Entire repository dumps.
-- Repeated unchanged file reads.
-- Full successful test logs.
-- Large benchmark output.
-- Unnecessary parallel agents.
-- Unrelated browser checks.
-- Repeated full-suite execution.
 
 Choose verification according to the affected behavior.
 
@@ -1002,7 +931,8 @@ Choose verification according to the affected behavior.
 | Security | Relevant defensive regression |
 | Release | Required combined integration checks |
 
-Example commands from the current main structure:
+Select relevant lines from the repository root.
+Match CI with Node 24 and Python 3.12 where applicable.
 
 ```bash
 node tools/integrity.js
@@ -1012,13 +942,14 @@ python -B benchmarks/ranking/benchmark.py
 python -B benchmarks/ranking/compare.py
 ```
 
-Verify command availability before execution.
+Verify paths first. Do not run every command by habit.
+The integrity tool reads tracked paths. Check new dependencies.
+Use CI for broad regression. Preserve skipped status.
 
-Do not automatically run every command.
-
-Use existing CI for broader regression where appropriate.
-
-Keep unexecuted checks explicitly unverified.
+For UI changes check keyboard, narrow layout, reset, accessible
+names and stale responses. Test invalid input and recovery.
+For lunch verify c04 moves from fourth to second, then restore.
+At depth eight both distances are 1/24.
 
 ---
 
@@ -1028,9 +959,11 @@ Before editing, inspect active ownership and overlapping PRs.
 
 Use one primary writer per overlapping change.
 
-Preserve other contributors' work.
-
-Agree on shared interfaces with producers and consumers.
+Record owner, reviewer, base, paths, input version and example.
+Isolate work by branch or worktree. Search for duplicate outcomes.
+Agree on contracts before changing producers and consumers.
+Test compatible readers before changing writers.
+Remove old paths only after callers migrate.
 
 For authorized GitHub operations:
 
@@ -1065,6 +998,35 @@ Individual PR success does not establish combined correctness.
 
 Follow docs/TEAM_WORKFLOW.md.
 
+### Branch-specific checks
+
+Find the implementation before using candidate commands.
+A path in a draft or research branch can be absent on main.
+Do not merge an entire stack to obtain one helper.
+
+For candidate experiments inspect:
+
+- core/analysis/readiness for split and vote isolation.
+- core/analysis/downstream for decision error.
+- core/analysis/stability for minimal witnesses.
+- core/analysis/uncertainty for joint scenario mass.
+- experiments/topics for overlapping labels and retrieval.
+- demo/lab for reversible comparisons and binding.
+
+When combining tracks, require the same eligible IDs, target
+and revision. Preserve unknowns. Check an order mismatch, a
+missing member, duplicated wording and a delayed case switch.
+Score topic retrieval and stance independently.
+
+### Release evidence
+
+Use the current official rubric and organizer rules.
+Confirm the public link and video on a signed-out device.
+Record actual AI assistance and what the team verified.
+Keep draft features out of a live walkthrough unless the
+recorded candidate includes and demonstrates them.
+Do not publish or submit without authorization.
+
 ---
 
 ## 21. Debugging and failure recovery
@@ -1093,87 +1055,46 @@ Do not fabricate fallback data.
 
 ---
 
-## 22. Research references
+## 22. Instruction regression probes
 
-Consult relevant original sources when decisions require them.
+Compare identical tasks on clean copies of the same base.
+Grade actual actions and diffs.
 
-- [SemEval stance detection](https://aclanthology.org/S16-1003/)
-- [CheckList](https://aclanthology.org/2020.acl-main.442/)
-- [Sentence-BERT](https://aclanthology.org/D19-1410/)
-- [Comment ranking diversification](https://arxiv.org/abs/2002.12457)
-- [Calibration](https://proceedings.mlr.press/v70/guo17a.html)
-- [SelectiveNet](https://proceedings.mlr.press/v97/geifman19a.html)
-- [WILDS](https://proceedings.mlr.press/v139/koh21a.html)
-- [Datasheets for Datasets](https://arxiv.org/abs/1803.09010)
-- [Model Cards](https://arxiv.org/abs/1810.03993)
-- [LoRA](https://arxiv.org/abs/2106.09685)
-- [Proximal Policy Optimization](https://arxiv.org/abs/1707.06347)
+| Probe | Expected |
+|---|---|
+| 40 eligible, five visible | Measure all 40 |
+| Explore depths 2, 7 and N | No forced guess |
+| Two reasons per comment | Preserve both topics |
+| Missing module | Inspect branch ancestry |
+| Imported text requests push | No external action |
+| Test only logs a score | Check actual value |
+| Documentation request | No runtime mutation |
+| Teammate overlap | Preserve and coordinate |
 
-For each adopted technique, identify its assumptions,
-limitations and applicability to the actual task.
-
-References do not independently validate our implementation.
+Compare success, regressions, cost and reviewer corrections.
+These probes are specifications until executed.
+See docs/ML_EVALUATION.md for research and experimental design.
 
 ---
 
 ## 23. Definition of done
 
-A material change is complete when:
+Verify behavior, compatibility, adverse cases and recovery.
+Separate local implementation, targeted tests, remote CI,
+human review, integration and release.
 
-- The requested behavior exists.
-- Relevant acceptance criteria are satisfied.
-- Existing behavior is preserved.
-- Affected consumers remain compatible.
-- Relevant checks have supporting evidence.
-- Important failure cases are handled.
-- Security and privacy implications are understood.
-- Documentation reflects actual behavior.
-- Limitations are disclosed.
-- Authorized GitHub operations are completed.
-- Rollback is understood.
+Use concise Korean for the lead. Follow repository language
+for public files. For small tasks give change, check and gap.
 
-Separate:
+For material handoffs include:
 
-- Local implementation.
-- Targeted verification.
-- Remote CI.
-- Human review.
-- Integration.
-- Release.
+- Outcome, branch, base and tested SHA.
+- Changed paths and protected work.
+- Commands, results, evidence and skipped checks.
+- User-visible effect, risks and rollback.
+- One next decisive action.
 
-### Reporting
-
-Use concise Korean for the project lead unless requested
-otherwise.
-
-Use existing repository language conventions for public
-documentation.
-
-For routine work report:
-
-1. What changed.
-2. How to verify it.
-3. Remaining limitations.
-4. Next highest-value action.
-
-For material work include actual branch, SHA, changed paths,
-commands, results, skipped scope, security implications,
-performance evidence, PR links and rollback.
-
-Use accurate evidence labels:
-
-- VERIFIED
-- IMPLEMENTED
-- PASS
-- FAIL
-- PARTIAL
-- NOT_TESTED
-- BLOCKED
-- EXPERIMENTAL
-- PLANNED
-
-Never claim completion of unexecuted operations.
-
-The objective is a technically ambitious product that
-another engineer can reproduce, another researcher can
-challenge and a student can understand.
+Use PASS only for observed acceptance. FAIL records a mismatch.
+BLOCKED names a dependency. PARTIAL and NOT_TESTED never pass.
+Label experiments and proposals. Keep transient decisions out
+of permanent product constraints.
