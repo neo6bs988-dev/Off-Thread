@@ -1,0 +1,329 @@
+{
+ "items": 98,
+ "groups": 73,
+ "missing": 0.004,
+ "axes": 3,
+ "noise_share": 0.152,
+ "explained": [
+  0.544,
+  0.152,
+  0.091,
+  0.043,
+  0.029,
+  0.022,
+  0.015,
+  0.014
+ ],
+ "singular": [
+  14.26,
+  7.52,
+  5.83,
+  4.03,
+  3.28,
+  2.85,
+  2.33,
+  2.25
+ ],
+ "cut": [
+  7.97,
+  6.42,
+  5.38,
+  4.93,
+  4.56,
+  4.26,
+  4.01,
+  3.78
+ ],
+ "axis": [
+  {
+   "groups_high": [
+    "ideology:liberal +0.63",
+    "orient:lgb +0.63",
+    "party:D +0.47",
+    "relig:none +0.46",
+    "fund:liberal +0.31",
+    "educ:graduate +0.28",
+    "age:18-29 +0.27",
+    "work:student +0.27"
+   ],
+   "groups_low": [
+    "party:R -0.47",
+    "ideology:conservative -0.46",
+    "attend:weekly -0.38",
+    "fund:fundamentalist -0.36",
+    "grewup:country -0.27",
+    "relig:protestant -0.24",
+    "place:rural -0.24",
+    "marital:widowed -0.20"
+   ],
+   "items_high": [
+    "동성 결혼 권리 +2.9",
+    "흑인의 생활 여건에 정부가 돈을 너무 적게 쓴다 +2.5",
+    "낙태: 성폭행 +2.5",
+    "동성 관계는 잘못이 아니다 +2.4",
+    "정부가 가난한 사람의 생활을 올려야 +2.4",
+    "정부가 병원비를 도와야 +2.3",
+    "낙태: 산모 건강 +2.3"
+   ],
+   "items_low": [
+    "국방에 정부가 돈을 너무 적게 쓴다 -2.7",
+    "종교를 강하게 믿는다 -2.2",
+    "이민자가 범죄를 늘린다 -2.1",
+    "성경은 글자 그대로 하느님 말씀 -2.0",
+    "종교 단체을(를) 크게 믿는다 -1.9",
+    "이민자가 일자리를 빼앗는다 -1.7",
+    "음란물을 모두에게 금지 -1.6"
+   ]
+  },
+  {
+   "groups_high": [
+    "income:150k+ +0.65",
+    "educ:graduate +0.55",
+    "class:upper +0.50",
+    "news:daily +0.39",
+    "educ:bachelor +0.31",
+    "income:75-150k +0.28",
+    "party:R +0.26",
+    "race:white +0.25"
+   ],
+   "groups_low": [
+    "race:black -0.63",
+    "educ:less_hs -0.56",
+    "class:lower -0.54",
+    "income:<30k -0.45",
+    "race:hispanic -0.41",
+    "work:unemployed -0.37",
+    "born:abroad -0.31",
+    "party:I -0.26"
+   ],
+   "items_high": [
+    "살림에 만족한다 +2.2",
+    "도로와 다리에 정부가 돈을 너무 적게 쓴다 +1.7",
+    "사람은 대체로 믿을 만하다 +1.5",
+    "과학은 해로움보다 이로움이 크다 +1.4",
+    "동성애자 연설을 허용 +1.4",
+    "사람은 대체로 공정하다 +1.3",
+    "동성애자가 대학에서 가르치게 +1.3"
+   ],
+   "items_low": [
+    "정부가 가난한 사람의 생활을 올려야 -1.4",
+    "의회을(를) 크게 믿는다 -1.4",
+    "흑백 격차는 타고난 능력 때문 -1.3",
+    "정부가 더 많은 일을 해야 -1.2",
+    "정부가 병원비를 도와야 -1.2",
+    "복지에 정부가 돈을 너무 적게 쓴다 -1.1",
+    "교육에 정부가 돈을 너무 적게 쓴다 -1.0"
+   ]
+  },
+  {
+   "groups_high": [
+    "born:abroad +0.64",
+    "class:upper +0.45",
+    "educ:graduate +0.43",
+    "race:other +0.41",
+    "attend:weekly +0.39",
+    "party:D +0.37",
+    "income:150k+ +0.31",
+    "race:black +0.28"
+   ],
+   "groups_low": [
+    "relig:none -0.57",
+    "orient:lgb -0.44",
+    "class:lower -0.35",
+    "attend:never -0.34",
+    "party:R -0.30",
+    "work:unemployed -0.22",
+    "ideology:conservative -0.21",
+    "marital:divorced -0.19"
+   ],
+   "items_high": [
+    "종교를 강하게 믿는다 +1.7",
+    "살림에 만족한다 +1.2",
+    "삶이 신난다 +1.2",
+    "행정부을(를) 크게 믿는다 +1.2",
+    "부모 때보다 살림이 낫다 +1.1",
+    "이민자가 경제에 좋다 +1.1",
+    "총을 살 때 경찰 허가 +1.0"
+   ],
+   "items_low": [
+    "10년 안에 큰 전쟁이 난다 -1.1",
+    "마리화나 합법화 -1.1",
+    "동성 결혼 권리 -0.9",
+    "이민자가 일자리를 빼앗는다 -0.9",
+    "혼전 관계는 잘못이 아니다 -0.8",
+    "이민자가 범죄를 늘린다 -0.8",
+    "집에 총이 있다 -0.7"
+   ]
+  }
+ ],
+ "traits": {
+  "ideology": {
+   "name": "이념",
+   "size": 0.679,
+   "lo": 0.614,
+   "hi": 0.746,
+   "not_party": 0.04,
+   "noise": 0.03
+  },
+  "orient": {
+   "name": "성적 지향",
+   "size": 0.646,
+   "lo": 0.553,
+   "hi": 0.752,
+   "not_party": 0.35,
+   "noise": 0.17
+  },
+  "party": {
+   "name": "정당",
+   "size": 0.618,
+   "lo": 0.55,
+   "hi": 0.682,
+   "not_party": 0.0,
+   "noise": 0.04
+  },
+  "relig": {
+   "name": "종교",
+   "size": 0.495,
+   "lo": 0.354,
+   "hi": 0.675,
+   "not_party": 0.59,
+   "noise": 0.15
+  },
+  "race": {
+   "name": "인종",
+   "size": 0.433,
+   "lo": 0.376,
+   "hi": 0.493,
+   "not_party": 0.43,
+   "noise": 0.15
+  },
+  "fund": {
+   "name": "종교의 보수성",
+   "size": 0.426,
+   "lo": 0.374,
+   "hi": 0.476,
+   "not_party": 0.35,
+   "noise": 0.08
+  },
+  "attend": {
+   "name": "예배 참석",
+   "size": 0.4,
+   "lo": 0.336,
+   "hi": 0.462,
+   "not_party": 0.54,
+   "noise": 0.1
+  },
+  "educ": {
+   "name": "학력",
+   "size": 0.388,
+   "lo": 0.343,
+   "hi": 0.428,
+   "not_party": 0.32,
+   "noise": 0.17
+  },
+  "class": {
+   "name": "계층(스스로 생각하는)",
+   "size": 0.38,
+   "lo": 0.302,
+   "hi": 0.467,
+   "not_party": 0.39,
+   "noise": 0.21
+  },
+  "income": {
+   "name": "소득",
+   "size": 0.354,
+   "lo": 0.292,
+   "hi": 0.415,
+   "not_party": 0.37,
+   "noise": 0.16
+  },
+  "born": {
+   "name": "태어난 나라",
+   "size": 0.354,
+   "lo": 0.301,
+   "hi": 0.408,
+   "not_party": 0.79,
+   "noise": 0.12
+  },
+  "age": {
+   "name": "나이",
+   "size": 0.331,
+   "lo": 0.283,
+   "hi": 0.376,
+   "not_party": 0.4,
+   "noise": 0.15
+  },
+  "marital": {
+   "name": "결혼 상태",
+   "size": 0.32,
+   "lo": 0.282,
+   "hi": 0.355,
+   "not_party": 0.38,
+   "noise": 0.2
+  },
+  "work": {
+   "name": "일하는 상태",
+   "size": 0.299,
+   "lo": 0.254,
+   "hi": 0.342,
+   "not_party": 0.31,
+   "noise": 0.38
+  },
+  "children": {
+   "name": "자녀 수",
+   "size": 0.274,
+   "lo": 0.245,
+   "hi": 0.304,
+   "not_party": 0.35,
+   "noise": 0.14
+  },
+  "news": {
+   "name": "신문을 읽는 정도",
+   "size": 0.265,
+   "lo": 0.218,
+   "hi": 0.31,
+   "not_party": 0.23,
+   "noise": 0.29
+  },
+  "grewup": {
+   "name": "자란 곳",
+   "size": 0.262,
+   "lo": 0.234,
+   "hi": 0.287,
+   "not_party": 0.11,
+   "noise": 0.17
+  },
+  "place": {
+   "name": "사는 곳(도시·시골)",
+   "size": 0.226,
+   "lo": 0.194,
+   "hi": 0.255,
+   "not_party": 0.08,
+   "noise": 0.35
+  },
+  "union": {
+   "name": "노조원",
+   "size": 0.178,
+   "lo": 0.075,
+   "hi": 0.273,
+   "not_party": 0.69,
+   "noise": 0.54
+  },
+  "sex": {
+   "name": "성별",
+   "size": 0.176,
+   "lo": 0.146,
+   "hi": 0.201,
+   "not_party": 0.68,
+   "noise": 0.21
+  },
+  "region": {
+   "name": "지역",
+   "size": 0.158,
+   "lo": 0.132,
+   "hi": 0.182,
+   "not_party": 0.23,
+   "noise": 0.42
+  }
+ }
+}

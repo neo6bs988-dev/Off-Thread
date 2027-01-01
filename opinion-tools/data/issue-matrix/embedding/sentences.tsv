@@ -1,0 +1,207 @@
+voter_id	Voters should have to show photo ID to vote.	Voters should not need photo ID to vote.
+proof_citizenship	People should have to prove citizenship with documents to register to vote.	People should be able to register to vote without citizenship documents.
+mail_voting	Everyone should be allowed to vote by mail.	Voting by mail should be restricted.
+electoral_college	The Electoral College should be replaced by the national popular vote.	The Electoral College should be kept.
+gerrymander	Partisan gerrymandering should be banned.	Parties should be free to draw districts in their favor.
+ranked_choice	We should adopt ranked-choice voting.	We should keep voting for a single candidate instead of ranked-choice voting.
+campaign_money	Campaign spending should be limited by law.	Campaign spending should be unlimited.
+filibuster	The Senate filibuster should be abolished.	The Senate filibuster should be kept.
+court_expand	The number of Supreme Court justices should be increased.	The Supreme Court should stay at nine justices.
+election_2020	Biden legitimately won the 2020 election.	The 2020 election was stolen from Trump.
+third_term	Trump should be allowed to serve a third term.	Trump should not be allowed to serve a third term.
+impeach	Trump should be impeached and removed from office.	Trump should not be impeached.
+border_wall	We should build more wall along the Mexican border.	We should not build a wall along the Mexican border.
+birthright	Children of undocumented immigrants born here should be citizens.	Children of illegal immigrants born here should not get citizenship.
+sanctuary	Cities should be able to refuse to cooperate with immigration enforcement.	Cities should have to cooperate with immigration enforcement.
+ice_abolish	ICE should be abolished.	ICE should be kept and supported.
+ice_masks	ICE agents should not be allowed to wear masks.	ICE agents should be allowed to wear masks.
+national_guard	The president should send the National Guard into cities.	The president should not send the National Guard into cities.
+h1b	We should give out more H-1B visas to skilled workers.	We should cut H-1B visas for foreign workers.
+assault_ban	The sale of assault rifles should be banned.	People should be free to buy assault rifles.
+concealed_carry	People should be able to carry a concealed gun without a permit.	People should need a permit to carry a concealed gun.
+free_college	Public college should be tuition-free.	Students should pay tuition for public college.
+rent_control	Rent increases should be limited by law.	Landlords should be free to set rents.
+build_housing	Zoning rules should be loosened to build more housing in neighborhoods.	Neighborhoods should be protected from new housing development.
+childcare	The government should spend more on child care.	The government should not spend more on child care.
+four_day	We should move to a four-day work week.	We should keep the five-day work week.
+right_to_work	Workers should not be forced to pay union dues.	Workers covered by a union should have to pay union dues.
+socialism	Socialism is good.	Socialism is bad.
+welfare	The government should spend more on helping the poor.	The government should spend less on welfare.
+snap_work	People should have to work to receive food stamps.	People should get food stamps without work requirements.
+estate_tax	The estate tax should be abolished.	The estate tax should be kept.
+tip_tax	Tips should not be taxed.	Tips should be taxed like other income.
+drug_prices	The government should negotiate lower drug prices.	The government should stay out of setting drug prices.
+obamacare	Obamacare is good and should be kept.	Obamacare is bad and should be repealed.
+insurer_denial	Health insurers denying care is a major problem.	Health insurers denying care is not a big problem.
+contraception	Access to birth control should be a protected right.	Access to birth control should not be a protected right.
+abortion_pill	The abortion pill should be available.	The abortion pill should be banned.
+covid_mandate	COVID vaccine mandates were right.	COVID vaccine mandates were wrong.
+mask_mandate	Mask mandates were right.	Mask mandates were wrong.
+decriminalize_hard	Possession of all drugs should be decriminalized.	Possession of hard drugs should stay a crime.
+psychedelics	Psychedelics like psilocybin should be legal.	Psychedelics like psilocybin should be illegal.
+vape_ban	Flavored vapes should be banned.	Flavored vapes should stay legal.
+defund_police	Police budgets should be cut.	Police budgets should be increased.
+body_cameras	Police officers should have to wear body cameras.	Police officers should not have to wear body cameras.
+private_prisons	Private prisons should be abolished.	Private prisons should be allowed.
+tough_crime	Criminals should be punished more harshly.	Criminals should be treated less harshly.
+dp_fair	The death penalty is applied fairly.	The death penalty is applied unfairly.
+same_sex	Same-sex marriage should be legal.	Same-sex marriage should not be legal.
+gender_care	Gender transition care for minors should be banned.	Gender transition care for minors should be allowed.
+trans_military	Transgender people should be allowed to serve in the military.	Transgender people should not be allowed to serve in the military.
+trans_bathroom	Transgender people should have to use the bathroom of their birth sex.	Transgender people should be able to use the bathroom of their gender identity.
+reparations	Descendants of slaves should be paid reparations.	Descendants of slaves should not be paid reparations.
+christian_nation	The United States should be declared a Christian nation.	The United States should keep church and state separate.
+campus_protest	Gaza protests on campus should be allowed.	Gaza protests on campus should be shut down.
+social_moderation	Social media companies should remove false information.	Social media companies should not censor posts.
+low_birthrate	The falling birth rate is a problem for the country.	The falling birth rate is not a problem.
+legacy_admission	Colleges should stop giving preference to children of alumni.	Colleges should be able to give preference to children of alumni.
+charter	Charter schools are good.	Charter schools are bad.
+homeschool	Homeschooling is good.	Homeschooling is bad.
+dept_education	The Department of Education should be abolished.	The Department of Education should be kept.
+public_broadcast	Federal funding for NPR and PBS should be cut.	Federal funding for NPR and PBS should continue.
+standard_tests	Colleges should consider SAT scores in admissions.	Colleges should not consider SAT scores in admissions.
+college_worth	College is worth the cost.	College is not worth the cost.
+homework	Homework should be reduced or abolished.	Students should have homework.
+nato	The United States should stay in NATO.	The United States should leave NATO.
+iran_strike	The United States should strike Iran.	The United States should not attack Iran.
+venezuela	The United States should use military force in Venezuela.	The United States should not use military force in Venezuela.
+greenland	The United States should take over Greenland.	The United States should leave Greenland alone.
+foreign_aid	Foreign aid should be cut.	Foreign aid should be increased.
+military_spend	Military spending should be increased.	Military spending should be cut.
+palestine_state	Palestine should be recognized as a state.	Palestine should not be recognized as a state.
+genocide	Israel committed genocide in Gaza.	Israel did not commit genocide in Gaza.
+taiwan	The United States should defend Taiwan if China invades.	The United States should stay out of a war over Taiwan.
+nukes	Nuclear weapons should be eliminated.	We should keep nuclear weapons.
+draft	The military draft should be brought back.	The military should stay all-volunteer without a draft.
+epstein	The government should release all the Epstein files.	The Epstein files should stay sealed.
+doge	DOGE is doing good work.	DOGE is doing harm.
+tiktok_ban	TikTok should be banned.	TikTok should not be banned.
+ai_art	AI companies should not be allowed to train on artists' work without permission.	AI companies should be free to train on any public work.
+ai_jobs	AI will destroy jobs.	AI will not reduce the number of jobs.
+ai_harm	AI does more harm than good.	AI does more good than harm.
+data_centers	Data centers should not be built in our area.	Data centers should be built in our area.
+prediction_markets	Prediction markets should be regulated like gambling.	Prediction markets should not be regulated like gambling.
+crypto	Cryptocurrency should be regulated more.	Cryptocurrency should be regulated less.
+gambling_ads	Sports betting ads should be banned.	Sports betting ads should be allowed.
+lottery	State lotteries should be allowed.	State lotteries should be abolished.
+casino	Casinos should be legal.	Casinos should be illegal.
+tariffs	Tariffs should be raised.	Tariffs should be lowered.
+drugs	Marijuana should be legal.	Marijuana should be illegal.
+ai_rules	AI should be regulated more.	AI should be regulated less.
+healthcare	The government should guarantee health insurance for everyone.	Health insurance should be left to the private market.
+unions	Labor unions are good.	Labor unions are bad.
+nuclear	We should build more nuclear power plants.	We should not build nuclear power plants.
+school_choice	Families should get vouchers for private school.	Public money should not go to private school vouchers.
+guns	Gun laws should be stricter.	Gun laws should be less strict.
+gaza	The United States should send military aid to Israel.	The United States should stop military aid to Israel.
+death_penalty	Murderers should get the death penalty.	The death penalty should be abolished.
+ukraine	The United States should send military aid to Ukraine.	The United States should stop military aid to Ukraine.
+gambling	Sports betting should be legal.	Sports betting should be illegal.
+abortion	Abortion should be legal.	Abortion should be illegal.
+immigration	All illegal immigrants should be deported.	Undocumented immigrants should be allowed to stay.
+vaccines	Childhood vaccines should be required for school.	Parents should be able to refuse childhood vaccines.
+books	Some books should be removed from public school libraries.	Books should not be banned from public school libraries.
+religion	The Ten Commandments should be displayed in classrooms.	Religion should be kept out of public classrooms.
+school_phones	Cell phones should be banned in school.	Students should be allowed to have cell phones in school.
+police	Qualified immunity for police should be ended.	Qualified immunity for police should be kept.
+remote_work	Employees should be allowed to work from home.	Employees should have to return to the office.
+trans_rights	Transgender athletes should have to play on teams of their birth sex.	Transgender athletes should be able to play on teams of their gender identity.
+self_driving	Driverless taxis should be allowed on the roads.	Driverless taxis should be banned from the roads.
+gss_natspac	The government should spend more on space exploration.	The government should spend less on space exploration.
+gss_natcity	The government should spend more on the problems of big cities.	The government should spend less on the problems of big cities.
+gss_natcrime	The government should spend more on fighting crime.	The government should spend less on fighting crime.
+gss_natdrug	The government should spend more on dealing with drug addiction.	The government should spend less on dealing with drug addiction.
+gss_nateduc	The government should spend more on education.	The government should spend less on education.
+gss_natrace	The government should spend more on improving the conditions of Black people.	The government should spend less on improving the conditions of Black people.
+gss_natarms	Military spending should be increased.	Military spending should be cut.
+gss_nataid	Foreign aid should be increased.	Foreign aid should be cut.
+gss_natfare	The government should spend more on welfare.	The government should spend less on welfare.
+gss_natroad	The government should spend more on highways and bridges.	The government should spend less on highways and bridges.
+gss_natsoc	The government should spend more on Social Security.	The government should spend less on Social Security.
+gss_natpark	The government should spend more on parks and recreation.	The government should spend less on parks and recreation.
+gss_natchld	The government should spend more on child care.	The government should spend less on child care.
+gss_natsci	The government should spend more on scientific research.	The government should spend less on scientific research.
+gss_natheal	The government should spend more on the nation's health.	The government should spend less on the nation's health.
+gss_spkath	Someone who is against religion should be allowed to give a speech.	Someone who is against religion should not be allowed to give a speech.
+gss_spkrac	A racist should be allowed to give a speech.	A racist should not be allowed to give a speech.
+gss_spkcom	A communist should be allowed to give a speech.	A communist should not be allowed to give a speech.
+gss_spkmil	Someone who wants military rule should be allowed to give a speech.	Someone who wants military rule should not be allowed to give a speech.
+gss_spkhomo	A homosexual should be allowed to give a speech.	A homosexual should not be allowed to give a speech.
+gss_spkmslm	An anti-American Muslim cleric should be allowed to give a speech.	An anti-American Muslim cleric should not be allowed to give a speech.
+gss_grass	Marijuana should be legal.	Marijuana should be illegal.
+gss_cappun	Murderers should get the death penalty.	Murderers should not get the death penalty.
+gss_gunlaw	People should need a police permit to buy a gun.	People should be able to buy a gun without a police permit.
+gss_prayer	Public schools should not be allowed to require prayer.	Public schools should be allowed to require prayer.
+gss_fepol	Women are not suited for politics.	Women are as suited for politics as men.
+gss_abany	Abortion should be legal for any reason.	Abortion should not be legal for any reason a woman wants.
+gss_abdefect	Abortion should be legal if the baby has a serious defect.	Abortion should be illegal even if the baby has a serious defect.
+gss_abnomore	Abortion should be legal for a woman who wants no more children.	Abortion should be illegal for a woman who wants no more children.
+gss_abhlth	Abortion should be legal if the woman's health is in danger.	Abortion should be illegal even if the woman's health is in danger.
+gss_abpoor	Abortion should be legal for a woman too poor to have more children.	Abortion should be illegal for a woman too poor to have more children.
+gss_abrape	Abortion should be legal in cases of rape.	Abortion should be illegal even in cases of rape.
+gss_absingle	Abortion should be legal for an unmarried woman.	Abortion should be illegal for an unmarried woman.
+gss_sexeduc	Sex education should be taught in public schools.	Sex education should not be taught in public schools.
+gss_divlaw	Divorce should be easier to get.	Divorce should be harder to get.
+gss_racdif1	Racial inequality is caused by discrimination.	Racial inequality is not caused by discrimination.
+gss_racdif2	Racial inequality is caused by inborn ability.	Racial inequality is not caused by inborn ability.
+gss_racdif3	Racial inequality is caused by lack of chances for education.	Racial inequality is not caused by lack of chances for education.
+gss_racdif4	Racial inequality is caused by lack of motivation.	Racial inequality is not caused by lack of motivation.
+gss_trust	Most people can be trusted.	You can't be too careful with people.
+gss_helpful	People try to be helpful.	People are just looking out for themselves.
+gss_owngun	I have a gun at home.	I do not have a gun at home.
+gss_uswary	There will be a world war in the next ten years.	There will not be a world war in the next ten years.
+gss_racopen	Homeowners should be able to refuse to sell to Black people.	Homeowners should not be able to refuse to sell to Black people.
+gss_postlife	There is life after death.	There is no life after death.
+gss_polhitok	It is sometimes okay for a policeman to hit a citizen.	It is never okay for a policeman to hit a citizen.
+gss_polabuse	It is okay for a policeman to hit a citizen who is being vulgar.	It is not okay for a policeman to hit a citizen who is being vulgar.
+gss_polescap	It is okay for a policeman to hit a suspect trying to escape.	It is not okay for a policeman to hit a suspect trying to escape.
+gss_polattak	It is okay for a policeman to hit a citizen who attacks with fists.	It is not okay for a policeman to hit a citizen who attacks with fists.
+gss_colath	Someone who is against religion should be allowed to teach in college.	Someone who is against religion should not be allowed to teach in college.
+gss_colrac	A racist should be allowed to teach in college.	A racist should not be allowed to teach in college.
+gss_colmil	Someone who wants military rule should be allowed to teach in college.	Someone who wants military rule should not be allowed to teach in college.
+gss_colhomo	A homosexual should be allowed to teach in college.	A homosexual should not be allowed to teach in college.
+gss_colmslm	An anti-American Muslim cleric should be allowed to teach in college.	An anti-American Muslim cleric should not be allowed to teach in college.
+gss_colcom	A communist should be allowed to teach in college.	A communist should be fired from teaching in college.
+gss_courts	Courts are not harsh enough with criminals.	Courts are too harsh with criminals.
+gss_fair	Most people try to be fair.	Most people would take advantage of you.
+gss_getahead	People get ahead by hard work.	People get ahead by luck or help from others.
+gss_homosex	Same-sex relations are not wrong.	Same-sex relations are wrong.
+gss_premarsx	Sex before marriage is not wrong.	Sex before marriage is wrong.
+gss_xmarsex	Extramarital sex is not always wrong.	Extramarital sex is always wrong.
+gss_teensex	Teenage relationships before marriage are not always wrong.	Teenage relationships before marriage are always wrong.
+gss_pornlaw	Pornography should be illegal for everyone.	Pornography should be legal for adults.
+gss_spanking	Children sometimes need a good hard spanking.	Children should never be spanked.
+gss_bible	The Bible is the literal word of God.	The Bible is a book written by men.
+gss_reliten	I am strongly religious.	I am not religious.
+gss_helppoor	The government should improve the living standards of the poor.	Poor people should take care of themselves.
+gss_helpnot	The government should do more to solve the country's problems.	The government is doing too much.
+gss_helpsick	The government should help people pay for medical care.	People should pay for their own medical care.
+gss_letin1	Immigration should be increased.	Immigration should be reduced.
+gss_letin1a	Immigration should be increased.	Immigration should be reduced.
+gss_immjobs	Immigrants take jobs away from Americans.	Immigrants do not take jobs away from Americans.
+gss_immcrime	Immigrants increase crime.	Immigrants do not increase crime.
+gss_immameco	Immigrants are good for the economy.	Immigrants are bad for the economy.
+gss_parsol	My standard of living is better than my parents' was.	My standard of living is worse than my parents' was.
+gss_marsame1	Same-sex couples should have the right to marry.	Same-sex couples should not have the right to marry.
+gss_fefam	It is better if the man works and the woman takes care of the home.	It is not better for the woman to stay home while the man works.
+gss_fechld	A working mother can have a warm relationship with her children.	A working mother cannot have as warm a relationship with her children.
+gss_fepresch	Young children suffer if their mother works.	Young children do not suffer if their mother works.
+gss_nextgen	Science will give the next generation more opportunities.	Science will not give the next generation more opportunities.
+gss_advfront	The government should support basic scientific research.	The government should not support basic scientific research.
+gss_conarmy	I have great confidence in the military.	I have no confidence in the military.
+gss_conbus	I have great confidence in big business.	I have no confidence in big business.
+gss_conclerg	I have great confidence in organized religion.	I have no confidence in organized religion.
+gss_coneduc	I have great confidence in education.	I have no confidence in education.
+gss_confed	I have great confidence in the executive branch.	I have no confidence in the executive branch.
+gss_confinan	I have great confidence in banks.	I have no confidence in banks.
+gss_conjudge	I have great confidence in the Supreme Court.	I have no confidence in the Supreme Court.
+gss_conlabor	I have great confidence in labor unions.	I have no confidence in labor unions.
+gss_conlegis	I have great confidence in Congress.	I have no confidence in Congress.
+gss_conmedic	I have great confidence in medicine.	I have no confidence in medicine.
+gss_conpress	I have great confidence in the press.	I have no confidence in the press.
+gss_consci	I have great confidence in the scientific community.	I have no confidence in the scientific community.
+gss_contv	I have great confidence in television.	I have no confidence in television.
+gss_scibnfts	The benefits of science outweigh the harms.	The harms of science outweigh the benefits.
+gss_satfin	I am satisfied with my finances.	I am not satisfied with my finances.
+gss_happy	I am very happy.	I am not happy.
+gss_life	Life is exciting.	Life is dull.

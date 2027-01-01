@@ -13,6 +13,7 @@ labels.json
 !data/board-comments.db
 # fetch.py가 받은 글
 data/local/
+!data/issue-matrix/issue_matrix.db
 *.jsonl
 *.tar.gz
 raw/

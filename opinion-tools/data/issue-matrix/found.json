@@ -1,0 +1,487 @@
+{
+"voter_id": {
+"b": 255,
+"h": 114,
+"n": 15
+},
+"proof_citizenship": {
+"b": 40,
+"h": 16,
+"n": 1
+},
+"mail_voting": {
+"b": 28,
+"h": 65,
+"n": 1
+},
+"electoral_college": {
+"b": 885,
+"h": 234,
+"n": 10
+},
+"gerrymander": {
+"b": 737,
+"h": 330,
+"n": 19
+},
+"ranked_choice": {
+"b": 309,
+"h": 76,
+"n": 1
+},
+"campaign_money": {
+"b": 199,
+"h": 83,
+"n": 1
+},
+"filibuster": {
+"b": 41,
+"h": 15,
+"n": 1
+},
+"court_expand": {
+"b": 35,
+"h": 11,
+"n": 0
+},
+"election_2020": {
+"b": 35,
+"h": 23,
+"n": 3
+},
+"third_term": {
+"b": 5,
+"h": 23,
+"n": 1
+},
+"impeach": {
+"b": 127,
+"h": 79,
+"n": 0
+},
+"border_wall": {
+"b": 10,
+"h": 23,
+"n": 2
+},
+"birthright": {
+"b": 8,
+"h": 30,
+"n": 1
+},
+"sanctuary": {
+"b": 3,
+"h": 22,
+"n": 0
+},
+"ice_abolish": {
+"b": 114,
+"h": 9,
+"n": 1
+},
+"ice_masks": {
+"b": 16,
+"h": 26,
+"n": 2
+},
+"national_guard": {
+"b": 12,
+"h": 28,
+"n": 2
+},
+"h1b": {
+"b": 1,
+"h": 313,
+"n": 1
+},
+"assault_ban": {
+"b": 36,
+"h": 32,
+"n": 3
+},
+"concealed_carry": {
+"b": 20,
+"h": 13,
+"n": 0
+},
+"student_debt": {
+"b": 176,
+"h": 86,
+"n": 14
+},
+"free_college": {
+"b": 175,
+"h": 29,
+"n": 4
+},
+"rent_control": {
+"b": 177,
+"h": 227,
+"n": 3
+},
+"build_housing": {
+"b": 472,
+"h": 1003,
+"n": 12
+},
+"childcare": {
+"b": 85,
+"h": 20,
+"n": 0
+},
+"paid_leave": {
+"b": 56,
+"h": 24,
+"n": 2
+},
+"four_day": {
+"b": 78,
+"h": 96,
+"n": 4
+},
+"right_to_work": {
+"b": 12,
+"h": 64,
+"n": 0
+},
+"socialism": {
+"b": 52,
+"h": 64,
+"n": 4
+},
+"welfare": {
+"b": 29,
+"h": 90,
+"n": 3
+},
+"snap_work": {
+"b": 31,
+"h": 29,
+"n": 1
+},
+"estate_tax": {
+"b": 14,
+"h": 18,
+"n": 3
+},
+"tip_tax": {
+"b": 63,
+"h": 65,
+"n": 1
+},
+"drug_prices": {
+"b": 15,
+"h": 11,
+"n": 0
+},
+"obamacare": {
+"b": 83,
+"h": 182,
+"n": 2
+},
+"insurer_denial": {
+"b": 9,
+"h": 24,
+"n": 1
+},
+"contraception": {
+"b": 41,
+"h": 33,
+"n": 5
+},
+"abortion_pill": {
+"b": 22,
+"h": 12,
+"n": 10
+},
+"covid_mandate": {
+"b": 21,
+"h": 18,
+"n": 4
+},
+"mask_mandate": {
+"b": 20,
+"h": 28,
+"n": 1
+},
+"decriminalize_hard": {
+"b": 999,
+"h": 205,
+"n": 37
+},
+"psychedelics": {
+"b": 8,
+"h": 15,
+"n": 0
+},
+"vape_ban": {
+"b": 3,
+"h": 37,
+"n": 0
+},
+"defund_police": {
+"b": 43,
+"h": 52,
+"n": 1
+},
+"body_cameras": {
+"b": 37,
+"h": 37,
+"n": 2
+},
+"private_prisons": {
+"b": 38,
+"h": 23,
+"n": 2
+},
+"tough_crime": {
+"b": 15,
+"h": 14,
+"n": 0
+},
+"dp_fair": {
+"b": 17,
+"h": 13,
+"n": 3
+},
+"same_sex": {
+"b": 726,
+"h": 100,
+"n": 17
+},
+"gender_care": {
+"b": 49,
+"h": 36,
+"n": 1
+},
+"trans_military": {
+"b": 15,
+"h": 15,
+"n": 2
+},
+"trans_bathroom": {
+"b": 17,
+"h": 5,
+"n": 1
+},
+"reparations": {
+"b": 33,
+"h": 28,
+"n": 5
+},
+"columbus": {
+"b": 14,
+"h": 15,
+"n": 3
+},
+"christian_nation": {
+"b": 585,
+"h": 67,
+"n": 21
+},
+"hate_speech": {
+"b": 107,
+"h": 120,
+"n": 67
+},
+"campus_protest": {
+"b": 10,
+"h": 42,
+"n": 0
+},
+"social_moderation": {
+"b": 6,
+"h": 21,
+"n": 1
+},
+"low_birthrate": {
+"b": 19,
+"h": 93,
+"n": 5
+},
+"legacy_admission": {
+"b": 53,
+"h": 38,
+"n": 0
+},
+"charter": {
+"b": 105,
+"h": 30,
+"n": 5
+},
+"homeschool": {
+"b": 17,
+"h": 32,
+"n": 3
+},
+"dept_education": {
+"b": 195,
+"h": 19,
+"n": 22
+},
+"public_broadcast": {
+"b": 25,
+"h": 31,
+"n": 1
+},
+"standard_tests": {
+"b": 4,
+"h": 32,
+"n": 0
+},
+"college_worth": {
+"b": 7,
+"h": 19,
+"n": 0
+},
+"crt_schools": {
+"b": 10,
+"h": 14,
+"n": 0
+},
+"homework": {
+"b": 13,
+"h": 106,
+"n": 0
+},
+"nato": {
+"b": 81,
+"h": 51,
+"n": 8
+},
+"ukraine_nato": {
+"b": 86,
+"h": 49,
+"n": 10
+},
+"iran_strike": {
+"b": 158,
+"h": 169,
+"n": 23
+},
+"venezuela": {
+"b": 93,
+"h": 119,
+"n": 12
+},
+"greenland": {
+"b": 57,
+"h": 177,
+"n": 3
+},
+"foreign_aid": {
+"b": 36,
+"h": 44,
+"n": 2
+},
+"military_spend": {
+"b": 36,
+"h": 67,
+"n": 6
+},
+"palestine_state": {
+"b": 19,
+"h": 110,
+"n": 3
+},
+"genocide": {
+"b": 240,
+"h": 485,
+"n": 38
+},
+"taiwan": {
+"b": 4,
+"h": 39,
+"n": 1
+},
+"nukes": {
+"b": 6,
+"h": 35,
+"n": 2
+},
+"draft": {
+"b": 10,
+"h": 50,
+"n": 4
+},
+"epstein": {
+"b": 80,
+"h": 38,
+"n": 11
+},
+"doge": {
+"b": 31,
+"h": 143,
+"n": 5
+},
+"snowden": {
+"b": 3,
+"h": 61,
+"n": 7
+},
+"tiktok_ban": {
+"b": 1,
+"h": 61,
+"n": 1
+},
+"ai_art": {
+"b": 66,
+"h": 257,
+"n": 12
+},
+"ai_jobs": {
+"b": 69,
+"h": 112,
+"n": 6
+},
+"ai_harm": {
+"b": 28,
+"h": 99,
+"n": 1
+},
+"data_centers": {
+"b": 122,
+"h": 607,
+"n": 29
+},
+"prediction_markets": {
+"b": 131,
+"h": 344,
+"n": 42
+},
+"crypto": {
+"b": 12,
+"h": 29,
+"n": 15
+},
+"space_mars": {
+"b": 7,
+"h": 16,
+"n": 6
+},
+"gambling_ads": {
+"b": 58,
+"h": 122,
+"n": 2
+},
+"lottery": {
+"b": 17,
+"h": 121,
+"n": 1
+},
+"casino": {
+"b": 5,
+"h": 33,
+"n": 0
+},
+"lab_meat": {
+"b": 117,
+"h": 45,
+"n": 6
+},
+"vegetarian": {
+"b": 164,
+"h": 60,
+"n": 6
+}
+}
