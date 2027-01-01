@@ -9,6 +9,11 @@ from concurrent.futures import ThreadPoolExecutor
 import opinion_points as op
 
 COMMUNITY = {'블루스카이': 'b', '해커뉴스_사회이슈': 'h', '트루스소셜': 't', '노스트르': 'n'}    # 보정식이 특성을 배운 네 곳만 쓴다
+LEARNED = dict(tariffs='관세 인상', drugs='대마초 합법화', ai_rules='AI 규제 강화', healthcare='정부의 의료보험 보장', unions='노동조합', nuclear='원자력 발전 확대',
+               school_choice='사립학교 바우처·학교 선택제', guns='총기 규제 강화', gaza='미국의 이스라엘 지원', death_penalty='사형', ukraine='미국의 우크라이나 군사 지원',
+               gambling='스포츠 베팅·도박', abortion='임신중지', immigration='불법 체류 이민자 추방', vaccines='백신 의무화', books='공립학교의 책 제한',
+               religion='공립학교에 종교 들이기', school_phones='학교 휴대폰 금지', police='경찰 개혁(면책 특권)', remote_work='재택근무', trans_rights='트랜스젠더 선수 출전 제한',
+               self_driving='무인 자동차·택시')                                    # 식이 여론조사로 배운 안건
 CAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'calibration', 'composition')
 
 
@@ -16,7 +21,17 @@ def check(spec):
     c = spec.get('correction') or {}
     if c.get('axis') not in [a['id'] for a in spec['axes']]: raise ValueError('correction.axis가 axes에 없어요')
     if c.get('progressive') not in ('high', 'low', 'none'): raise ValueError("correction.progressive는 high, low, none 중 하나예요")
+    bad = set(c.get('same_polls') or []) - set(LEARNED)
+    if bad: raise ValueError('correction.same_polls에 모르는 안건이 있어요: %s' % sorted(bad))
     return c
+
+
+def same_polls(spec):
+    """추정할 안건과 같은 주제라서 배우는 데서 뺄 여론조사. 모르면 섞일 수 있으니 계산하지 않고 멈춘다."""
+    c, k = check(spec), spec.get('issue')
+    if 'same_polls' not in c and k not in LEARNED:
+        raise ValueError('correction.same_polls가 필요해요. 배운 안건 가운데 이 안건과 같은 주제를 적고, 없으면 []로 두세요')
+    return sorted(set(c.get('same_polls') or []) | ({k} & set(LEARNED)))
 
 
 def find(spec, db_dir):
@@ -73,15 +88,16 @@ def estimate(cells, spec):
     """진보·보수 비율 식으로 축의 high 쪽 비율을 추정한다. 같은 안건의 여론조사는 배우는 데서 뺀다."""
     sys.path.insert(0, CAL)
     import numpy as np, evaluate as e
+    out = same_polls(spec)
     m, sign = e.m, dict(high=1, low=-1, none=0)[spec['correction']['progressive']]
-    tr = [k for k in e.K if k != spec.get('issue')]; rng = np.random.default_rng(0)
+    tr = [k for k in e.K if k not in out]; rng = np.random.default_rng(0)
     pr = m.prior([e.PARTY[k][0] * e.SIGN[k] for k in tr if k in e.PARTY and e.SIGN[k]])
     lc = {k: e.PARTY[k] if k in e.PARTY else m.draws(pr, e.SIGN[k], e.POLL[k], rng) for k in tr}
     lp = m.log_prior(pr, sign); without = m.predict(lp)
     for j, c in enumerate(e.COM):
         if cells[c][1]: lp = lp + m.evidence(m.learn([(m.table(*e.CELL[k][j]), lc[k]) for k in tr], e.BETA[j]), m.table(*cells[c]))
     r = m.predict(lp)
-    return dict(share=round(float(r[0]), 3), low=round(float(r[1]), 3), high=round(float(r[2]), 3), without_posts=round(float(without[0]), 3))
+    return dict(share=round(float(r[0]), 3), low=round(float(r[1]), 3), high=round(float(r[2]), 3), without_posts=round(float(without[0]), 3), polls_left_out=out)
 
 
 def spread(pool, n, rng):

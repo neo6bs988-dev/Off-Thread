@@ -38,12 +38,29 @@ def test_no_stance_axis():
 
 
 def test_setup():
-    s = rc.setup(dict(version=op.VERSION, topic='t', axes=A), '답: {"search": [["phone"]], "axis": "stance", "progressive": "none"}')
-    assert s['correction'] == dict(axis='stance', progressive='none') and s['search'] == [['phone']]
-    for bad in ('모르겠어요', '{"search": [["a"]], "axis": "없는축", "progressive": "high"}', '{"search": [], "axis": null}'):
+    s = rc.setup(dict(version=op.VERSION, topic='t', axes=A), '답: {"search": [["phone"]], "axis": "stance", "progressive": "none", "same_polls": []}')
+    assert s['correction'] == dict(axis='stance', progressive='none', same_polls=[]) and s['search'] == [['phone']]
+    for bad in ('모르겠어요', '{"search": [["a"]], "axis": "없는축", "progressive": "high", "same_polls": []}', '{"search": [["a"]], "axis": "stance", "progressive": "high"}',
+                '{"search": [["a"]], "axis": "stance", "progressive": "high", "same_polls": ["없는안건"]}', '{"search": [], "axis": null}'):
         try: rc.setup(dict(version=op.VERSION, topic='t', axes=A), bad)
         except ValueError: continue
         assert False, bad
+
+
+def test_own_poll_is_left_out():
+    """같은 안건의 여론조사를 바꿔도 추정값이 그대로여야 한다"""
+    import sys; sys.path.insert(0, cp.CAL)
+    import evaluate as e
+    assert set(e.K) == set(cp.LEARNED)
+    cells, c = dict(b=(20, 28), h=(13, 21), t=(0, 0), n=(5, 30)), dict(axis='stance', progressive='high')
+    by_issue, by_search = dict(axes=A, issue='guns', correction=c), dict(axes=A, search=[['gun']], correction=dict(c, same_polls=['guns']))
+    one = cp.estimate(cells, by_issue); assert one == cp.estimate(cells, by_search)
+    keep = e.POLL['guns'], e.PARTY['guns']; e.POLL['guns'], e.PARTY['guns'] = .05, keep[1] - 4
+    try: assert cp.estimate(cells, by_search) == one and cp.estimate(cells, dict(by_search, correction=dict(c, same_polls=[]))) != one
+    finally: e.POLL['guns'], e.PARTY['guns'] = keep
+    try: cp.estimate(cells, dict(axes=A, search=[['gun']], correction=c))
+    except ValueError: return
+    assert False
 
 
 def test_run():
@@ -59,10 +76,11 @@ def test_run():
         asked = []
 
         def ask(p):
-            if 'progressive' in p: return '{"search": [["zebra"]], "axis": "stance", "progressive": "high"}'
+            if 'progressive' in p: return '{"search": [["zebra"]], "axis": "stance", "progressive": "high", "same_polls": ["guns"]}'
             n = p.count('"제목"'); asked.append(n); return json.dumps([dict(i=i, on=True, s=dict(stance=1 if i % 10 == 0 else -.5, aggression=(i % 5) / 2 - 1)) for i in range(n)])
         r = rc.run('얼룩말', A, 30, ask, d)
         assert len(r['points']) == 30 and all(p['source']['file'] == F and p['text'] for p in r['points'])
+        assert r['correction']['estimate']['polls_left_out'] == ['guns']
         assert sum(asked) > 50 and sum(asked) <= 200                                 # 모자라면 더 읽고, 읽은 글은 다시 묻지 않는다
 
 

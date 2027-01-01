@@ -12,11 +12,13 @@ import corrected_points as cp, opinion_points as op
 
 def setup_prompt(spec):
     ax = '\n'.join('- %s (%s): low = %s / high = %s' % (a['id'], a.get('name', a['id']), a['low'], a['high']) for a in spec['axes'])
-    return ('아래 안건과 축을 보고 세 가지를 정한다. 자료는 미국 커뮤니티의 영어 글이다.\n\n안건: %s\n축:\n%s\n\n'
+    return ('아래 안건과 축을 보고 네 가지를 정한다. 자료는 미국 커뮤니티의 영어 글이다.\n\n안건: %s\n축:\n%s\n\n'
             '- search: 글을 찾을 검색어. 뜻이 다른 개념마다 묶음 하나(1~3개), 묶음 안에는 같은 뜻의 영어 단어. 모든 묶음에서 하나 이상 나와야 찾은 것으로 친다. 찬성이나 반대 쪽에서만 쓰는 표현은 넣지 않는다.\n'
             '- axis: 안건에 대한 찬성과 반대를 나누는 축의 id. 그런 축이 없으면 null.\n'
             '- progressive: 미국에서 그 축의 어느 끝이 진보 쪽 주장인지. "high", "low", 정당에 따라 뚜렷하게 갈리지 않으면 "none".\n'
-            'JSON 객체만 답한다. 예: {"search": [["phone", "cellphone"], ["school", "classroom"]], "axis": "stance", "progressive": "none"}') % (spec['topic'], ax)
+            '- same_polls: 아래 목록에서 이 안건과 같은 질문이거나, 그 여론조사를 알면 이 안건의 답을 거의 알 수 있는 것의 id를 모두. 없으면 [].\n%s\n'
+            'JSON 객체만 답한다. 예: {"search": [["phone", "cellphone"], ["school", "classroom"]], "axis": "stance", "progressive": "none", "same_polls": ["school_phones"]}') % (
+                spec['topic'], ax, '\n'.join('  %s = %s' % x for x in cp.LEARNED.items()))
 
 
 def setup(spec, answer):
@@ -27,6 +29,9 @@ def setup(spec, answer):
     out = dict(spec)
     if not out.get('issue'): out.setdefault('search', r.get('search'))
     if 'correction' not in out: out['correction'] = dict(axis=r['axis'], progressive=r.get('progressive')) if r.get('axis') else None
+    if out['correction'] and 'same_polls' not in out['correction']:
+        if not isinstance(r.get('same_polls'), list): raise ValueError('AI의 준비 답에 same_polls가 없어요')
+        out['correction'] = dict(out['correction'], same_polls=r['same_polls'])
     op.check_spec(dict(out, search=out.get('search') or ([['-']] if out.get('issue') else None)))
     if out['correction']: cp.check(out)
     return out
@@ -82,7 +87,8 @@ def pick(raw, spec, count, est=None):
 def run(topic, axes, count, ask, db_dir, scored_by='AI', max_read=600, **more):
     """안건, 축, 화면에 나온 댓글 수만으로 끝까지. 고를 댓글이 모자라면 더 읽는다. more에는 post, issue, search, correction, options를 넣을 수 있다."""
     spec = dict(version=op.VERSION, topic=topic, axes=axes, **more); done, seen = {}, -1
-    if 'correction' not in spec or not (spec.get('issue') or spec.get('search')):
+    c = spec.get('correction')
+    if 'correction' not in spec or not (spec.get('issue') or spec.get('search')) or (c and 'same_polls' not in c and spec.get('issue') not in cp.LEARNED):
         r = ask(setup_prompt(spec)); spec = setup(spec, r[0] if isinstance(r, tuple) else r)
     per = spec.get('options', {}).get('per_community', max(50, math.ceil(count * .7)))
     while True:

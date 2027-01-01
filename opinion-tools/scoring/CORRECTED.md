@@ -15,6 +15,7 @@ python3 corrected_points.py correct 보정전.json spec_guns.json 보정점.json
 - `correction.axis`: 여론에 맞출 축의 id. 찬반 축이어야 한다.
 - `correction.progressive`: 그 축의 어느 끝이 진보 쪽 주장인지. `high`, `low`, `none`(뚜렷하지 않음).
 - `issue`(DB에 있는 안건 이름) 또는 `search`(검색어 묶음). 글은 영어 글만 쓴다.
+- `correction.same_polls`: 식이 여론조사로 배운 안건 가운데 이 안건과 같은 주제의 id 목록. 그 조사는 추정에서 뺀다. 없으면 `[]`. `issue`가 배운 안건이면 저절로 빠지므로 안 적어도 된다.
 - `options.per_community`: 커뮤니티마다 읽을 글 수(기본 50).
 
 ## 계산
