@@ -77,15 +77,15 @@ Code: `counts()` in [`corrected_points.py`](scoring/corrected_points.py), and th
 Each community is treated as a mix of progressives and conservatives. For one issue, let $L$ and $C$ be the support among progressives and conservatives, and $w_j$ the share of progressives in community $j$.
 
 $$
-m_j = w_j L + (1-w_j)\,C
+m_j = w_j L + (1-w_j)C
 $$
 
 $$
-\mathrm{logit}\,\zeta_j = g_j\,\mathrm{logit}\,m_j + e_j,\qquad e_j \sim N(0,\sigma_j^2),\qquad y_j \sim \mathrm{Binomial}(n_j,\zeta_j)
+\mathrm{logit}(\zeta_j) = g_j\mathrm{logit}(m_j) + e_j,\qquad e_j \sim N(0,\sigma_j^2),\qquad y_j \sim \mathrm{Binomial}(n_j,\zeta_j)
 $$
 
 $$
-\pi = 0.522\,L + 0.478\,C
+\pi = 0.522L + 0.478C
 $$
 
 - $y_j$ of the $n_j$ posts that take a side support the issue, and $\zeta_j$ is the support rate behind them.
