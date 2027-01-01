@@ -1,0 +1,875 @@
+{
+ "voter_id": {
+  "statement": "투표할 때 사진이 있는 신분증을 내게 하기",
+  "topic": "선거",
+  "progressive": -1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "voter id|photo id|id to vote|voter identification"
+ },
+ "proof_citizenship": {
+  "statement": "유권자로 등록할 때 시민권 서류를 내게 하기",
+  "topic": "선거",
+  "progressive": -1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "proof of citizenship|save act|citizenship to (vote|register)"
+ },
+ "mail_voting": {
+  "statement": "누구나 우편으로 투표할 수 있게 하기",
+  "topic": "선거",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "mail.?in (ballot|vot)|vote by mail|voting by mail|postal vot|absentee (ballot|vot)"
+ },
+ "electoral_college": {
+  "statement": "선거인단을 없애고 전국 득표로 대통령을 뽑기",
+  "topic": "선거",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "electoral college|popular vote"
+ },
+ "gerrymander": {
+  "statement": "정당이 선거구를 자기에게 유리하게 긋는 것을 금지하기",
+  "topic": "선거",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 0,
+  "pattern": "gerrymander"
+ },
+ "ranked_choice": {
+  "statement": "순위 투표제를 도입하기",
+  "topic": "선거",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "ranked.?choice|instant.?runoff|\\brcv\\b"
+ },
+ "campaign_money": {
+  "statement": "선거에 쓰는 돈을 제한하기",
+  "topic": "선거",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "citizens united|campaign financ|money (out of|in) politics|super ?pacs?|dark money"
+ },
+ "filibuster": {
+  "statement": "상원의 필리버스터를 없애기",
+  "topic": "선거",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "filibuster"
+ },
+ "court_expand": {
+  "statement": "연방 대법관 수를 늘리기",
+  "topic": "선거",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "(expand|pack|packing|expanding|enlarge).{0,15}(the )?(supreme )?court|court.?pack"
+ },
+ "election_2020": {
+  "statement": "2020년 대선은 정당하게 바이든이 이겼다",
+  "topic": "선거",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "(2020|stolen|rigged) election|election.{0,20}(stolen|rigged|fraud)"
+ },
+ "third_term": {
+  "statement": "트럼프의 세 번째 임기 허용",
+  "topic": "선거",
+  "progressive": -1,
+  "restrict": -1,
+  "change": 1,
+  "government": 0,
+  "pattern": "(third|3rd) term"
+ },
+ "impeach": {
+  "statement": "트럼프를 탄핵하기",
+  "topic": "선거",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "\\bimpeach"
+ },
+ "border_wall": {
+  "statement": "멕시코 국경에 장벽을 더 세우기",
+  "topic": "이민",
+  "progressive": -1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "border wall|build (the|a) wall|wall (on|at|along) the (mexic|southern|border)"
+ },
+ "birthright": {
+  "statement": "불법 체류자의 자녀에게도 출생 시민권을 주기",
+  "topic": "이민",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "birthright citizenship|anchor bab"
+ },
+ "sanctuary": {
+  "statement": "도시가 이민 단속에 협조하지 않아도 되게 하기",
+  "topic": "이민",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": -1,
+  "pattern": "sanctuary (cit|state|polic)"
+ },
+ "ice_abolish": {
+  "statement": "이민세관단속국(ICE)을 없애기",
+  "topic": "이민",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 1,
+  "government": -1,
+  "pattern": "abolish(ing)? ice|defund(ing)? ice|(get rid of|disband|dismantle|eliminate) ice\\b"
+ },
+ "ice_masks": {
+  "statement": "이민 단속 요원이 얼굴을 가리지 못하게 하기",
+  "topic": "이민",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 0,
+  "pattern": "\\bice\\b.{0,80}mask|mask.{0,80}\\bice\\b|masked (agents|men|thugs|officers)"
+ },
+ "national_guard": {
+  "statement": "대통령이 도시에 주방위군을 보내는 것",
+  "topic": "이민",
+  "progressive": -1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "national guard"
+ },
+ "h1b": {
+  "statement": "고숙련 취업 비자(H-1B)를 늘리기",
+  "topic": "이민",
+  "progressive": 0,
+  "restrict": -1,
+  "change": 1,
+  "government": 0,
+  "pattern": "h-?1-?b"
+ },
+ "assault_ban": {
+  "statement": "공격용 소총의 판매를 금지하기",
+  "topic": "총기",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "assault (weapon|rifle|style)|ar-?15|semi.?auto"
+ },
+ "concealed_carry": {
+  "statement": "허가 없이도 총을 숨겨 지니게 하기",
+  "topic": "총기",
+  "progressive": -1,
+  "restrict": -1,
+  "change": 1,
+  "government": -1,
+  "pattern": "(concealed|constitutional|permitless|open).?carry"
+ },
+ "student_debt": {
+  "statement": "학자금 대출을 탕감하기",
+  "topic": "경제",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "student (loan|debt).{0,60}(forgiv|cancel|relief|bail|pay)|(forgiv|cancel)\\w*.{0,40}student (loan|debt)"
+ },
+ "free_college": {
+  "statement": "공립 대학의 등록금을 없애기",
+  "topic": "경제",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "(free|tuition.?free|publicly funded).{0,12}(college|university|tuition|higher ed)"
+ },
+ "rent_control": {
+  "statement": "집세 인상을 법으로 제한하기",
+  "topic": "경제",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "rent (control|cap|freeze|stabili)"
+ },
+ "build_housing": {
+  "statement": "동네에 집을 더 짓게 규제를 풀기",
+  "topic": "경제",
+  "progressive": 0,
+  "restrict": -1,
+  "change": 1,
+  "government": -1,
+  "pattern": "\\bnimby|\\byimby|upzon|build more (housing|homes|apartments)|(zoning|density).{0,50}(reform|restrict|law|abolish|ban|cost|afford|suppl)"
+ },
+ "childcare": {
+  "statement": "정부가 어린이집 비용을 대 주기",
+  "topic": "경제",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "(universal|free|subsidi[sz]ed|affordable|government).{0,15}(child ?care|day ?care|pre-?k)"
+ },
+ "paid_leave": {
+  "statement": "유급 육아휴직을 법으로 보장하기",
+  "topic": "경제",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "(paid|parental|maternity|paternity|family) leave"
+ },
+ "four_day": {
+  "statement": "주 4일 근무제",
+  "topic": "경제",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "(four|4).?day (work ?)?week|32.?hour"
+ },
+ "right_to_work": {
+  "statement": "노조비를 강제로 내지 않게 하기(right-to-work)",
+  "topic": "경제",
+  "progressive": -1,
+  "restrict": -1,
+  "change": 1,
+  "government": -1,
+  "pattern": "right.to.work"
+ },
+ "socialism": {
+  "statement": "사회주의를 좋게 본다",
+  "topic": "경제",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "socialis[mt].{0,60}(good|bad|better|fail|work|never|evil|great|need|support)|(capitalism).{0,40}(bad|fail|evil|best|good|broken|works?)"
+ },
+ "welfare": {
+  "statement": "가난한 사람에게 정부가 돈을 더 쓰기",
+  "topic": "경제",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "\\bwelfare\\b.{0,60}(state|program|people|recipient|benefit|cut|need|depend|lazy|help|spend|poor)"
+ },
+ "snap_work": {
+  "statement": "푸드스탬프(SNAP)를 받으려면 일하게 하기",
+  "topic": "경제",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": -1,
+  "pattern": "food stamp|\\bsnap\\b.{0,40}(benefit|food|cut|program|work)"
+ },
+ "estate_tax": {
+  "statement": "유산세를 없애기",
+  "topic": "경제",
+  "progressive": -1,
+  "restrict": -1,
+  "change": 1,
+  "government": -1,
+  "pattern": "(estate|inheritance|death) tax"
+ },
+ "tip_tax": {
+  "statement": "팁에 세금을 매기지 않기",
+  "topic": "경제",
+  "progressive": 0,
+  "restrict": -1,
+  "change": 1,
+  "government": -1,
+  "pattern": "tax\\w*.{0,10}on tips|tipping|\\btips\\b.{0,20}tax"
+ },
+ "drug_prices": {
+  "statement": "정부가 약값을 협상해 낮추기",
+  "topic": "의료",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(drug|insulin|medicine|prescription|pharma).{0,30}(price|cost|negotiat)"
+ },
+ "obamacare": {
+  "statement": "오바마케어(ACA)를 지지한다",
+  "topic": "의료",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 0,
+  "government": 1,
+  "pattern": "obamacare|affordable care act|\\baca\\b"
+ },
+ "insurer_denial": {
+  "statement": "건강보험 회사가 치료를 거절하는 것은 큰 문제다",
+  "topic": "의료",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "(insurance|insurer|unitedhealth).{0,60}(den(y|ied|ial|ies)|claim)"
+ },
+ "contraception": {
+  "statement": "피임을 권리로 보장하기",
+  "topic": "의료",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "contracepti|birth control"
+ },
+ "abortion_pill": {
+  "statement": "낙태약을 쓸 수 있게 두기",
+  "topic": "의료",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "mifepristone|abortion pill|medication abortion"
+ },
+ "covid_mandate": {
+  "statement": "코로나 백신 의무화는 옳았다",
+  "topic": "의료",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 0,
+  "government": 1,
+  "pattern": "(covid|corona).{0,60}(mandat|requir)|(mandat\\w+).{0,40}(covid|corona)"
+ },
+ "mask_mandate": {
+  "statement": "마스크 착용 의무화는 옳았다",
+  "topic": "의료",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 0,
+  "government": 1,
+  "pattern": "mask mandate|mandat\\w+ mask|wear(ing)? (a )?masks?"
+ },
+ "decriminalize_hard": {
+  "statement": "모든 마약의 소지를 처벌하지 않기",
+  "topic": "사법",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 1,
+  "government": -1,
+  "pattern": "decriminali[sz]\\w*.{0,30}(drug|heroin|cocaine|all|hard|possession)|measure 110|(legali[sz]e|legali[sz]ing) (all )?drugs|war on drugs|drug war"
+ },
+ "psychedelics": {
+  "statement": "환각 물질(실로시빈)을 합법으로 하기",
+  "topic": "사법",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 1,
+  "government": -1,
+  "pattern": "psilocybin|psychedelic|magic mushroom|shrooms"
+ },
+ "vape_ban": {
+  "statement": "향이 나는 전자담배를 금지하기",
+  "topic": "사법",
+  "progressive": 0,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "\\bvap(e|es|ing)\\b|e-?cig"
+ },
+ "defund_police": {
+  "statement": "경찰 예산을 줄이기",
+  "topic": "사법",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": -1,
+  "pattern": "defund(ing)? (the )?police|police (budget|funding)"
+ },
+ "body_cameras": {
+  "statement": "경찰이 몸에 카메라를 달게 하기",
+  "topic": "사법",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 0,
+  "government": 1,
+  "pattern": "body.?(cam|worn)"
+ },
+ "private_prisons": {
+  "statement": "민간 교도소를 없애기",
+  "topic": "사법",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(private|for.?profit) prison"
+ },
+ "tough_crime": {
+  "statement": "범죄자를 더 엄하게 처벌하기",
+  "topic": "사법",
+  "progressive": -1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(tough|soft) on crime|mandatory minimum|harsher (sentenc|punish|penalt)"
+ },
+ "dp_fair": {
+  "statement": "사형은 공정하게 집행되고 있다",
+  "topic": "사법",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "(death penalty|capital punishment|execut\\w+).{0,80}(innocent|wrongful|racis|fair|unfair)"
+ },
+ "same_sex": {
+  "statement": "동성 결혼을 법으로 인정하기",
+  "topic": "사회",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "(same.?sex|gay) marriage|marriage equality|obergefell"
+ },
+ "gender_care": {
+  "statement": "미성년자의 성전환 의료를 금지하기",
+  "topic": "사회",
+  "progressive": -1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(gender.?affirming|puberty blocker|trans\\w*.{0,20}(kids|child|minor|youth)|(kids|child\\w*|minors).{0,40}transition)"
+ },
+ "trans_military": {
+  "statement": "트랜스젠더의 군 복무를 허용하기",
+  "topic": "사회",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "trans\\w*.{0,50}(military|army|troops|service members|serve)|(military|army).{0,50}trans(gender| people| troops)"
+ },
+ "trans_bathroom": {
+  "statement": "트랜스젠더가 태어난 성별의 화장실을 쓰게 하기",
+  "topic": "사회",
+  "progressive": -1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(bathroom|restroom).{0,60}(trans|gender|biolog|women)|trans.{0,60}(bathroom|restroom)"
+ },
+ "reparations": {
+  "statement": "노예의 후손에게 배상금 주기",
+  "topic": "사회",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "\\breparations"
+ },
+ "columbus": {
+  "statement": "콜럼버스의 날을 원주민의 날로 바꾸기",
+  "topic": "사회",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "columbus day|indigenous people"
+ },
+ "christian_nation": {
+  "statement": "미국을 기독교 나라로 선언하기",
+  "topic": "사회",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "christian nation"
+ },
+ "hate_speech": {
+  "statement": "혐오 표현을 법으로 금지하기",
+  "topic": "사회",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "hate speech.{0,80}(law|illegal|ban|protected|free|censor|crime|legal|prosecut|should)|(law|illegal|ban|protected|free|crime|legal)\\b.{0,60}hate speech"
+ },
+ "campus_protest": {
+  "statement": "대학의 가자 시위를 허용하기",
+  "topic": "사회",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "(campus|college|universit|student).{0,50}protest"
+ },
+ "social_moderation": {
+  "statement": "SNS 회사가 거짓 정보를 지우게 하기",
+  "topic": "사회",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(misinformation|disinformation).{0,80}(remov|moderat|censor|ban|platform)|(remov|moderat|censor|ban)\\w*.{0,60}(misinformation|disinformation)"
+ },
+ "low_birthrate": {
+  "statement": "아이를 덜 낳는 것은 나라의 문제다",
+  "topic": "사회",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "(birth|fertility) rate"
+ },
+ "legacy_admission": {
+  "statement": "대학이 졸업생 자녀를 우대하지 못하게 하기",
+  "topic": "교육",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 0,
+  "pattern": "legacy (admission|student|prefer|applicant)"
+ },
+ "charter": {
+  "statement": "차터 스쿨을 지지하기",
+  "topic": "교육",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 0,
+  "government": -1,
+  "pattern": "charter school"
+ },
+ "homeschool": {
+  "statement": "홈스쿨링을 좋게 본다",
+  "topic": "교육",
+  "progressive": -1,
+  "restrict": -1,
+  "change": 0,
+  "government": -1,
+  "pattern": "home.?school"
+ },
+ "dept_education": {
+  "statement": "연방 교육부를 없애기",
+  "topic": "교육",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 1,
+  "government": -1,
+  "pattern": "(department|dept\\.?) of education"
+ },
+ "public_broadcast": {
+  "statement": "공영방송(NPR·PBS) 지원을 끊기",
+  "topic": "교육",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 1,
+  "government": -1,
+  "pattern": "\\b(npr|pbs|public broadcasting)\\b"
+ },
+ "standard_tests": {
+  "statement": "대학 입시에서 시험 점수(SAT)를 보기",
+  "topic": "교육",
+  "progressive": 0,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "standardi[sz]ed test|test.?optional|\\bsats?\\b.{0,50}(admission|college|score|requir)"
+ },
+ "college_worth": {
+  "statement": "대학은 다닐 값어치가 있다",
+  "topic": "교육",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "college.{0,30}(worth|waste|scam|useless|necessary|overrated)|degree.{0,20}(worth|waste|useless|worthless)"
+ },
+ "crt_schools": {
+  "statement": "학교에서 인종 차별의 역사를 가르치기",
+  "topic": "교육",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "critical race theory|\\bcrt\\b|(teach\\w*).{0,40}(racism|slavery|race)"
+ },
+ "homework": {
+  "statement": "숙제를 줄이거나 없애기",
+  "topic": "교육",
+  "progressive": 0,
+  "restrict": -1,
+  "change": 1,
+  "government": 0,
+  "pattern": "homework.{0,60}(ban|no|less|too much|useless|waste|abolish|need|practice|important|kids|learn|good|bad)"
+ },
+ "nato": {
+  "statement": "미국이 나토에 남기",
+  "topic": "외교",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "(leav|withdraw|quit|stay|remain|pull out|exit|support|useless|obsolete|without|need|worth|abandon|strong)\\w*.{0,30}\\bnato\\b|\\bnato\\b.{0,40}(useless|obsolete|worth|should|need|good|bad|protect|pays?|alliance)"
+ },
+ "ukraine_nato": {
+  "statement": "우크라이나를 나토에 받아들이기",
+  "topic": "외교",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "ukrain\\w*.{0,40}(join|member|in|into|admit).{0,12}nato"
+ },
+ "iran_strike": {
+  "statement": "미국이 이란을 군사 공격하기",
+  "topic": "외교",
+  "progressive": -1,
+  "restrict": -1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(bomb|strike|attack|war|invade)\\w*.{0,20}(on|with|against)? ?iran\\b|iran\\b.{0,30}(bomb|strike|war\\b)"
+ },
+ "venezuela": {
+  "statement": "미국이 베네수엘라에 군사력을 쓰기",
+  "topic": "외교",
+  "progressive": -1,
+  "restrict": -1,
+  "change": 1,
+  "government": 1,
+  "pattern": "venezuela|maduro"
+ },
+ "greenland": {
+  "statement": "미국이 그린란드를 가지기",
+  "topic": "외교",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "greenland"
+ },
+ "foreign_aid": {
+  "statement": "외국 원조를 줄이기",
+  "topic": "외교",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 1,
+  "government": -1,
+  "pattern": "foreign aid|usaid"
+ },
+ "military_spend": {
+  "statement": "국방비를 늘리기",
+  "topic": "외교",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "(military|defen[sc]e|pentagon).{0,12}(spending|budget)"
+ },
+ "palestine_state": {
+  "statement": "팔레스타인을 나라로 인정하기",
+  "topic": "외교",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "palestinian state|two.?state|recogni[sz]\\w* palestine|state of palestine"
+ },
+ "genocide": {
+  "statement": "이스라엘이 가자에서 집단학살을 했다",
+  "topic": "외교",
+  "progressive": 1,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "(israel|gaza|idf|netanyahu|zionis).{0,80}genocid|genocid\\w*.{0,80}(israel|gaza|idf|netanyahu|zionis)"
+ },
+ "taiwan": {
+  "statement": "중국이 쳐들어가면 미국이 대만을 지키기",
+  "topic": "외교",
+  "progressive": 0,
+  "restrict": 0,
+  "change": 0,
+  "government": 1,
+  "pattern": "(defend|protect|invade|invasion|invad\\w+).{0,30}taiwan|taiwan.{0,40}(defen|invad|invasion|war)"
+ },
+ "nukes": {
+  "statement": "핵무기를 없애기",
+  "topic": "외교",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 0,
+  "pattern": "(get rid of|eliminate|abolish|ban|without|disarm|reduce|need|deterren|destroy)\\w*.{0,30}(nuclear weapon|nukes?\\b|nuclear arsenal)|(nuclear weapon|nukes?\\b).{0,40}(deterren|peace|abolish|eliminat|ban|never|safer|disarm)"
+ },
+ "draft": {
+  "statement": "징병제를 되살리기",
+  "topic": "외교",
+  "progressive": -1,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(military|the) draft\\b.{0,40}|conscript|mandatory (military|national) service"
+ },
+ "epstein": {
+  "statement": "정부가 엡스타인 자료를 모두 공개하기",
+  "topic": "기타",
+  "progressive": 0,
+  "restrict": 0,
+  "change": 1,
+  "government": 0,
+  "pattern": "(releas|unredact|cover.?up|publish|hid\\w*|unseal)\\w*.{0,40}epstein|epstein.{0,40}(files?|list|releas)"
+ },
+ "doge": {
+  "statement": "정부효율부(DOGE)의 일을 지지한다",
+  "topic": "기타",
+  "progressive": -1,
+  "restrict": 0,
+  "change": 0,
+  "government": -1,
+  "pattern": "\\bdoge\\b(?!coin)"
+ },
+ "snowden": {
+  "statement": "스노든을 사면하기",
+  "topic": "기타",
+  "progressive": 0,
+  "restrict": -1,
+  "change": 1,
+  "government": 0,
+  "pattern": "snowden|assange"
+ },
+ "tiktok_ban": {
+  "statement": "틱톡을 금지하기",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(ban\\w*).{0,20}tik ?tok|tik ?tok.{0,30}\\bban"
+ },
+ "ai_art": {
+  "statement": "AI가 허락 없이 작품을 배우지 못하게 하기",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(ai|llm|openai|model).{0,60}(copyright|steal|stole|theft|artists)|(copyright|artists).{0,60}\\b(ai|llm|openai)\\b"
+ },
+ "ai_jobs": {
+  "statement": "AI는 일자리를 줄일 것이다",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "\\bai\\b.{0,40}(jobs|unemploy|replace (work|people|human|employ))|(jobs|unemploy\\w+).{0,40}\\bai\\b"
+ },
+ "ai_harm": {
+  "statement": "AI는 사회에 이로움보다 해로움이 크다",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": 0,
+  "change": 0,
+  "government": 0,
+  "pattern": "\\bai\\b.{0,40}(net (positive|negative)|harm|benefit|good for|bad for|ruin|destroy|dangerous|existential)"
+ },
+ "data_centers": {
+  "statement": "우리 동네에 데이터센터를 짓는 것에 반대",
+  "topic": "기술",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 0,
+  "pattern": "data ?cent(er|re)s?.{0,80}(water|electric|power|town|communit|ban|moratorium|local|noise|rate)"
+ },
+ "prediction_markets": {
+  "statement": "예측 시장을 도박처럼 규제하기",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(prediction market|polymarket|kalshi).{0,80}(gambl|ban|regulat|illegal|legal|insider|should|bet)"
+ },
+ "crypto": {
+  "statement": "암호화폐를 더 강하게 규제하기",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(regulat\\w*|ban\\w*).{0,40}(crypto|bitcoin)|(crypto|bitcoin).{0,40}(regulat|ban\\b|scam|ponzi)"
+ },
+ "space_mars": {
+  "statement": "화성에 사람을 보내는 데 정부 돈을 쓰기",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": 0,
+  "change": 1,
+  "government": 1,
+  "pattern": "(mars|moon).{0,40}(human|people|coloni|mission|land|crew|astronaut)"
+ },
+ "gambling_ads": {
+  "statement": "스포츠 도박 광고를 금지하기",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": 1,
+  "change": 1,
+  "government": 1,
+  "pattern": "(gambling|betting|sportsbook|draftkings|fanduel).{0,40}(ads?\\b|advert|commercial)"
+ },
+ "lottery": {
+  "statement": "주 정부의 복권을 허용하기",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "\\blotter(y|ies)\\b"
+ },
+ "casino": {
+  "statement": "카지노를 합법으로 두기",
+  "topic": "기술",
+  "progressive": 0,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "casinos?.{0,60}(legal|ban|bad|good|shouldn't|should|econom|addict|town|state)|(ban|legal\\w*|build|against|open)\\w*.{0,20}casinos?"
+ },
+ "lab_meat": {
+  "statement": "배양육 판매를 허용하기",
+  "topic": "기술",
+  "progressive": 1,
+  "restrict": -1,
+  "change": 0,
+  "government": 0,
+  "pattern": "(lab.?grown|cultured|cultivated|cell.?based).{0,10}meat"
+ },
+ "vegetarian": {
+  "statement": "고기를 덜 먹거나 안 먹어야 한다",
+  "topic": "기술",
+  "progressive": 1,
+  "restrict": 1,
+  "change": 1,
+  "government": 0,
+  "pattern": "(less|stop|reduce|quit|without|give up|no) (eating )?(any )?(red )?meat|vegetarian|vegan"
+ }
+}
