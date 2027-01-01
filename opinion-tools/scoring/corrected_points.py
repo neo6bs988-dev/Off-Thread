@@ -156,11 +156,11 @@ class Store:
         return value
 
 
-def score(spec, ask, db_dir, scored_by='AI', tries=2, workers=20, step=10, store=None, on_part=None):
-    """찾기와 채점. 보정 전 점을 돌려준다. 답이 빠진 글과 저장된 답이 없는 글만 묻는다.
-    작은 묶음을 한꺼번에 보내 기다리는 시간을 줄인다. on_part는 답이 네 묶음 넘게 더 올 때마다 그때까지의 점을 받는 함수."""
-    store = store or Store(); f, ans = find(spec, db_dir), {}; items, read = f['items'], spec.get('options', {}).get('read_chars', op.READ)
-    head = next(op.score_prompts(f['spec'], [dict(text='')], step, True))[1]      # AI, 지시문, 글이 하나라도 다르면 새로 묻는다
+def score_items(spec, items, ask, scored_by='AI', tries=2, workers=20, step=10, store=None, on_part=None):
+    """글 목록을 spec의 축으로 채점해 ({글 순서: 답}, 쓴 양)을 돌려준다. 답이 빠진 글과 저장된 답이 없는 글만 묻는다.
+    작은 묶음을 한꺼번에 보내 기다리는 시간을 줄인다. on_part는 답이 네 묶음 넘게 더 올 때마다 그때까지의 답을 받는 함수."""
+    store = store or Store(); ans, read = {}, spec.get('options', {}).get('read_chars', op.READ)
+    head = next(op.score_prompts(spec, [dict(text='')], step, True))[1]           # AI, 지시문, 글이 하나라도 다르면 새로 묻는다
     keys = [store.key('score', scored_by, head, x.get('context'), op._view(x, read)) for x in items]
     for i, k in enumerate(keys):
         r = store.get(k)
@@ -171,7 +171,7 @@ def score(spec, ask, db_dir, scored_by='AI', tries=2, workers=20, step=10, store
             left = [i for i in range(len(items)) if i not in ans]
             if not left: break
             jobs = {}
-            for k, p in op.score_prompts(f['spec'], [items[i] for i in left], step, True):
+            for k, p in op.score_prompts(spec, [items[i] for i in left], step, True):
                 jobs[ex.submit(ask, p)] = left[k:k + step]; use['calls'] += 1; use['prompt_chars'] += len(p); use['asked'] += len(left[k:k + step])
             got = n = 0
             for j in as_completed(jobs):
@@ -182,14 +182,20 @@ def score(spec, ask, db_dir, scored_by='AI', tries=2, workers=20, step=10, store
                 for i, v in op.read_answer(r, len(jobs[j]), spec['axes'])[0].items():
                     ans[jobs[j][i]] = v; store.put(keys[jobs[j][i]], v)
                 got += 1; rest = [x for x in jobs if not x.done()]
-                if on_part and ans and got >= 4 and rest and len(rest) + n == len(jobs): got = 0; on_part(op.export(f, ans, scored_by))   # 이미 온 답이 밀려 있으면 그것부터 읽는다
+                if on_part and ans and got >= 4 and rest and len(rest) + n == len(jobs): got = 0; on_part(ans)   # 이미 온 답이 밀려 있으면 그것부터 읽는다
     if not ans and last: raise last
+    return ans, use
+
+
+def score(spec, ask, db_dir, scored_by='AI', on_part=None, **how):
+    """찾기와 채점. 보정 전 점을 돌려준다. on_part는 중간까지의 점을 받는 함수, how는 score_items에 넘긴다."""
+    f = find(spec, db_dir); ans, use = score_items(f['spec'], f['items'], ask, scored_by, on_part=on_part and (lambda a: on_part(op.export(f, a, scored_by))), **how)
     return dict(op.export(f, ans, scored_by), usage=use)
 
 
 def run(spec, ask, db_dir, scored_by='AI', tries=2):
     """찾기, 채점, 보정까지. (보정 전 점, 보정한 점)을 돌려준다."""
-    raw = score(spec, ask, db_dir, scored_by, tries)
+    raw = score(spec, ask, db_dir, scored_by, tries=tries)
     return raw, correct(raw, spec)
 
 
