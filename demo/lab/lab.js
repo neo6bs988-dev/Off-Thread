@@ -80,7 +80,30 @@ function show(){
     '같은 댓글에서 무엇을 이야기했는지와 어떤 입장인지를 따로 셌습니다.',
     `<div class="grid">${chart('주제 · '+esc(result.prompt),topic.guess,topic.first,topic.all)}
     ${chart('입장 · 제안 찬성',support,count(y.slice(0,3)),count(y))}</div>
-    ${evidence()}<button class="cta" id="next">순서를 바꾸고 결론 시험하기　→</button>`);
+    ${evidence()}
+    <details id="panel"><summary>누구의 목소리에 가까울까요? · 합성 비교</summary>
+      <p>학생회가 처음 세 댓글만 공유한다면? 같은 안건을 다룬 가상의 다른 게시판 두 곳을 비교해 보세요. 한 사람의 여러 댓글도 각각 세므로 주민 전체의 의견을 뜻하지 않습니다.</p>
+      <label for="forum">외부 기준 선택　</label><select id="forum">
+        <option value="0">합성 게시판 A</option><option value="1">합성 게시판 B</option>
+      </select>
+      <div id="contrast" role="status" aria-atomic="true"></div>
+      <p>거리(TVD)는 0%일 때 네 범주의 비율이 같습니다. 두 게시판은 가정의 예시이며 실제 조사나 신뢰구간이 아닙니다. 아래 단계의 가상 수정은 이 비교에 반영되지 않습니다.</p>
+    </details><button class="cta" id="next">순서를 바꾸고 결론 시험하기　→</button>`);
+  function contrast(){
+    const ref=result.references;
+    const panel=ref.results[Number($('forum').value)];
+    const winner=d=>d>0?'대안이 가까움':d<0?'원래가 가까움':'동률';
+    const line=(name,a,b)=>`<p><b>${name}</b> · ${winner(a-b)}<br>원래 ${pct(a)} → 대안 ${pct(b)}</p>`;
+    $('contrast').innerHTML=`<p>찬성 / 반대 / 중립 / 판단 유보 순 · 댓글 수</p>
+      <p>전체 ${y.length}개　${ref.all.join(' / ')}<br>원래 3개　${ref.first.join(' / ')}
+      <br>대안 3개　${ref.alternative.join(' / ')}<br>외부 ${panel.n}개　${panel.counts.join(' / ')}</p>
+      전체와 외부의 거리 ${pct(panel.observedGap)}
+      <div class="grid">${line('전체 기준',result.original,result.frozen)}
+      ${line('외부 기준',panel.original,panel.alternative)}</div>
+      <b>${ref.decision==='defer'?'외부 기준에서 일관된 우세가 없어 추천 보류':'두 외부 가정 모두 '+winner(panel.direction)}</b>`;
+  }
+  $('forum').onchange=contrast;
+  contrast();
   $('next').onclick=experiment;
 }
 function experiment(){
