@@ -21,7 +21,7 @@ function partition(manifest) {
 }
 
 // One ordered thread. Freeze every policy before consulting reference labels.
-function evaluate(manifest,batch,reference) {
+function evaluate(manifest,batch,reference,topicIds) {
   const {target,revision,source,rows,order,k,budget} = batch;
   const split = partition(manifest).get(revision);
   valid(['synthetic','model'].includes(source));
@@ -45,6 +45,17 @@ function evaluate(manifest,batch,reference) {
     policy, selected:review({target,revision,y},{target,revision,source,entries},
       {policy,order,k,budget,metric:'improvement'})
   }));
+  let dependence;
+  if(topicIds!==undefined){
+    valid(source==='synthetic'&&Array.isArray(topicIds)&&topicIds.length<=rows.length);
+    const tagged=new Set(topicIds);
+    valid(tagged.size===topicIds.length&&Array.from(tagged).every(id=>ids.has(id)));
+    const group=entries.filter(e=>tagged.has(rows[e.index].id)).map(e=>e.index);
+    const {compare,sample}=require('./dependence');
+    const args=[{target,revision,y},{target,revision,source,entries},order,k];
+    dependence=y.length<=12 ? {method:'exact',...compare(...args,group)} :
+      {method:'sample',independent:sample(...args),tagged:sample(...args,group)};
+  }
   valid(reference.target===target && reference.revision===revision &&
     Array.isArray(reference.rows) && reference.rows.length===rows.length);
   const gold=Array.from(reference.rows,({id,label},i)=>{
@@ -80,7 +91,7 @@ function evaluate(manifest,batch,reference) {
     return {policy,used:selected.length,residual,
       reductionPerReview:ratio(error(before)-residual,selected.length)};
   });
-  return {source,split,n:y.length,scored,coverage:entries.length/y.length,
+  return {...(dependence ? {dependence} : {}),source,split,n:y.length,scored,coverage:entries.length/y.length,
     resolvedCoverage:ratio(scored,gold.filter(x=>x!==null).length),
     perClass,macroF1:ratio(active.reduce((s,c)=>s+c.f1,0),active.length),
     brier:ratio(brier,scored),
