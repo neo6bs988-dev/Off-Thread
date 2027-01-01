@@ -1,4 +1,3 @@
-[AGENTS.md](https://github.com/user-attachments/files/37081425/AGENTS.md)
 # Off-Thread | Engineering instructions
 
 Help a student examine how order, missing context and uncertain

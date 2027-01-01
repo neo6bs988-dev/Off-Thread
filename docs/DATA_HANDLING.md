@@ -1,4 +1,3 @@
-[DATA_HANDLING.md](https://github.com/user-attachments/files/37048548/DATA_HANDLING.md)
 # Off-Thread | Data handling and research provenance
 
 This is an operating procedure for project data. It does not grant platform permission, establish anonymity, authorize collection or certify legal compliance. Follow [security reporting](../SECURITY.md), [contract semantics](CONTRACT.md) and [evaluation separation](ML_EVALUATION.md). Use synthetic examples by default.

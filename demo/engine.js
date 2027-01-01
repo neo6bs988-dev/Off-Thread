@@ -6,17 +6,24 @@ const Replay = (() => {
   const codes = [1, -1, 0, null];
   const valid = x => typeof x === 'string' && x.trim().length > 0;
 
+  function invalid(field, index) {
+    throw new TypeError('Invalid ' + field + ' at item ' + index);
+  }
+
   function convert(batch) {
     if (batch?.schemaVersion !== '0.1' || !valid(batch.discussionId) ||
         !valid(batch.target?.id) || !valid(batch.target.text) || !Array.isArray(batch.comments))
       throw new TypeError('Invalid labelled discussion');
     const items = batch.comments.map((row, i) => {
       const index = labels.indexOf(row?.stance);
-      if (index < 0 || row.originalIndex !== i || row.targetId !== batch.target.id ||
-          !Array.isArray(row.evidence) || !valid(row.text) ||
-          row.evidence.some(span => !valid(span) || !row.text.includes(span)) ||
-          (index === 3 && !valid(row.uncertaintyReason)))
-        throw new TypeError('Invalid label, position or evidence at ' + i);
+      if (index < 0) invalid('stance', i);
+      if (row.originalIndex !== i) invalid('originalIndex', i);
+      if (row.targetId !== batch.target.id) invalid('targetId', i);
+      if (!valid(row.text)) invalid('text', i);
+      if (!Array.isArray(row.evidence) ||
+          row.evidence.some(span => !valid(span) || !row.text.includes(span)))
+        invalid('evidence', i);
+      if (index === 3 && !valid(row.uncertaintyReason)) invalid('uncertaintyReason', i);
       return {id: row.id, text: row.text, stance: codes[index]};
     });
     return {version: 'ot-demo-1', target: batch.target.text, items};
@@ -30,8 +37,9 @@ const Replay = (() => {
     const groups = codes.map(() => []);
     const original = Array.from(input.items, (row, i) => {
       const c = codes.indexOf(row?.stance);
-      if (c < 0 || !valid(row.id) || !valid(row.text) || ids.has(row.id))
-        throw new TypeError('Invalid item or duplicate ID at ' + i);
+      if (c < 0) invalid('stance', i);
+      if (!valid(row.id) || ids.has(row.id)) invalid('id', i);
+      if (!valid(row.text)) invalid('text', i);
       ids.add(row.id);
       groups[c].push(row.id);
       return c;

@@ -1,4 +1,4 @@
-[README.md](https://github.com/user-attachments/files/37048949/README.md)# Off-Thread | Engineering handbook
+# Off-Thread | Engineering handbook
 
 **Read three comments. Predict the rest.** Off-Thread lets a student change the order of a discussion and see which parts of a first impression survive. The central question is how closely the comments visible so far reflect the mix in this particular thread.
 

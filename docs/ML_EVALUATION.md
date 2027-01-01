@@ -1,4 +1,3 @@
-[Uploading ML_EVALUATION.md…]()
 # Off-Thread | ML evaluation and promotion protocol
 
 **What would make us change the product?** A candidate should help a student compare two views of the same discussion more reliably at an acceptable cost. It must earn that decision on data it has not seen. A better classifier can still make a worse comparison.
