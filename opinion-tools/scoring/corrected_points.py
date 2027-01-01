@@ -158,7 +158,7 @@ class Store:
 
 def score(spec, ask, db_dir, scored_by='AI', tries=2, workers=20, step=10, store=None, on_part=None):
     """찾기와 채점. 보정 전 점을 돌려준다. 답이 빠진 글과 저장된 답이 없는 글만 묻는다.
-    작은 묶음을 한꺼번에 보내 기다리는 시간을 줄인다. on_part는 답이 올 때마다 그때까지의 점을 받는 함수."""
+    작은 묶음을 한꺼번에 보내 기다리는 시간을 줄인다. on_part는 답이 네 묶음 넘게 더 올 때마다 그때까지의 점을 받는 함수."""
     store = store or Store(); f, ans = find(spec, db_dir), {}; items, read = f['items'], spec.get('options', {}).get('read_chars', op.READ)
     head = next(op.score_prompts(f['spec'], [dict(text='')], step, True))[1]      # AI, 지시문, 글이 하나라도 다르면 새로 묻는다
     keys = [store.key('score', scored_by, head, x.get('context'), op._view(x, read)) for x in items]
@@ -173,13 +173,16 @@ def score(spec, ask, db_dir, scored_by='AI', tries=2, workers=20, step=10, store
             jobs = {}
             for k, p in op.score_prompts(f['spec'], [items[i] for i in left], step, True):
                 jobs[ex.submit(ask, p)] = left[k:k + step]; use['calls'] += 1; use['prompt_chars'] += len(p); use['asked'] += len(left[k:k + step])
+            got = n = 0
             for j in as_completed(jobs):
+                n += 1
                 try: r = j.result()
                 except Exception as e: use['errors'] += 1; last = e; continue                 # 한 묶음이 실패해도 나머지는 살린다
                 r = r[0] if isinstance(r, tuple) else r; use['answer_chars'] += len(r)
                 for i, v in op.read_answer(r, len(jobs[j]), spec['axes'])[0].items():
                     ans[jobs[j][i]] = v; store.put(keys[jobs[j][i]], v)
-                if on_part and ans: on_part(op.export(f, ans, scored_by))
+                got += 1; rest = [x for x in jobs if not x.done()]
+                if on_part and ans and got >= 4 and rest and len(rest) + n == len(jobs): got = 0; on_part(op.export(f, ans, scored_by))   # 이미 온 답이 밀려 있으면 그것부터 읽는다
     if not ans and last: raise last
     return dict(op.export(f, ans, scored_by), usage=use)
 

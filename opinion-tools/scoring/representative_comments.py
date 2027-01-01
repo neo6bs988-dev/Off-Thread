@@ -95,7 +95,7 @@ def pick(raw, spec, count, est=None, store=None, partial=False):
 def run(topic, axes, count, ask, db_dir, scored_by='AI', max_read=600, cache=None, on_update=None, **more):
     """안건, 축, 화면에 나온 댓글 수만으로 끝까지. 고를 댓글이 모자라면 더 읽는다. more에는 post, issue, search, correction, options를 넣을 수 있다.
     cache는 답을 적어 둘 파일. 안건과 축이 같으면 게시물이 달라도 다시 채점하지 않는다.
-    on_update는 중간 결과를 받는 함수. 개수를 다 채울 만큼 읽었거나 답이 네 묶음 더 올 때마다 부르고, 그 결과의 selection.partial은 true다."""
+    on_update는 중간 결과를 받는 함수. 답이 네 묶음 넘게 더 올 때마다 부르고, 그 결과의 selection.partial은 true다."""
     store, t0 = cp.Store(cache), time.time(); spec = dict(version=op.VERSION, topic=topic, axes=axes, **more)
     c, total, asked_setup = spec.get('correction'), dict(reused=0, asked=0, calls=0, errors=0, prompt_chars=0, answer_chars=0), False
     if 'correction' not in spec or not (spec.get('issue') or spec.get('search')) or (c and 'same_polls' not in c and spec.get('issue') not in cp.LEARNED):
@@ -104,11 +104,9 @@ def run(topic, axes, count, ask, db_dir, scored_by='AI', max_read=600, cache=Non
         spec = setup(spec, r); store.put(k, r)           # 쓸 수 있는 답만 적어 둔다
     warm = None
     if spec.get('correction'): warm = threading.Thread(target=cp.learned, args=(tuple(cp.same_polls(spec)),), daemon=True)
-    per, seen, parts = spec.get('options', {}).get('per_community', max(50, math.ceil(count * .7))), -1, [0]
+    per, seen = spec.get('options', {}).get('per_community', max(50, math.ceil(count * .7))), -1
 
     def part(raw):
-        parts[0] += 1
-        if parts[0] % 4: return
         s = [cp.side(p, spec['correction']['axis']) for p in raw['points']] if spec.get('correction') else [1, -1]
         if 1 in s and -1 in s: on_update(finish(raw, True))
 

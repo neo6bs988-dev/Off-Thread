@@ -1,5 +1,5 @@
 """지어낸 댓글로 확인한다. 실행: python3 test_representative_comments.py"""
-import json, os, sqlite3, tempfile
+import json, os, sqlite3, tempfile, time
 import corrected_points as cp, opinion_points as op, representative_comments as rc
 A = [dict(id='stance', name='입장', low='반대', high='찬성'), dict(id='aggression', name='공격성', low='온건', high='공격적')]
 F = '커뮤니티_블루스카이'
@@ -83,7 +83,9 @@ def test_run():
         assert r['correction']['estimate']['polls_left_out'] == ['guns']
         assert sum(asked) > 50 and sum(asked) <= 200                                 # 모자라면 더 읽고, 읽은 글은 다시 묻지 않는다
         store, seen = os.path.join(d, '기록'), []
-        a = rc.run('얼룩말', A, 30, ask, d, cache=store, on_update=seen.append); assert a['points'] and a['usage']['asked'] == sum(asked) - sum(asked) // 2
+        turn = []
+        def slow(p): turn.append(1); time.sleep(.1 * len(turn)); return ask(p)
+        a = rc.run('얼룩말', A, 30, slow, d, cache=store, on_update=seen.append); assert a['points'] and a['usage']['asked'] == sum(asked) - sum(asked) // 2
         assert seen and all(x['selection']['partial'] and x['points'] for x in seen) and not a['selection']['partial']
         def no(p): raise AssertionError('다시 물었다')
         b = rc.run('얼룩말', A, 30, no, d, cache=store); assert a['points'] == b['points'] and a['correction'] == b['correction'] and b['usage']['calls'] == 0
