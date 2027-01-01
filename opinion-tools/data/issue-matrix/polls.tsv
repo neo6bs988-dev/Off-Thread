@@ -87,6 +87,7 @@ decriminalize_hard	party	I	54		Cato-YouGov	2019-03-07~13	https://www.cato.org/bl
 decriminalize_hard	party	R	40	59	Cato-YouGov	2019-03-07~13	https://www.cato.org/blog/poll-55-americans-favor-decriminalizing-drugs	마약 범죄를 중범죄에서 민사 위반으로
 defund_police	all	all	26	51	YouGov	2020-06-21~23	https://yougov.com/en-us/articles/30569-more-americans-support-reallocating-police-funds	경찰 예산 줄이기(defund)
 dept_education	all	all	25	55	New America	2025-02-21~25	https://newamerica.org/education-policy/edcentral/trumps-proposal-to-dismantle-ed-unpopular-among-americans	연방 교육부 없애기
+doge	all	all	40	58	Fox News	2025-03	https://www.govexec.com/workforce/2025/04/survey-saysmost-americans-dont-doge/404957/?oref=ge-next-story	일론 머스크가 DOGE에서 하는 일을 지지하나
 dp_fair	all	all	47	50	Gallup	2023-10-02~23	https://news.gallup.com/poll/513806/new-low-say-death-penalty-fairly-applied.aspx	사형은 공정하게 집행되나
 dp_fair	party	D	28		Gallup	2023-10-02~23	https://news.gallup.com/poll/513806/new-low-say-death-penalty-fairly-applied.aspx	사형은 공정하게 집행되나
 dp_fair	party	I	46		Gallup	2023-10-02~23	https://news.gallup.com/poll/513806/new-low-say-death-penalty-fairly-applied.aspx	사형은 공정하게 집행되나
@@ -99,6 +100,10 @@ drug_prices	all	all	85		KFF	2024-08-26~09-04	https://kff.org/health-costs/public
 drug_prices	party	D	90		KFF	2024-08-26~09-04	https://kff.org/health-costs/public-opinion-on-prescription-drugs-and-their-prices/	연방 정부가 메디케어 약값 협상
 drug_prices	party	I	87		KFF	2024-08-26~09-04	https://kff.org/health-costs/public-opinion-on-prescription-drugs-and-their-prices/	연방 정부가 메디케어 약값 협상
 drug_prices	party	R	79		KFF	2024-08-26~09-04	https://kff.org/health-costs/public-opinion-on-prescription-drugs-and-their-prices/	연방 정부가 메디케어 약값 협상
+election_2020	all	all	62	36	WaPo-UMD	2023-12	https://www.theepochtimes.com/us/more-than-a-third-of-us-adults-say-bidens-election-was-illegitimate-poll-5557629	바이든이 정당하게 당선됐나
+election_2020	party	D	91		WaPo-UMD	2023-12	https://www.theepochtimes.com/us/more-than-a-third-of-us-adults-say-bidens-election-was-illegitimate-poll-5557629	바이든이 정당하게 당선됐나
+election_2020	party	I	66		WaPo-UMD	2023-12	https://www.theepochtimes.com/us/more-than-a-third-of-us-adults-say-bidens-election-was-illegitimate-poll-5557629	바이든이 정당하게 당선됐나
+election_2020	party	R	31		WaPo-UMD	2023-12	https://www.theepochtimes.com/us/more-than-a-third-of-us-adults-say-bidens-election-was-illegitimate-poll-5557629	바이든이 정당하게 당선됐나
 electoral_college	age	18-49	66		Pew	2024-08-26~09-02	https://www.pewresearch.org/short-reads/2024/09/25/majority-of-americans-continue-to-favor-moving-away-from-electoral-college/	전국 득표로 대통령 뽑기
 electoral_college	age	50+	59		Pew	2024-08-26~09-02	https://www.pewresearch.org/short-reads/2024/09/25/majority-of-americans-continue-to-favor-moving-away-from-electoral-college/	전국 득표로 대통령 뽑기
 electoral_college	all	all	63	35	Pew	2024-08-26~09-02	https://www.pewresearch.org/short-reads/2024/09/25/majority-of-americans-continue-to-favor-moving-away-from-electoral-college/	전국 득표로 대통령 뽑기
@@ -110,6 +115,8 @@ epstein	party	I	83		YouGov	2025-11-15~17	https://yougov.com/en-us/articles/53427
 epstein	party	R	67		YouGov	2025-11-15~17	https://yougov.com/en-us/articles/53427-bipartisan-majorities-want-government-to-release-jeffrey-epstein-records-november-15-17-2025-economist-yougov-poll	엡스타인 문서 모두 공개
 estate_tax	all	all	47	31.8	FAU	2017-07 발표	https://business.fau.edu/images/business/economics/departments-economics-pages/business-economics-polling-initiative/bepi-polls/files/2017-07-07%20Trump%20Tax%20Plan%20-%20Toplines.pdf	유산세 없애기
 filibuster	all	all	39	44	Rasmussen	2025-08-19~21	https://www.rasmussenreports.com/public_content/politics/trump_administration_second_term/39_support_eliminating_senate_s_filibuster_rule	상원 필리버스터 없애기(투표할 것 같은 유권자)
+four_day	all	all	57		Data for Progress	2024-03-15~17	https://takano.house.gov/newsroom/press-releases/new-poll-rep-takanos-32-hour-workweek-bill-popular-with-likely-voters	주 32시간 근무 법안(투표할 것 같은 유권자, 전체 반대 값은 기사에 없음)
+four_day	party	I	58	31	Data for Progress	2024-03-15~17	https://takano.house.gov/newsroom/press-releases/new-poll-rep-takanos-32-hour-workweek-bill-popular-with-likely-voters	주 32시간 근무 법안(투표할 것 같은 유권자, 전체 반대 값은 기사에 없음)
 free_college	age	18-29	73		Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
 free_college	age	65+	51		Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
 free_college	all	all	63	36	Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
@@ -150,9 +157,10 @@ ice_masks	party	D	87		YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/
 ice_masks	party	I	68		YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 요원이 얼굴을 가리는 마스크를 못 쓰게
 ice_masks	party	R	20	65	YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 요원이 얼굴을 가리는 마스크를 못 쓰게
 impeach	all	all	48	41	YouGov	2026-11-04	https://yougov.com/en-us/daily-results/20261104-4d626-3	의원들이 탄핵·파면을 요구하는 것을 지지하나
-insurer_denial	party	D	84		KFF	2025-07-25 발표	https://www.ajmc.com/view/kff-survey-most-consumers-find-prior-authorization-is-a-major-problem	보험사의 지연과 거절은 큰 문제다(전체 값은 기사에 없음)
-insurer_denial	party	I	79		KFF	2025-07-25 발표	https://www.ajmc.com/view/kff-survey-most-consumers-find-prior-authorization-is-a-major-problem	보험사의 지연과 거절은 큰 문제다(전체 값은 기사에 없음)
-insurer_denial	party	R	57		KFF	2025-07-25 발표	https://www.ajmc.com/view/kff-survey-most-consumers-find-prior-authorization-is-a-major-problem	보험사의 지연과 거절은 큰 문제다(전체 값은 기사에 없음)
+insurer_denial	all	all	73	27	KFF	2025-07-08~14	https://www.kff.org/patient-consumer-protections/kff-health-tracking-poll-public-finds-prior-authorization-process-difficult-to-manage/	보험사의 지연과 거절은 큰 문제다(반대: 작은 문제 21 + 문제 아님 6)
+insurer_denial	party	D	84		KFF	2025-07-08~14	https://www.kff.org/patient-consumer-protections/kff-health-tracking-poll-public-finds-prior-authorization-process-difficult-to-manage/	보험사의 지연과 거절은 큰 문제다(반대: 작은 문제 21 + 문제 아님 6)
+insurer_denial	party	I	79		KFF	2025-07-08~14	https://www.kff.org/patient-consumer-protections/kff-health-tracking-poll-public-finds-prior-authorization-process-difficult-to-manage/	보험사의 지연과 거절은 큰 문제다(반대: 작은 문제 21 + 문제 아님 6)
+insurer_denial	party	R	57		KFF	2025-07-08~14	https://www.kff.org/patient-consumer-protections/kff-health-tracking-poll-public-finds-prior-authorization-process-difficult-to-manage/	보험사의 지연과 거절은 큰 문제다(반대: 작은 문제 21 + 문제 아님 6)
 iran_strike	age	18-29	36	64	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
 iran_strike	all	all	44	56	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
 iran_strike	party	D	14	86	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
