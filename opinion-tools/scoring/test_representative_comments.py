@@ -55,9 +55,9 @@ def test_own_poll_is_left_out():
     cells, c = dict(b=(20, 28), h=(13, 21), t=(0, 0), n=(5, 30)), dict(axis='stance', progressive='high')
     by_issue, by_search = dict(axes=A, issue='guns', correction=c), dict(axes=A, search=[['gun']], correction=dict(c, same_polls=['guns']))
     one = cp.estimate(cells, by_issue); assert one == cp.estimate(cells, by_search)
-    keep = e.POLL['guns'], e.PARTY['guns']; e.POLL['guns'], e.PARTY['guns'] = .05, keep[1] - 4
+    keep = e.POLL['guns'], e.PARTY['guns']; cp.learned.cache_clear(); e.POLL['guns'], e.PARTY['guns'] = .05, keep[1] - 4
     try: assert cp.estimate(cells, by_search) == one and cp.estimate(cells, dict(by_search, correction=dict(c, same_polls=[]))) != one
-    finally: e.POLL['guns'], e.PARTY['guns'] = keep
+    finally: e.POLL['guns'], e.PARTY['guns'] = keep; cp.learned.cache_clear()
     try: cp.estimate(cells, dict(axes=A, search=[['gun']], correction=c))
     except ValueError: return
     assert False
@@ -82,6 +82,21 @@ def test_run():
         assert len(r['points']) == 30 and all(p['source']['file'] == F and p['text'] for p in r['points'])
         assert r['correction']['estimate']['polls_left_out'] == ['guns']
         assert sum(asked) > 50 and sum(asked) <= 200                                 # 모자라면 더 읽고, 읽은 글은 다시 묻지 않는다
+        store, seen = os.path.join(d, '기록'), []
+        a = rc.run('얼룩말', A, 30, ask, d, cache=store, on_update=seen.append); assert a['points'] and a['usage']['asked'] == sum(asked) - sum(asked) // 2
+        assert seen and all(x['selection']['partial'] and x['points'] for x in seen) and not a['selection']['partial']
+        def no(p): raise AssertionError('다시 물었다')
+        b = rc.run('얼룩말', A, 30, no, d, cache=store); assert a['points'] == b['points'] and a['correction'] == b['correction'] and b['usage']['calls'] == 0
+        short = rc.run('얼룩말', A, 12, no, d, cache=store); assert len(short['points']) == 12            # 댓글 수만 바뀌어도 다시 묻지 않는다
+        assert b'made up words' not in open(store, 'rb').read()
+        try: rc.run('얼룩말', A, 30, no, d, cache=store, scored_by='다른 AI')
+        except AssertionError: pass
+        else: assert False
+        bad = []
+        def flaky(p):
+            if 'progressive' not in p and not bad: bad.append(1); raise OSError('끊김')
+            return ask(p)
+        x = rc.run('얼룩말', A, 30, flaky, d); assert x['usage']['errors'] == 1 and x['points'] == a['points']
 
 
 for k, f in list(globals().items()):

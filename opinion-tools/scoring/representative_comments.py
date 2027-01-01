@@ -5,9 +5,12 @@
 손으로:    setup 입력.json > 프롬프트 -> 답을 입력.json에 옮김 -> corrected_points.py find ... -> pick 보정전.json 입력.json 결과.json --count 80
 형식과 한계는 REPRESENTATIVE.md 참고.
 """
-import argparse, copy, json, math
+import argparse, copy, glob, hashlib, json, math, os, threading, time
 import numpy as np
 import corrected_points as cp, opinion_points as op
+
+CODE = hashlib.sha256(b''.join(open(p, 'rb').read() for d in ('composition', 'shift-stretch', 'evidence', 'new-issues', 'random-12-issues')
+                                   for p in sorted(glob.glob(os.path.join(cp.CAL, '..', d, '*.py')) + glob.glob(os.path.join(cp.CAL, '..', d, '*.json'))))).hexdigest()   # 식이나 배운 자료가 바뀌면 추정을 새로 한다
 
 
 def setup_prompt(spec):
@@ -84,17 +87,46 @@ def pick(raw, spec, count, est=None):
     return out
 
 
-def run(topic, axes, count, ask, db_dir, scored_by='AI', max_read=600, **more):
-    """안건, 축, 화면에 나온 댓글 수만으로 끝까지. 고를 댓글이 모자라면 더 읽는다. more에는 post, issue, search, correction, options를 넣을 수 있다."""
-    spec = dict(version=op.VERSION, topic=topic, axes=axes, **more); done, seen = {}, -1
-    c = spec.get('correction')
+def run(topic, axes, count, ask, db_dir, scored_by='AI', max_read=600, cache=None, on_update=None, **more):
+    """안건, 축, 화면에 나온 댓글 수만으로 끝까지. 고를 댓글이 모자라면 더 읽는다. more에는 post, issue, search, correction, options를 넣을 수 있다.
+    cache는 답을 적어 둘 파일. 안건과 축이 같으면 게시물이 달라도 다시 채점하지 않는다.
+    on_update는 중간 결과를 받는 함수. 개수를 다 채울 만큼 읽었거나 답이 네 묶음 더 올 때마다 부르고, 그 결과의 selection.partial은 true다."""
+    store, t0 = cp.Store(cache), time.time(); spec = dict(version=op.VERSION, topic=topic, axes=axes, **more)
+    c, total, asked_setup = spec.get('correction'), dict(reused=0, asked=0, calls=0, errors=0, prompt_chars=0, answer_chars=0), False
     if 'correction' not in spec or not (spec.get('issue') or spec.get('search')) or (c and 'same_polls' not in c and spec.get('issue') not in cp.LEARNED):
-        r = ask(setup_prompt(spec)); spec = setup(spec, r[0] if isinstance(r, tuple) else r)
-    per = spec.get('options', {}).get('per_community', max(50, math.ceil(count * .7)))
+        p = setup_prompt(spec); k = store.key('setup', scored_by, p); r = store.get(k)
+        if r is None: r = ask(p); r = r[0] if isinstance(r, tuple) else r; asked_setup = True
+        spec = setup(spec, r); store.put(k, r)           # 쓸 수 있는 답만 적어 둔다
+    warm = None
+    if spec.get('correction'): warm = threading.Thread(target=cp.learned, args=(tuple(cp.same_polls(spec)),), daemon=True)
+    per, seen, parts = spec.get('options', {}).get('per_community', max(50, math.ceil(count * .7))), -1, [0]
+
+    def part(raw):
+        parts[0] += 1
+        if parts[0] % 4: return
+        s = [cp.side(p, spec['correction']['axis']) for p in raw['points']] if spec.get('correction') else [1, -1]
+        if 1 in s and -1 in s: on_update(finish(raw, True))
+
+    def finish(raw, partial):
+        cells = cp.counts(raw['points'], spec['correction']['axis']) if spec.get('correction') else None
+        k = store.key('estimate', CODE, cells, spec.get('correction'), spec.get('issue')); est = store.get(k) if cells else None
+        if cells and est is None:
+            est = cp.estimate(cells, spec)
+            if not partial: store.put(k, est)
+        out = pick(raw, spec, count, est); out['selection']['partial'] = partial
+        return out
+
     while True:
-        spec['options'] = dict(spec.get('options', {}), per_community=per); out = pick(cp.score(spec, ask, db_dir, scored_by, done=done), spec, count)
-        if not out['selection']['short'] or len(done) == seen or len(done) >= max_read: return out
-        seen = len(done); per = math.ceil(per * 1.6)
+        spec['options'] = dict(spec.get('options', {}), per_community=per)
+        if warm and not warm.ident and on_update: warm.start()                     # 채점을 기다리는 동안 식을 미리 계산해 둔다
+        raw = cp.score(spec, ask, db_dir, scored_by, store=store, on_part=part if on_update else None); use = raw.pop('usage'); read = raw['counts']['judged']
+        if seen >= 0: use['reused'] = 0                 # 두 번째부터는 방금 채점한 글이 섞여서 세지 않는다
+        for k in total: total[k] += use[k]
+        out = finish(raw, False)
+        if not out['selection']['short'] or read == seen or read >= max_read: break
+        seen = read; per = math.ceil(per * 1.6)
+    out['usage'] = dict(total, setup_asked=asked_setup, seconds=round(time.time() - t0, 2))
+    return out
 
 
 if __name__ == '__main__':
@@ -102,6 +134,7 @@ if __name__ == '__main__':
     a = sub.add_parser('setup'); a.add_argument('spec')
     a = sub.add_parser('pick'); a.add_argument('points'); a.add_argument('spec'); a.add_argument('out'); q = [a]
     a = sub.add_parser('run'); a.add_argument('spec'); a.add_argument('out'); a.add_argument('--db', required=True); q.append(a)
+    a.add_argument('--cache', help='채점 결과를 적어 둘 파일')
     a.add_argument('--ask', default=op.ASK); a.add_argument('--by', default='claude -p (sonnet)')
     for a in q:
         g = a.add_mutually_exclusive_group(required=True); g.add_argument('--count', type=int, help='화면에 나온 댓글 수'); g.add_argument('--comments', help='댓글 점 파일. 그 안의 점 수만큼 고른다')
@@ -109,5 +142,5 @@ if __name__ == '__main__':
     if o.cmd == 'setup': print(setup_prompt(s)); raise SystemExit
     n = o.count or len(op._load(o.comments)['points'])
     if o.cmd == 'pick': r = pick(op._load(o.points), s, n)
-    else: r = run(s.pop('topic'), s.pop('axes'), n, op.command_ask(o.ask), o.db, o.by, **{x: v for x, v in s.items() if x != 'version'})
-    op._save(o.out, r); print(json.dumps(dict(correction=r.get('correction'), selection=r['selection']), ensure_ascii=False))
+    else: r = run(s.pop('topic'), s.pop('axes'), n, op.command_ask(o.ask), o.db, o.by, cache=o.cache, **{x: v for x, v in s.items() if x != 'version'})
+    op._save(o.out, r); print(json.dumps(dict(correction=r.get('correction'), selection=r['selection'], usage=r.get('usage')), ensure_ascii=False))

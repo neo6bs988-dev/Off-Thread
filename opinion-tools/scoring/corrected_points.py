@@ -4,8 +4,8 @@
 코드에서: run(spec, ask, db_dir)
 형식과 한계는 CORRECTED.md 참고.
 """
-import argparse, copy, html, json, os, random, re, sqlite3, sys
-from concurrent.futures import ThreadPoolExecutor
+import argparse, copy, functools, hashlib, html, json, os, random, re, sqlite3, sys
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import opinion_points as op
 
 COMMUNITY = {'블루스카이': 'b', '해커뉴스_사회이슈': 'h', '트루스소셜': 't', '노스트르': 'n'}    # 보정식이 특성을 배운 네 곳만 쓴다
@@ -89,18 +89,23 @@ def counts(points, axis):
     return out
 
 
-def estimate(cells, spec):
-    """진보·보수 비율 식으로 축의 high 쪽 비율을 추정한다. 같은 안건의 여론조사는 배우는 데서 뺀다."""
+@functools.lru_cache(maxsize=32)
+def learned(out):
+    """out의 안건을 빼고 여론조사로 배운 것. 글의 수와 상관없어서 한 번만 계산하면 된다."""
     sys.path.insert(0, CAL)
     import numpy as np, evaluate as e
-    out = same_polls(spec)
-    m, sign = e.m, dict(high=1, low=-1, none=0)[spec['correction']['progressive']]
-    tr = [k for k in e.K if k not in out]; rng = np.random.default_rng(0)
+    m, tr, rng = e.m, [k for k in e.K if k not in out], np.random.default_rng(0)
     pr = m.prior([e.PARTY[k][0] * e.SIGN[k] for k in tr if k in e.PARTY and e.SIGN[k]])
     lc = {k: e.PARTY[k] if k in e.PARTY else m.draws(pr, e.SIGN[k], e.POLL[k], rng) for k in tr}
-    lp = m.log_prior(pr, sign); without = m.predict(lp)
-    for j, c in enumerate(e.COM):
-        if cells[c][1]: lp = lp + m.evidence(m.learn([(m.table(*e.CELL[k][j]), lc[k]) for k in tr], e.BETA[j]), m.table(*cells[c]))
+    return m, pr, {c: m.learn([(m.table(*e.CELL[k][j]), lc[k]) for k in tr], e.BETA[j]) for j, c in enumerate(e.COM)}
+
+
+def estimate(cells, spec):
+    """진보·보수 비율 식으로 축의 high 쪽 비율을 추정한다. 같은 안건의 여론조사는 배우는 데서 뺀다."""
+    out = same_polls(spec); m, pr, post = learned(tuple(out))
+    lp = m.log_prior(pr, dict(high=1, low=-1, none=0)[spec['correction']['progressive']]); without = m.predict(lp)
+    for c in post:
+        if cells[c][1]: lp = lp + m.evidence(post[c], m.table(*cells[c]))
     r = m.predict(lp)
     return dict(share=round(float(r[0]), 3), low=round(float(r[1]), 3), high=round(float(r[2]), 3), without_posts=round(float(without[0]), 3), polls_left_out=out)
 
@@ -134,19 +139,47 @@ def correct(data, spec, est=None):
     return out
 
 
-def score(spec, ask, db_dir, scored_by='AI', tries=2, workers=6, done=None):
-    """찾기와 채점. 보정 전 점을 돌려준다. 답이 빠진 글만 다시 묻는다. done은 {글 id: 답}이고, 여기 있는 글은 묻지 않고 새 답을 더한다."""
-    f = find(spec, db_dir); done = {} if done is None else done; ans = {i: done[x['id']] for i, x in enumerate(f['items']) if x['id'] in done}
-    for _ in range(tries):
-        left = [i for i in range(len(f['items'])) if i not in ans]
-        if not left: break
-        jobs = list(op.score_prompts(f['spec'], [f['items'][i] for i in left]))
-        with ThreadPoolExecutor(workers) as ex: got = list(ex.map(lambda p: ask(p[1]), jobs))
-        for (k, _), r in zip(jobs, got):
-            ids = left[k:k + op.STEP]
-            for i, v in op.read_answer(r[0] if isinstance(r, tuple) else r, len(ids), spec['axes'])[0].items(): ans[ids[i]] = v
-    done.update({f['items'][i]['id']: v for i, v in ans.items()})
-    return op.export(f, ans, scored_by)
+class Store:
+    """AI의 답을 파일 하나에 적어 두고 다시 쓴다. 글은 알아볼 수 없는 열쇠(해시)로만 적고 원문은 넣지 않는다."""
+    def __init__(self, path=None):
+        self.db = sqlite3.connect(path or ':memory:', timeout=30); self.db.execute('create table if not exists kept(key text primary key, value text)')
+
+    def key(self, *what): return hashlib.sha256(json.dumps(what, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+    def get(self, key):
+        r = self.db.execute('select value from kept where key = ?', (key,)).fetchone(); return json.loads(r[0]) if r else None
+
+    def put(self, key, value):
+        with self.db: self.db.execute('insert or replace into kept values(?, ?)', (key, json.dumps(value, ensure_ascii=False)))
+        return value
+
+
+def score(spec, ask, db_dir, scored_by='AI', tries=2, workers=20, step=10, store=None, on_part=None):
+    """찾기와 채점. 보정 전 점을 돌려준다. 답이 빠진 글과 저장된 답이 없는 글만 묻는다.
+    작은 묶음을 한꺼번에 보내 기다리는 시간을 줄인다. on_part는 답이 올 때마다 그때까지의 점을 받는 함수."""
+    store = store or Store(); f, ans = find(spec, db_dir), {}; items, read = f['items'], spec.get('options', {}).get('read_chars', op.READ)
+    head = next(op.score_prompts(f['spec'], [dict(text='')], step, True))[1]      # AI, 지시문, 글이 하나라도 다르면 새로 묻는다
+    keys = [store.key('score', scored_by, head, x.get('context'), op._view(x, read)) for x in items]
+    for i, k in enumerate(keys):
+        r = store.get(k)
+        if r: ans[i] = tuple(r)
+    use = dict(reused=len(ans), asked=0, calls=0, errors=0, prompt_chars=0, answer_chars=0); last = None
+    with ThreadPoolExecutor(workers) as ex:
+        for _ in range(tries):
+            left = [i for i in range(len(items)) if i not in ans]
+            if not left: break
+            jobs = {}
+            for k, p in op.score_prompts(f['spec'], [items[i] for i in left], step, True):
+                jobs[ex.submit(ask, p)] = left[k:k + step]; use['calls'] += 1; use['prompt_chars'] += len(p); use['asked'] += len(left[k:k + step])
+            for j in as_completed(jobs):
+                try: r = j.result()
+                except Exception as e: use['errors'] += 1; last = e; continue                 # 한 묶음이 실패해도 나머지는 살린다
+                r = r[0] if isinstance(r, tuple) else r; use['answer_chars'] += len(r)
+                for i, v in op.read_answer(r, len(jobs[j]), spec['axes'])[0].items():
+                    ans[jobs[j][i]] = v; store.put(keys[jobs[j][i]], v)
+                if on_part and ans: on_part(op.export(f, ans, scored_by))
+    if not ans and last: raise last
+    return dict(op.export(f, ans, scored_by), usage=use)
 
 
 def run(spec, ask, db_dir, scored_by='AI', tries=2):
