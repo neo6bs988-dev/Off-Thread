@@ -10,6 +10,7 @@ const {analyze,transitions} = require('../../core/analysis/sensitivity');
 const {compare}=require('../../core/analysis/dependence');
 const {review} = require('../../core/analysis/review');
 
+const {compareReferences}=require('../../core/analysis/references');
 const cases = new Map(require('./cases').map(item=>[item.id,prepare(item)]));
 function prepare({id,text,prompt,rows,reverseOrder}) {
   const s = schema.createSession({videoId:'demo',reportedCommentCount:rows.length});
@@ -54,7 +55,12 @@ function analysis({binding,stance},target,fixture) {
   }));
   if (!priority || (radius.gain>=0 && single!==radius.singleMin) || original!==radius.original || frozen!==radius.frozen)
     throw new Error('Inconsistent lab analysis');
-  fixture.cache={binding,value:{example:example(),changes,radius,single,review:priority,scenarios,stress,topicCount:topic.length}};
+  const context={target,binding};
+  const panels=[[90,5,3,2],[40,35,20,5]].map((counts,i)=>({
+    ...context,schema:'synthetic-root-all-v1',source:i?'forum-B':'forum-A',n:100,counts
+  }));
+  const references=compareReferences(context,y,order,3,panels);
+  fixture.cache={binding,value:{references,example:example(),changes,radius,single,review:priority,scenarios,stress,topicCount:topic.length}};
   return structuredClone(fixture.cache.value);
 }
 
