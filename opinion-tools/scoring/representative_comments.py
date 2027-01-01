@@ -62,7 +62,7 @@ def match(pool, n, ids):
 
 def quota(raw, axis, share, count):
     """(high 쪽, low 쪽, 가운데) 댓글 수. 가운데는 보정할 수 없어 모은 비율대로 둔다. 모자라면 비율을 지키며 전체를 줄인다."""
-    s = [cp.side(p, axis) for p in raw['points']]; have = (s.count(1), s.count(-1), s.count(0)); z = have[2] / len(s)
+    s = [cp.side(p, axis) for p in raw['points']]; have = (s.count(1), s.count(-1), s.count(0)); z = raw['base']['neutral'] if 'base' in raw else have[2] / max(1, len(s))
     for n in range(count, 0, -1):
         c = int(n * z + .5); a = int((n - c) * share + .5); need = (a, n - c - a, c)
         if all(x <= y for x, y in zip(need, have)): return need
@@ -71,18 +71,19 @@ def quota(raw, axis, share, count):
 
 def pick(raw, spec, count, est=None, store=None, partial=False):
     """채점한 댓글에서 count개를 고른다. 찬반 비율은 보정한 여론, 나머지 축은 모은 댓글의 분포 그대로를 따른다.
-    실제 댓글이 모자라면 복사하지 않고 적게 돌려주며 selection.short에 적는다."""
-    ids, c = [a['id'] for a in raw['axes']], spec.get('correction'); out = {x: copy.deepcopy(v) for x, v in raw.items() if x not in ('points', 'usage')}
+    실제 댓글이 모자라면 복사하지 않고 적게 돌려주며 selection.short에 적는다.
+    raw에 base가 있으면(미리 만든 표본) 여론 추정에는 points가 아니라 base의 수를 쓴다."""
+    ids, c = [a['id'] for a in raw['axes']], spec.get('correction'); out = {x: copy.deepcopy(v) for x, v in raw.items() if x not in ('points', 'usage', 'base')}
     if c:
-        ax = c['axis']; cells = cp.counts(raw['points'], ax)
+        ax = c['axis']; cells = raw['base']['cells'] if 'base' in raw else cp.counts(raw['points'], ax)
         k = store and store.key('estimate', CODE, cells, c, spec.get('issue')); est = est or (store and store.get(k))
         if not est:
             est = cp.estimate(cells, spec)
             if store and not partial: store.put(k, est)
         need = quota(raw, ax, est['share'], count)
         pts = [p for s, n in zip((1, -1, 0), need) if n for p in match([q for q in raw['points'] if cp.side(q, ax) == s], n, ids)]
-        v = [cp.side(p, ax) for p in raw['points']]
-        out['correction'] = dict(axis=ax, corrected_axes=[ax], uncorrected_axes=[x for x in ids if x != ax], estimate=est, before=round(v.count(1) / max(1, v.count(1) + v.count(-1)), 3),
+        yes, all_ = (sum(c[i] for c in cells.values()) for i in (0, 1))
+        out['correction'] = dict(axis=ax, corrected_axes=[ax], uncorrected_axes=[x for x in ids if x != ax], estimate=est, before=round(yes / max(1, all_), 3),
                                  after=round(need[0] / max(1, need[0] + need[1]), 3), counts_before=cells, counts_after=cp.counts(pts, ax))
         out['note'] = '찬반 비율만 추정한 미국 여론에 맞췄어요. 다른 축은 모은 커뮤니티 댓글의 점수 그대로예요.'
     else:
