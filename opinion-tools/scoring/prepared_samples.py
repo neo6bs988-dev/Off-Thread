@@ -12,15 +12,18 @@ import corrected_points as cp, opinion_points as op, representative_comments as 
 def prepare(raw, spec, extra=(), stats=None):
     """채점한 점을 표본으로 바꾼다. 여론 추정은 raw(중립 검색어로 모은 것)의 수로만 하고 미리 계산해 둔다.
     extra는 한쪽 의견이 모자라 찬반 표현으로 더 찾은 점이라, 고를 때만 쓰고 비율 계산에는 넣지 않는다.
-    stats는 통계용 글까지 모두 센 {커뮤니티: [찬성 수, 찬반이 드러난 수]}. 주면 raw 대신 이 수로 추정한다(통계용 글은 표본에 들어가지 않는다). hide가 있는 점은 세기만 하고 내보내지 않는다."""
+    stats는 통계용 글까지 모두 센 {커뮤니티: [찬성 수, 찬반이 드러난 수]}. 주면 raw 대신 이 수로 추정한다(통계용 글은 표본에 들어가지 않는다). hide가 있는 점은 세기만 하고 내보내지 않는다.
+    on(주제에 대한 의견을 밝힌 글인가)은 그대로 남긴다. false인 점은 받지 않고, on이 없던 옛 점은 찬반 점수가 있을 때만 true로 적는다(찬반이 null이면 비워 둔다)."""
     ax, pts = cp.check(spec)['axis'], raw['points']; cells = cp.counts(pts, ax); seen, keep = set(), []
     if stats is not None:
         if set(stats) != set(cells) or any(not 0 <= y <= n or y < cells[c][0] or n - y < cells[c][1] - cells[c][0] for c, (y, n) in stats.items()):
             raise ValueError('stats는 raw의 글까지 포함한 커뮤니티별 [찬성 수, 찬반이 드러난 수]여야 해요')
         cells = {c: tuple(stats[c]) for c in cells}
+    if any(p.get('on') is False for p in [*pts, *extra]): raise ValueError('on이 false인 글은 빼고 넣어야 해요')
     for p in [*pts, *extra]:
         if p.get('hide') or p['id'] in seen: continue
-        seen.add(p['id']); keep.append({k: v for k, v in p.items() if k != 'hide'})
+        seen.add(p['id']); on = {'on': True} if p.get('on') or p['scores'].get(ax) is not None else {}
+        keep.append(dict({k: v for k, v in p.items() if k not in ('hide', 'on', 'scores')}, **on, scores=p['scores']))
     return dict(version=op.VERSION, issue=spec['issue'], topic=spec['topic'], axes=spec['axes'], correction=spec['correction'], scored_by=raw['scored_by'],
                 base=dict(cells=cells, neutral=sum(cp.side(p, ax) == 0 for p in pts) / len(pts)), estimate=cp.estimate(cells, spec), code=rc.CODE,
                 counts=dict(points=len(keep), by_group={g: sum(p['group'] == g for p in keep) for g in ('학생', '비학생', '미상')}), points=keep)

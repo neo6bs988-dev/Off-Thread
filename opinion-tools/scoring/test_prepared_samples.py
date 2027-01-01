@@ -33,12 +33,19 @@ def test_stats_only_change_the_ratio():
         except ValueError: pass
 
 
+def test_on_is_kept():
+    s = ps.prepare(dict(RAW, points=[*RAW['points'], pt(400, None), pt(401, None, on=True)]), SPEC, EXTRA); on = {p['id']: p.get('on') for p in s['points']}
+    assert on.pop('400') is None and set(on.values()) == {True}                     # 찬반을 모르고 on도 없던 점만 비워 둔다
+    try: ps.prepare(dict(RAW, points=[*RAW['points'], pt(402, 1, on=False)]), SPEC); assert False
+    except ValueError: pass
+
+
 def test_serve_without_ai():
     d, s = folder(); S = ps.Samples(d)
     for n in (5, 20, 40):
         r = S.serve('총기 규제', A, n, no_ai); v = [cp.side(p, 'stance') for p in r['points']]; z = v.count(0)
         assert len(v) == n and abs(z / n - 4 / 38) <= .5 / n + 1e-9 and abs(v.count(1) - s['estimate']['share'] * (n - z)) <= .5
-        assert set(r['points'][0]['scores']) == {'stance', 'aggression'} and r['correction']['corrected_axes'] == ['stance'] and r['usage']['calls'] == 0
+        assert all(p['on'] is True for p in r['points']) and set(r['points'][0]['scores']) == {'stance', 'aggression'} and r['correction']['corrected_axes'] == ['stance'] and r['usage']['calls'] == 0
     r = S.serve('총기 규제', A, 500, no_ai); assert r['selection']['short'] and r['selection']['selected'] == r['selection']['most'] == ps.room(s)
     r = S.serve('아무 말', [A[1]], 20, no_ai, issue='guns'); assert set(r['points'][0]['scores']) == {'aggression'} and r['correction']['corrected_axes'] == []
     plus = sum(p['scores']['aggression'] == -1 for p in r['points']); assert plus == r['correction']['counts_after']['b'][0]              # 찬반 축을 안 보여 줘도 비율은 맞춘다

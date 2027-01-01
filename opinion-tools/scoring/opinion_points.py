@@ -139,7 +139,7 @@ def export(found, answers, scored_by):
     """answers: {후보 순서: (on, 점수)}. 답이 없는 글은 null로 채우지 않고 빼고, 몇 개인지 적는다."""
     spec, pts = found['spec'], []
     for i, it in enumerate(found['items']):
-        if i in answers and answers[i][0]: pts.append(dict({k: v for k, v in it.items() if k[0] != '_'}, scores=answers[i][1]))
+        if i in answers and answers[i][0]: pts.append(dict({k: v for k, v in it.items() if k[0] != '_'}, on=True, scores=answers[i][1]))
     return dict(version=VERSION, topic=spec['topic'], axes=spec['axes'], scored_by=scored_by,
                 counts=dict(matched=found['matched'], judged=len(answers), failed=len(found['items']) - len(answers), points=len(pts),
                             off_topic=len(answers) - len(pts), by_group={g: sum(p['group'] == g for p in pts) for g in ('학생', '비학생', '미상')},
