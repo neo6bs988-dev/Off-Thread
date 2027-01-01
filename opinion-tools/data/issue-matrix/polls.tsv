@@ -67,6 +67,10 @@ court_expand	all	all	50	50	Marquette	2026-05-20~26	https://law.marquette.edu/ass
 court_expand	party	D	62	38	Marquette	2026-05-20~26	https://law.marquette.edu/assets/community/poll/MLSPSC32/MLSPSC32PressRelease_CourtIssues.pdf	연방 대법관 수 늘리기
 court_expand	party	R	39	61	Marquette	2026-05-20~26	https://law.marquette.edu/assets/community/poll/MLSPSC32/MLSPSC32PressRelease_CourtIssues.pdf	연방 대법관 수 늘리기
 covid_mandate	all	all	65		Harvard	2024-03-21~04-02	https://hsph.harvard.edu/news/poll-majority-of-americans-say-key-covid-19-policies-were-a-good-idea-but-views-of-individual-policies-vary/	의료인 백신 의무화는 좋은 생각이었나
+crypto	all	all	58	15	Change Research	2025-06-02 발표	https://cryptonews.com/news/public-pressure-mounts-most-voters-want-stricter-crypto-laws-new-poll-finds/	암호화폐를 규제할 새 법이 필요하다(반대: 지금 규제로 충분하다, 물음이 조금 다름)
+crypto	party	D	71		Change Research	2025-06-02 발표	https://cryptonews.com/news/public-pressure-mounts-most-voters-want-stricter-crypto-laws-new-poll-finds/	암호화폐를 규제할 새 법이 필요하다(반대: 지금 규제로 충분하다, 물음이 조금 다름)
+crypto	party	I	56		Change Research	2025-06-02 발표	https://cryptonews.com/news/public-pressure-mounts-most-voters-want-stricter-crypto-laws-new-poll-finds/	암호화폐를 규제할 새 법이 필요하다(반대: 지금 규제로 충분하다, 물음이 조금 다름)
+crypto	party	R	51		Change Research	2025-06-02 발표	https://cryptonews.com/news/public-pressure-mounts-most-voters-want-stricter-crypto-laws-new-poll-finds/	암호화폐를 규제할 새 법이 필요하다(반대: 지금 규제로 충분하다, 물음이 조금 다름)
 data_centers	age	18-29	74	20	Quinnipiac	2026-03-19~23	https://poll.qu.edu/images/polling/us/us03302026_uaio53.pdf	우리 동네 AI 데이터센터에 반대(나이는 Z세대와 베이비붐 세대)
 data_centers	age	65+	59	28	Quinnipiac	2026-03-19~23	https://poll.qu.edu/images/polling/us/us03302026_uaio53.pdf	우리 동네 AI 데이터센터에 반대(나이는 Z세대와 베이비붐 세대)
 data_centers	all	all	65	24	Quinnipiac	2026-03-19~23	https://poll.qu.edu/images/polling/us/us03302026_uaio53.pdf	우리 동네 AI 데이터센터에 반대(나이는 Z세대와 베이비붐 세대)
@@ -146,6 +150,9 @@ ice_masks	party	D	87		YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/
 ice_masks	party	I	68		YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 요원이 얼굴을 가리는 마스크를 못 쓰게
 ice_masks	party	R	20	65	YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 요원이 얼굴을 가리는 마스크를 못 쓰게
 impeach	all	all	48	41	YouGov	2026-11-04	https://yougov.com/en-us/daily-results/20261104-4d626-3	의원들이 탄핵·파면을 요구하는 것을 지지하나
+insurer_denial	party	D	84		KFF	2025-07-25 발표	https://www.ajmc.com/view/kff-survey-most-consumers-find-prior-authorization-is-a-major-problem	보험사의 지연과 거절은 큰 문제다(전체 값은 기사에 없음)
+insurer_denial	party	I	79		KFF	2025-07-25 발표	https://www.ajmc.com/view/kff-survey-most-consumers-find-prior-authorization-is-a-major-problem	보험사의 지연과 거절은 큰 문제다(전체 값은 기사에 없음)
+insurer_denial	party	R	57		KFF	2025-07-25 발표	https://www.ajmc.com/view/kff-survey-most-consumers-find-prior-authorization-is-a-major-problem	보험사의 지연과 거절은 큰 문제다(전체 값은 기사에 없음)
 iran_strike	age	18-29	36	64	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
 iran_strike	all	all	44	56	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
 iran_strike	party	D	14	86	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
@@ -224,6 +231,20 @@ snap_work	party	R	80		Axios-Ipsos	2023-05-12~15	https://www.axios.com/2023/05/18
 social_moderation	all	all	60		Pew	2025-02-24~03-02	https://www.pewresearch.org/short-reads/2025/04/14/support-dips-for-us-government-tech-companies-restricting-false-or-violent-online-content/	IT 회사가 거짓 정보를 제한해야
 social_moderation	party	D	73		Pew	2025-02-24~03-02	https://www.pewresearch.org/short-reads/2025/04/14/support-dips-for-us-government-tech-companies-restricting-false-or-violent-online-content/	IT 회사가 거짓 정보를 제한해야
 social_moderation	party	R	47		Pew	2025-02-24~03-02	https://www.pewresearch.org/short-reads/2025/04/14/support-dips-for-us-government-tech-companies-restricting-false-or-violent-online-content/	IT 회사가 거짓 정보를 제한해야
+socialism	age	18-34	57	40	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	age	35-54	45	53	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	age	55+	34	63	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	all	all	43	53	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	educ	college	44	54	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	income	100k+	40	58	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	income	50-100k	48	48	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	income	<50k	47	50	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	party	D	65	32	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	party	I	45	50	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	party	R	14	85	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	race	white	39	59	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	sex	F	49	48	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
+socialism	sex	M	35	61	Gallup	2026-08-03~24	https://news.gallup.com/file/poll/714656/20260923EconomicConcepts.pdf	사회주의에 대한 인상이 좋은가
 standard_tests	all	all	85		Pew	2022-03-07~13	https://www.weforum.org/stories/education-and-skills/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/	입시에서 시험 점수가 주된 요소 39 + 작은 요소 46
 taiwan	all	all	26	63	Chicago Council	2026-10-30~11-01	https://globalaffairs.org/research/public-opinion-survey/americans-support-sending-arms-taiwan-not-troops	중국이 쳐들어가면 미군 보내기
 third_term	all	all	14		YouGov	2025-12-12~15	https://yougov.com/en-us/articles/53752-few-americans-want-donald-trump-to-attempt-to-serve-a-second-term	세 번째 임기에 도전해야 하나(반대 값은 기사에 없음)
