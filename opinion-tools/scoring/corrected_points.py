@@ -5,6 +5,7 @@
 형식과 한계는 CORRECTED.md 참고.
 """
 import argparse, copy, html, json, os, random, re, sqlite3, sys
+from concurrent.futures import ThreadPoolExecutor
 import opinion_points as op
 
 COMMUNITY = {'블루스카이': 'b', '해커뉴스_사회이슈': 'h', '트루스소셜': 't', '노스트르': 'n'}    # 보정식이 특성을 배운 네 곳만 쓴다
@@ -20,11 +21,13 @@ def check(spec):
 
 def find(spec, db_dir):
     """커뮤니티마다 같은 수만큼 무작위로 뽑는다. 봇, 링크만 옮긴 글, 되풀이된 글, 같은 문구를 돌려쓴 글, 찬반 표현으로 찾은 글은 뺀다."""
-    op.check_spec(dict(spec, search=spec.get('search') or [['-']])); check(spec)
-    o = dict(dict(per_community=50, seed=1), **spec.get('options', {})); items, matched, seen, runs = [], 0, set(), set()
+    op.check_spec(dict(spec, search=spec.get('search') or [['-']]))
+    if spec.get('correction'): check(spec)
+    o = dict(dict(per_community=50, seed=1, exclude=['트루스소셜']), **spec.get('options', {})); items, matched, seen, runs = [], 0, set(), set()
     if not spec.get('issue') and not spec.get('search'): raise ValueError('issue나 search가 필요해요')
     clean = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>|https?://\S+', ' ', t or ''))).strip()
     for name in COMMUNITY:
+        if name in o['exclude']: continue                # 트루스소셜은 약관이 자동 수집을 금지해서 기본으로 뺀다
         path = os.path.join(db_dir, '커뮤니티_%s.db' % name)
         if not os.path.exists(path): continue
         c = sqlite3.connect('file:%s?mode=ro&immutable=1' % path, uri=True)
@@ -110,15 +113,24 @@ def correct(data, spec, est=None):
     return out
 
 
-def run(spec, ask, db_dir, scored_by='AI', tries=2):
-    """찾기, 채점, 보정까지. (보정 전 점, 보정한 점)을 돌려준다."""
-    f, ans = find(spec, db_dir), {}
+def score(spec, ask, db_dir, scored_by='AI', tries=2, workers=6, done=None):
+    """찾기와 채점. 보정 전 점을 돌려준다. 답이 빠진 글만 다시 묻는다. done은 {글 id: 답}이고, 여기 있는 글은 묻지 않고 새 답을 더한다."""
+    f = find(spec, db_dir); done = {} if done is None else done; ans = {i: done[x['id']] for i, x in enumerate(f['items']) if x['id'] in done}
     for _ in range(tries):
         left = [i for i in range(len(f['items'])) if i not in ans]
-        for k, p in (op.score_prompts(f['spec'], [f['items'][i] for i in left]) if left else ()):
-            r = ask(p); ids = left[k:k + op.STEP]
+        if not left: break
+        jobs = list(op.score_prompts(f['spec'], [f['items'][i] for i in left]))
+        with ThreadPoolExecutor(workers) as ex: got = list(ex.map(lambda p: ask(p[1]), jobs))
+        for (k, _), r in zip(jobs, got):
+            ids = left[k:k + op.STEP]
             for i, v in op.read_answer(r[0] if isinstance(r, tuple) else r, len(ids), spec['axes'])[0].items(): ans[ids[i]] = v
-    raw = op.export(f, ans, scored_by)
+    done.update({f['items'][i]['id']: v for i, v in ans.items()})
+    return op.export(f, ans, scored_by)
+
+
+def run(spec, ask, db_dir, scored_by='AI', tries=2):
+    """찾기, 채점, 보정까지. (보정 전 점, 보정한 점)을 돌려준다."""
+    raw = score(spec, ask, db_dir, scored_by, tries)
     return raw, correct(raw, spec)
 
 
