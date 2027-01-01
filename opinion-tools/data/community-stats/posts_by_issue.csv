@@ -1,0 +1,381 @@
+community,issue,issue_name,word_in_text,word_in_thread_title_only,search_hit_only,posts
+Bluesky,abortion,Abortion,1935,0,0,1935
+Bluesky,guns,Gun control,3127,0,814,3941
+Bluesky,immigration,Immigration and deportation,2409,0,0,2409
+Bluesky,climate,Climate policy,1559,0,0,1559
+Bluesky,nuclear,Nuclear power,1864,0,2680,4544
+Bluesky,death_penalty,Death penalty,4083,0,118,4201
+Bluesky,healthcare,Health insurance,4499,0,1714,6213
+Bluesky,trans_rights,Transgender rights,1138,0,0,1138
+Bluesky,same_sex_marriage,Same-sex marriage,897,0,0,897
+Bluesky,drugs,Marijuana and drug policy,3116,0,192,3308
+Bluesky,min_wage,Minimum wage,1880,0,0,1880
+Bluesky,wealth_tax,Taxing the rich,1713,0,0,1713
+Bluesky,ubi,Basic income,2504,0,0,2504
+Bluesky,unions,Labor unions,1159,0,2496,3655
+Bluesky,housing,Housing and rent,1380,0,0,1380
+Bluesky,tariffs,Tariffs,3429,0,30,3459
+Bluesky,student_debt,Student debt and tuition,1175,0,0,1175
+Bluesky,dei,Diversity policy and affirmative action,1163,0,0,1163
+Bluesky,school_phones,Phones in schools,351,0,0,351
+Bluesky,kids_social,Kids on social media,861,0,0,861
+Bluesky,ai_school,AI in schools,1681,0,0,1681
+Bluesky,ai_rules,AI regulation,1945,0,864,2809
+Bluesky,surveillance,Surveillance and privacy,1610,0,0,1610
+Bluesky,police,Police reform,2821,0,0,2821
+Bluesky,vaccines,Vaccine mandates,1631,0,0,1631
+Bluesky,voting,Election rules,2692,0,0,2692
+Bluesky,gaza,Israel and Palestinians,3114,0,2700,5814
+Bluesky,ukraine,Aid to Ukraine,3337,0,1343,4680
+Bluesky,self_driving,Self-driving cars,1505,0,0,1505
+Bluesky,cars_transit,Cars and public transit,1738,0,0,1738
+Bluesky,books,Book bans,2189,0,0,2189
+Bluesky,school_choice,School choice,1190,0,868,2058
+Bluesky,free_speech,Free speech,2201,0,0,2201
+Bluesky,religion,Religion and government,1797,0,0,1797
+Bluesky,assisted_dying,Assisted dying,1121,0,0,1121
+Bluesky,meat,Animal welfare and meat,1634,0,0,1634
+Bluesky,gambling,Sports betting,1920,0,44,1964
+Bluesky,remote_work,Remote work,2464,0,0,2464
+Hacker News,abortion,Abortion,1896,673,0,2569
+Hacker News,guns,Gun control,2037,142,0,2179
+Hacker News,immigration,Immigration and deportation,13699,6974,0,20673
+Hacker News,climate,Climate policy,6714,620,0,7334
+Hacker News,nuclear,Nuclear power,4549,6314,0,10863
+Hacker News,death_penalty,Death penalty,724,133,0,857
+Hacker News,healthcare,Health insurance,2071,102,0,2173
+Hacker News,trans_rights,Transgender rights,229,836,0,1065
+Hacker News,same_sex_marriage,Same-sex marriage,328,48,0,376
+Hacker News,drugs,Marijuana and drug policy,827,59,0,886
+Hacker News,min_wage,Minimum wage,2585,979,0,3564
+Hacker News,wealth_tax,Taxing the rich,1221,1002,0,2223
+Hacker News,ubi,Basic income,2771,2805,0,5576
+Hacker News,unions,Labor unions,1745,1499,0,3244
+Hacker News,housing,Housing and rent,3530,1490,0,5020
+Hacker News,tariffs,Tariffs,9010,21994,0,31004
+Hacker News,student_debt,Student debt and tuition,1263,407,0,1670
+Hacker News,dei,Diversity policy and affirmative action,3018,3320,0,6338
+Hacker News,school_phones,Phones in schools,681,1281,0,1962
+Hacker News,kids_social,Kids on social media,3300,22167,0,25467
+Hacker News,ai_school,AI in schools,5377,10599,0,15976
+Hacker News,ai_rules,AI regulation,2716,14264,0,16980
+Hacker News,surveillance,Surveillance and privacy,5468,16592,0,22060
+Hacker News,police,Police reform,707,6,0,713
+Hacker News,vaccines,Vaccine mandates,999,145,0,1144
+Hacker News,voting,Election rules,1993,291,0,2284
+Hacker News,gaza,Israel and Palestinians,8198,10829,0,19027
+Hacker News,ukraine,Aid to Ukraine,4129,3102,0,7231
+Hacker News,self_driving,Self-driving cars,6582,21121,0,27703
+Hacker News,cars_transit,Cars and public transit,1762,4549,0,6311
+Hacker News,books,Book bans,226,782,0,1008
+Hacker News,school_choice,School choice,283,157,0,440
+Hacker News,free_speech,Free speech,9996,2535,0,12531
+Hacker News,religion,Religion and government,322,7,0,329
+Hacker News,assisted_dying,Assisted dying,224,234,0,458
+Hacker News,meat,Animal welfare and meat,816,68,0,884
+Hacker News,gambling,Sports betting,1677,5029,0,6706
+Hacker News,remote_work,Remote work,2744,2698,0,5442
+Nostr,abortion,Abortion,1181,0,0,1181
+Nostr,guns,Gun control,764,0,0,764
+Nostr,immigration,Immigration and deportation,3195,0,0,3195
+Nostr,climate,Climate policy,1681,0,0,1681
+Nostr,nuclear,Nuclear power,1365,0,0,1365
+Nostr,death_penalty,Death penalty,643,0,0,643
+Nostr,healthcare,Health insurance,219,0,0,219
+Nostr,trans_rights,Transgender rights,140,0,0,140
+Nostr,same_sex_marriage,Same-sex marriage,89,0,0,89
+Nostr,drugs,Marijuana and drug policy,218,0,0,218
+Nostr,min_wage,Minimum wage,405,0,0,405
+Nostr,wealth_tax,Taxing the rich,421,0,0,421
+Nostr,ubi,Basic income,279,0,0,279
+Nostr,unions,Labor unions,236,0,0,236
+Nostr,housing,Housing and rent,390,0,0,390
+Nostr,tariffs,Tariffs,3333,0,0,3333
+Nostr,student_debt,Student debt and tuition,372,0,0,372
+Nostr,dei,Diversity policy and affirmative action,284,0,0,284
+Nostr,school_phones,Phones in schools,47,0,0,47
+Nostr,kids_social,Kids on social media,809,0,0,809
+Nostr,ai_school,AI in schools,542,0,0,542
+Nostr,ai_rules,AI regulation,1222,0,0,1222
+Nostr,surveillance,Surveillance and privacy,1713,0,0,1713
+Nostr,police,Police reform,95,0,0,95
+Nostr,vaccines,Vaccine mandates,242,0,0,242
+Nostr,voting,Election rules,489,0,0,489
+Nostr,gaza,Israel and Palestinians,4602,0,0,4602
+Nostr,ukraine,Aid to Ukraine,2766,0,0,2766
+Nostr,self_driving,Self-driving cars,875,0,0,875
+Nostr,cars_transit,Cars and public transit,164,0,0,164
+Nostr,books,Book bans,50,0,0,50
+Nostr,school_choice,School choice,212,0,0,212
+Nostr,free_speech,Free speech,2930,0,0,2930
+Nostr,religion,Religion and government,294,0,0,294
+Nostr,assisted_dying,Assisted dying,85,0,0,85
+Nostr,meat,Animal welfare and meat,127,0,0,127
+Nostr,gambling,Sports betting,1729,0,0,1729
+Nostr,remote_work,Remote work,372,0,0,372
+Truth Social,abortion,Abortion,894,1529,0,2423
+Truth Social,guns,Gun control,403,953,0,1356
+Truth Social,immigration,Immigration and deportation,2427,5389,0,7816
+Truth Social,climate,Climate policy,216,841,0,1057
+Truth Social,nuclear,Nuclear power,16,10,0,26
+Truth Social,death_penalty,Death penalty,232,257,0,489
+Truth Social,healthcare,Health insurance,111,30,0,141
+Truth Social,trans_rights,Transgender rights,10,3,0,13
+Truth Social,same_sex_marriage,Same-sex marriage,35,28,0,63
+Truth Social,drugs,Marijuana and drug policy,20,0,0,20
+Truth Social,min_wage,Minimum wage,22,12,0,34
+Truth Social,wealth_tax,Taxing the rich,17,0,0,17
+Truth Social,ubi,Basic income,3,0,0,3
+Truth Social,unions,Labor unions,13,82,0,95
+Truth Social,housing,Housing and rent,12,5,0,17
+Truth Social,tariffs,Tariffs,106,9,0,115
+Truth Social,student_debt,Student debt and tuition,107,271,0,378
+Truth Social,dei,Diversity policy and affirmative action,895,3095,0,3990
+Truth Social,school_phones,Phones in schools,6,0,0,6
+Truth Social,kids_social,Kids on social media,13,3,0,16
+Truth Social,ai_school,AI in schools,2,0,0,2
+Truth Social,ai_rules,AI regulation,4,2,0,6
+Truth Social,surveillance,Surveillance and privacy,25,52,0,77
+Truth Social,police,Police reform,63,54,0,117
+Truth Social,vaccines,Vaccine mandates,44,104,0,148
+Truth Social,voting,Election rules,723,1026,0,1749
+Truth Social,gaza,Israel and Palestinians,764,5704,0,6468
+Truth Social,ukraine,Aid to Ukraine,360,1551,0,1911
+Truth Social,self_driving,Self-driving cars,4,5,0,9
+Truth Social,cars_transit,Cars and public transit,3,11,0,14
+Truth Social,books,Book bans,4,0,0,4
+Truth Social,school_choice,School choice,74,10,0,84
+Truth Social,free_speech,Free speech,658,1194,0,1852
+Truth Social,religion,Religion and government,64,103,0,167
+Truth Social,assisted_dying,Assisted dying,12,0,0,12
+Truth Social,meat,Animal welfare and meat,16,32,0,48
+Truth Social,gambling,Sports betting,1,0,0,1
+Truth Social,remote_work,Remote work,19,0,0,19
+Lemmy,abortion,Abortion,2,0,0,2
+Lemmy,guns,Gun control,2,0,0,2
+Lemmy,immigration,Immigration and deportation,4,17,0,21
+Lemmy,climate,Climate policy,10,33,0,43
+Lemmy,nuclear,Nuclear power,4,351,0,355
+Lemmy,death_penalty,Death penalty,2,93,0,95
+Lemmy,healthcare,Health insurance,0,188,0,188
+Lemmy,trans_rights,Transgender rights,2,0,0,2
+Lemmy,same_sex_marriage,Same-sex marriage,1,0,0,1
+Lemmy,drugs,Marijuana and drug policy,1,0,0,1
+Lemmy,min_wage,Minimum wage,2,0,0,2
+Lemmy,wealth_tax,Taxing the rich,0,411,0,411
+Lemmy,ubi,Basic income,3,0,0,3
+Lemmy,unions,Labor unions,2,0,0,2
+Lemmy,housing,Housing and rent,3,0,0,3
+Lemmy,tariffs,Tariffs,1,99,0,100
+Lemmy,student_debt,Student debt and tuition,3,0,0,3
+Lemmy,dei,Diversity policy and affirmative action,1,83,0,84
+Lemmy,school_phones,Phones in schools,0,0,0,0
+Lemmy,kids_social,Kids on social media,0,0,0,0
+Lemmy,ai_school,AI in schools,0,82,0,82
+Lemmy,ai_rules,AI regulation,1,396,0,397
+Lemmy,surveillance,Surveillance and privacy,4,242,0,246
+Lemmy,police,Police reform,0,0,0,0
+Lemmy,vaccines,Vaccine mandates,0,0,0,0
+Lemmy,voting,Election rules,4,125,0,129
+Lemmy,gaza,Israel and Palestinians,14,660,0,674
+Lemmy,ukraine,Aid to Ukraine,1,230,0,231
+Lemmy,self_driving,Self-driving cars,0,50,0,50
+Lemmy,cars_transit,Cars and public transit,11,218,0,229
+Lemmy,books,Book bans,1,0,0,1
+Lemmy,school_choice,School choice,0,0,0,0
+Lemmy,free_speech,Free speech,4,0,0,4
+Lemmy,religion,Religion and government,0,228,0,228
+Lemmy,assisted_dying,Assisted dying,0,0,0,0
+Lemmy,meat,Animal welfare and meat,0,0,0,0
+Lemmy,gambling,Sports betting,0,0,0,0
+Lemmy,remote_work,Remote work,0,0,0,0
+Stack Exchange,abortion,Abortion,1,16,0,17
+Stack Exchange,guns,Gun control,2,0,0,2
+Stack Exchange,immigration,Immigration and deportation,12,8,0,20
+Stack Exchange,climate,Climate policy,12,16,0,28
+Stack Exchange,nuclear,Nuclear power,4,7,0,11
+Stack Exchange,death_penalty,Death penalty,4,7,0,11
+Stack Exchange,healthcare,Health insurance,0,0,0,0
+Stack Exchange,trans_rights,Transgender rights,0,7,0,7
+Stack Exchange,same_sex_marriage,Same-sex marriage,0,5,0,5
+Stack Exchange,drugs,Marijuana and drug policy,0,0,0,0
+Stack Exchange,min_wage,Minimum wage,0,7,0,7
+Stack Exchange,wealth_tax,Taxing the rich,0,2,0,2
+Stack Exchange,ubi,Basic income,0,0,0,0
+Stack Exchange,unions,Labor unions,1,0,0,1
+Stack Exchange,housing,Housing and rent,0,0,0,0
+Stack Exchange,tariffs,Tariffs,6,51,0,57
+Stack Exchange,student_debt,Student debt and tuition,0,0,0,0
+Stack Exchange,dei,Diversity policy and affirmative action,0,0,0,0
+Stack Exchange,school_phones,Phones in schools,0,0,0,0
+Stack Exchange,kids_social,Kids on social media,0,0,0,0
+Stack Exchange,ai_school,AI in schools,0,23,0,23
+Stack Exchange,ai_rules,AI regulation,0,2,0,2
+Stack Exchange,surveillance,Surveillance and privacy,1,0,0,1
+Stack Exchange,police,Police reform,0,0,0,0
+Stack Exchange,vaccines,Vaccine mandates,0,0,0,0
+Stack Exchange,voting,Election rules,4,0,0,4
+Stack Exchange,gaza,Israel and Palestinians,8,18,0,26
+Stack Exchange,ukraine,Aid to Ukraine,3,3,0,6
+Stack Exchange,self_driving,Self-driving cars,0,13,0,13
+Stack Exchange,cars_transit,Cars and public transit,0,0,0,0
+Stack Exchange,books,Book bans,0,0,0,0
+Stack Exchange,school_choice,School choice,0,0,0,0
+Stack Exchange,free_speech,Free speech,3,9,0,12
+Stack Exchange,religion,Religion and government,1,5,0,6
+Stack Exchange,assisted_dying,Assisted dying,0,0,0,0
+Stack Exchange,meat,Animal welfare and meat,4,0,0,4
+Stack Exchange,gambling,Sports betting,0,0,0,0
+Stack Exchange,remote_work,Remote work,0,0,0,0
+Quarter to Three,abortion,Abortion,0,0,0,0
+Quarter to Three,guns,Gun control,0,0,0,0
+Quarter to Three,immigration,Immigration and deportation,0,2,0,2
+Quarter to Three,climate,Climate policy,0,0,0,0
+Quarter to Three,nuclear,Nuclear power,0,0,0,0
+Quarter to Three,death_penalty,Death penalty,0,0,0,0
+Quarter to Three,healthcare,Health insurance,0,0,0,0
+Quarter to Three,trans_rights,Transgender rights,0,58,0,58
+Quarter to Three,same_sex_marriage,Same-sex marriage,0,0,0,0
+Quarter to Three,drugs,Marijuana and drug policy,1,0,0,1
+Quarter to Three,min_wage,Minimum wage,0,0,0,0
+Quarter to Three,wealth_tax,Taxing the rich,0,0,0,0
+Quarter to Three,ubi,Basic income,1,0,0,1
+Quarter to Three,unions,Labor unions,0,0,0,0
+Quarter to Three,housing,Housing and rent,0,0,0,0
+Quarter to Three,tariffs,Tariffs,0,0,0,0
+Quarter to Three,student_debt,Student debt and tuition,2,0,0,2
+Quarter to Three,dei,Diversity policy and affirmative action,0,0,0,0
+Quarter to Three,school_phones,Phones in schools,0,0,0,0
+Quarter to Three,kids_social,Kids on social media,0,0,0,0
+Quarter to Three,ai_school,AI in schools,0,0,0,0
+Quarter to Three,ai_rules,AI regulation,0,184,0,184
+Quarter to Three,surveillance,Surveillance and privacy,0,0,0,0
+Quarter to Three,police,Police reform,0,0,0,0
+Quarter to Three,vaccines,Vaccine mandates,2,0,0,2
+Quarter to Three,voting,Election rules,0,0,0,0
+Quarter to Three,gaza,Israel and Palestinians,0,0,0,0
+Quarter to Three,ukraine,Aid to Ukraine,0,0,0,0
+Quarter to Three,self_driving,Self-driving cars,0,5,0,5
+Quarter to Three,cars_transit,Cars and public transit,0,0,0,0
+Quarter to Three,books,Book bans,0,0,0,0
+Quarter to Three,school_choice,School choice,0,0,0,0
+Quarter to Three,free_speech,Free speech,1,0,0,1
+Quarter to Three,religion,Religion and government,0,0,0,0
+Quarter to Three,assisted_dying,Assisted dying,0,0,0,0
+Quarter to Three,meat,Animal welfare and meat,0,0,0,0
+Quarter to Three,gambling,Sports betting,0,406,0,406
+Quarter to Three,remote_work,Remote work,2,0,0,2
+Car Talk,abortion,Abortion,0,0,0,0
+Car Talk,guns,Gun control,1,0,0,1
+Car Talk,immigration,Immigration and deportation,4,0,0,4
+Car Talk,climate,Climate policy,26,165,0,191
+Car Talk,nuclear,Nuclear power,30,0,0,30
+Car Talk,death_penalty,Death penalty,0,0,0,0
+Car Talk,healthcare,Health insurance,1,0,0,1
+Car Talk,trans_rights,Transgender rights,0,0,0,0
+Car Talk,same_sex_marriage,Same-sex marriage,0,0,0,0
+Car Talk,drugs,Marijuana and drug policy,1,0,0,1
+Car Talk,min_wage,Minimum wage,10,0,0,10
+Car Talk,wealth_tax,Taxing the rich,0,0,0,0
+Car Talk,ubi,Basic income,0,0,0,0
+Car Talk,unions,Labor unions,3,0,0,3
+Car Talk,housing,Housing and rent,2,0,0,2
+Car Talk,tariffs,Tariffs,13,273,0,286
+Car Talk,student_debt,Student debt and tuition,1,0,0,1
+Car Talk,dei,Diversity policy and affirmative action,3,0,0,3
+Car Talk,school_phones,Phones in schools,0,0,0,0
+Car Talk,kids_social,Kids on social media,0,0,0,0
+Car Talk,ai_school,AI in schools,0,0,0,0
+Car Talk,ai_rules,AI regulation,1,0,0,1
+Car Talk,surveillance,Surveillance and privacy,1,0,0,1
+Car Talk,police,Police reform,1,0,0,1
+Car Talk,vaccines,Vaccine mandates,0,0,0,0
+Car Talk,voting,Election rules,3,0,0,3
+Car Talk,gaza,Israel and Palestinians,0,0,0,0
+Car Talk,ukraine,Aid to Ukraine,0,1,0,1
+Car Talk,self_driving,Self-driving cars,19,711,0,730
+Car Talk,cars_transit,Cars and public transit,6,113,0,119
+Car Talk,books,Book bans,1,0,0,1
+Car Talk,school_choice,School choice,0,0,0,0
+Car Talk,free_speech,Free speech,1,0,0,1
+Car Talk,religion,Religion and government,0,0,0,0
+Car Talk,assisted_dying,Assisted dying,0,0,0,0
+Car Talk,meat,Animal welfare and meat,0,0,0,0
+Car Talk,gambling,Sports betting,0,0,0,0
+Car Talk,remote_work,Remote work,9,0,0,9
+BioLogos,abortion,Abortion,30,0,0,30
+BioLogos,guns,Gun control,2,35,0,37
+BioLogos,immigration,Immigration and deportation,6,0,0,6
+BioLogos,climate,Climate policy,27,1394,0,1421
+BioLogos,nuclear,Nuclear power,18,0,0,18
+BioLogos,death_penalty,Death penalty,1,0,0,1
+BioLogos,healthcare,Health insurance,4,0,0,4
+BioLogos,trans_rights,Transgender rights,0,0,0,0
+BioLogos,same_sex_marriage,Same-sex marriage,0,0,0,0
+BioLogos,drugs,Marijuana and drug policy,0,0,0,0
+BioLogos,min_wage,Minimum wage,0,0,0,0
+BioLogos,wealth_tax,Taxing the rich,0,0,0,0
+BioLogos,ubi,Basic income,0,0,0,0
+BioLogos,unions,Labor unions,1,0,0,1
+BioLogos,housing,Housing and rent,1,0,0,1
+BioLogos,tariffs,Tariffs,3,0,0,3
+BioLogos,student_debt,Student debt and tuition,0,0,0,0
+BioLogos,dei,Diversity policy and affirmative action,0,0,0,0
+BioLogos,school_phones,Phones in schools,0,0,0,0
+BioLogos,kids_social,Kids on social media,1,0,0,1
+BioLogos,ai_school,AI in schools,0,0,0,0
+BioLogos,ai_rules,AI regulation,1,0,0,1
+BioLogos,surveillance,Surveillance and privacy,0,0,0,0
+BioLogos,police,Police reform,2,0,0,2
+BioLogos,vaccines,Vaccine mandates,51,88,0,139
+BioLogos,voting,Election rules,2,0,0,2
+BioLogos,gaza,Israel and Palestinians,5,0,0,5
+BioLogos,ukraine,Aid to Ukraine,0,0,0,0
+BioLogos,self_driving,Self-driving cars,0,0,0,0
+BioLogos,cars_transit,Cars and public transit,1,0,0,1
+BioLogos,books,Book bans,0,0,0,0
+BioLogos,school_choice,School choice,0,6,0,6
+BioLogos,free_speech,Free speech,6,113,0,119
+BioLogos,religion,Religion and government,13,169,0,182
+BioLogos,assisted_dying,Assisted dying,1,0,0,1
+BioLogos,meat,Animal welfare and meat,3,0,0,3
+BioLogos,gambling,Sports betting,0,0,0,0
+BioLogos,remote_work,Remote work,4,0,0,4
+Peaceful Science,abortion,Abortion,26,207,0,233
+Peaceful Science,guns,Gun control,7,2,0,9
+Peaceful Science,immigration,Immigration and deportation,22,39,0,61
+Peaceful Science,climate,Climate policy,58,207,0,265
+Peaceful Science,nuclear,Nuclear power,0,40,0,40
+Peaceful Science,death_penalty,Death penalty,3,0,0,3
+Peaceful Science,healthcare,Health insurance,4,0,0,4
+Peaceful Science,trans_rights,Transgender rights,0,0,0,0
+Peaceful Science,same_sex_marriage,Same-sex marriage,9,8,0,17
+Peaceful Science,drugs,Marijuana and drug policy,0,0,0,0
+Peaceful Science,min_wage,Minimum wage,0,0,0,0
+Peaceful Science,wealth_tax,Taxing the rich,0,0,0,0
+Peaceful Science,ubi,Basic income,1,0,0,1
+Peaceful Science,unions,Labor unions,0,0,0,0
+Peaceful Science,housing,Housing and rent,0,0,0,0
+Peaceful Science,tariffs,Tariffs,20,0,0,20
+Peaceful Science,student_debt,Student debt and tuition,2,0,0,2
+Peaceful Science,dei,Diversity policy and affirmative action,11,0,0,11
+Peaceful Science,school_phones,Phones in schools,0,0,0,0
+Peaceful Science,kids_social,Kids on social media,1,0,0,1
+Peaceful Science,ai_school,AI in schools,0,1,0,1
+Peaceful Science,ai_rules,AI regulation,0,0,0,0
+Peaceful Science,surveillance,Surveillance and privacy,0,1,0,1
+Peaceful Science,police,Police reform,2,1,0,3
+Peaceful Science,vaccines,Vaccine mandates,29,28,0,57
+Peaceful Science,voting,Election rules,6,10,0,16
+Peaceful Science,gaza,Israel and Palestinians,4,0,0,4
+Peaceful Science,ukraine,Aid to Ukraine,1,0,0,1
+Peaceful Science,self_driving,Self-driving cars,0,0,0,0
+Peaceful Science,cars_transit,Cars and public transit,0,0,0,0
+Peaceful Science,books,Book bans,0,0,0,0
+Peaceful Science,school_choice,School choice,1,0,0,1
+Peaceful Science,free_speech,Free speech,43,255,0,298
+Peaceful Science,religion,Religion and government,31,46,0,77
+Peaceful Science,assisted_dying,Assisted dying,0,0,0,0
+Peaceful Science,meat,Animal welfare and meat,0,0,0,0
+Peaceful Science,gambling,Sports betting,0,0,0,0
+Peaceful Science,remote_work,Remote work,0,0,0,0

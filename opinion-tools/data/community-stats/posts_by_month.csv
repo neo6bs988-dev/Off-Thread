@@ -1,0 +1,385 @@
+community,month,posts
+Bluesky,2026-01,9684
+Bluesky,2026-02,3455
+Bluesky,2026-03,6714
+Bluesky,2026-04,6358
+Bluesky,2026-05,9773
+Bluesky,2026-06,6112
+Bluesky,2026-07,6923
+Bluesky,2026-08,3748
+Bluesky,2026-09,9062
+Bluesky,2026-10,7063
+Bluesky,2026-11,6897
+Bluesky,2026-12,9746
+Hacker News,2025-01,12627
+Hacker News,2025-02,9904
+Hacker News,2025-03,14484
+Hacker News,2025-04,22578
+Hacker News,2025-05,10173
+Hacker News,2025-06,9753
+Hacker News,2025-07,11770
+Hacker News,2025-08,13061
+Hacker News,2025-09,15708
+Hacker News,2025-10,11347
+Hacker News,2025-11,10828
+Hacker News,2025-12,13361
+Hacker News,2026-01,15894
+Hacker News,2026-02,17329
+Hacker News,2026-03,14535
+Hacker News,2026-04,11757
+Hacker News,2026-05,15252
+Hacker News,2026-06,16897
+Hacker News,2026-07,12337
+Hacker News,2026-08,9790
+Hacker News,2026-12,250
+Nostr,2025-01,6
+Nostr,2025-04,74
+Nostr,2025-05,270
+Nostr,2025-06,233
+Nostr,2025-07,1193
+Nostr,2025-08,1957
+Nostr,2025-09,3114
+Nostr,2025-10,1215
+Nostr,2025-11,1631
+Nostr,2025-12,2838
+Nostr,2026-01,1182
+Nostr,2026-02,1497
+Nostr,2026-03,3598
+Nostr,2026-04,1936
+Nostr,2026-05,2621
+Nostr,2026-06,734
+Nostr,2026-07,1319
+Nostr,2026-08,891
+Nostr,2026-09,961
+Nostr,2026-10,1593
+Nostr,2026-11,842
+Nostr,2026-12,1174
+Truth Social,2022-03,62
+Truth Social,2022-04,27
+Truth Social,2022-05,75
+Truth Social,2022-06,70
+Truth Social,2022-07,50
+Truth Social,2022-08,49
+Truth Social,2022-09,116
+Truth Social,2022-10,61
+Truth Social,2022-11,47
+Truth Social,2022-12,1
+Truth Social,2023-01,9
+Truth Social,2023-02,26
+Truth Social,2023-03,103
+Truth Social,2023-04,31
+Truth Social,2023-05,110
+Truth Social,2023-06,79
+Truth Social,2023-07,157
+Truth Social,2023-08,45
+Truth Social,2023-09,83
+Truth Social,2023-10,566
+Truth Social,2023-11,155
+Truth Social,2023-12,296
+Truth Social,2024-01,1169
+Truth Social,2024-02,607
+Truth Social,2024-03,1382
+Truth Social,2024-04,1812
+Truth Social,2024-05,1481
+Truth Social,2024-06,4587
+Truth Social,2024-07,7200
+Truth Social,2024-08,6215
+Truth Social,2024-09,523
+Truth Social,2024-10,842
+Truth Social,2024-11,22
+Truth Social,2024-12,10
+Truth Social,2025-01,14
+Truth Social,2025-02,11
+Truth Social,2025-03,4
+Truth Social,2025-04,7
+Truth Social,2025-05,8
+Truth Social,2025-06,12
+Truth Social,2025-07,11
+Truth Social,2025-08,3
+Truth Social,2025-09,3
+Truth Social,2025-10,18
+Truth Social,2025-11,5
+Lemmy,2026-07,573
+Lemmy,2026-08,172
+Lemmy,2026-09,734
+Lemmy,2026-10,1105
+Lemmy,2026-11,452
+Lemmy,2026-12,472
+Stack Exchange,2022-01,7
+Stack Exchange,2022-02,3
+Stack Exchange,2022-04,3
+Stack Exchange,2022-08,5
+Stack Exchange,2022-11,4
+Stack Exchange,2024-06,3
+Stack Exchange,2024-11,9
+Stack Exchange,2025-02,9
+Stack Exchange,2025-03,4
+Stack Exchange,2025-04,24
+Stack Exchange,2025-05,4
+Stack Exchange,2025-06,7
+Stack Exchange,2025-07,13
+Stack Exchange,2025-08,2
+Stack Exchange,2025-10,15
+Stack Exchange,2025-11,1
+Stack Exchange,2025-12,1
+Stack Exchange,2026-01,3
+Stack Exchange,2026-02,3
+Stack Exchange,2026-03,7
+Stack Exchange,2026-04,8
+Stack Exchange,2026-05,12
+Stack Exchange,2026-06,13
+Stack Exchange,2026-07,15
+Stack Exchange,2026-08,18
+Stack Exchange,2026-09,18
+Stack Exchange,2026-10,14
+Stack Exchange,2026-11,12
+Stack Exchange,2026-12,11
+Quarter to Three,2007-02,1
+Quarter to Three,2016-07,13
+Quarter to Three,2017-02,8
+Quarter to Three,2017-03,4
+Quarter to Three,2018-04,33
+Quarter to Three,2019-01,1
+Quarter to Three,2021-05,1
+Quarter to Three,2021-08,1
+Quarter to Three,2021-11,30
+Quarter to Three,2022-07,1
+Quarter to Three,2022-09,31
+Quarter to Three,2022-10,70
+Quarter to Three,2022-11,19
+Quarter to Three,2022-12,15
+Quarter to Three,2023-01,37
+Quarter to Three,2023-02,14
+Quarter to Three,2023-03,8
+Quarter to Three,2023-04,34
+Quarter to Three,2023-05,18
+Quarter to Three,2023-06,7
+Quarter to Three,2023-07,12
+Quarter to Three,2023-08,11
+Quarter to Three,2023-09,41
+Quarter to Three,2023-11,4
+Quarter to Three,2024-01,1
+Quarter to Three,2024-02,5
+Quarter to Three,2024-03,23
+Quarter to Three,2024-04,5
+Quarter to Three,2024-08,3
+Quarter to Three,2024-09,28
+Quarter to Three,2024-10,27
+Quarter to Three,2024-11,1
+Quarter to Three,2025-01,3
+Quarter to Three,2025-02,2
+Quarter to Three,2025-04,2
+Quarter to Three,2025-08,25
+Quarter to Three,2025-09,5
+Quarter to Three,2025-10,46
+Quarter to Three,2025-11,21
+Quarter to Three,2025-12,4
+Quarter to Three,2026-01,11
+Quarter to Three,2026-02,3
+Quarter to Three,2026-03,1
+Quarter to Three,2026-04,1
+Quarter to Three,2026-05,1
+Quarter to Three,2026-06,2
+Quarter to Three,2026-07,3
+Quarter to Three,2026-08,1
+Quarter to Three,2026-09,12
+Quarter to Three,2026-10,5
+Quarter to Three,2026-12,6
+Car Talk,2018-02,9
+Car Talk,2018-04,16
+Car Talk,2018-05,15
+Car Talk,2018-06,109
+Car Talk,2018-07,1
+Car Talk,2018-09,42
+Car Talk,2018-10,19
+Car Talk,2018-11,55
+Car Talk,2018-12,15
+Car Talk,2019-01,27
+Car Talk,2019-02,8
+Car Talk,2019-03,21
+Car Talk,2019-04,5
+Car Talk,2019-05,2
+Car Talk,2019-06,66
+Car Talk,2019-07,2
+Car Talk,2019-08,1
+Car Talk,2019-10,34
+Car Talk,2019-11,3
+Car Talk,2020-01,1
+Car Talk,2020-03,3
+Car Talk,2020-04,3
+Car Talk,2020-06,1
+Car Talk,2020-07,1
+Car Talk,2020-08,1
+Car Talk,2020-12,26
+Car Talk,2021-02,3
+Car Talk,2021-03,19
+Car Talk,2021-04,76
+Car Talk,2021-05,5
+Car Talk,2021-07,5
+Car Talk,2021-08,74
+Car Talk,2021-09,27
+Car Talk,2021-10,10
+Car Talk,2021-11,13
+Car Talk,2021-12,8
+Car Talk,2022-01,17
+Car Talk,2022-02,7
+Car Talk,2022-05,1
+Car Talk,2022-08,8
+Car Talk,2022-10,7
+Car Talk,2022-12,66
+Car Talk,2023-01,11
+Car Talk,2023-02,10
+Car Talk,2023-04,15
+Car Talk,2023-06,2
+Car Talk,2023-07,1
+Car Talk,2023-08,20
+Car Talk,2023-10,2
+Car Talk,2023-11,22
+Car Talk,2023-12,12
+Car Talk,2024-01,4
+Car Talk,2024-02,36
+Car Talk,2024-03,2
+Car Talk,2024-04,4
+Car Talk,2024-09,6
+Car Talk,2024-12,4
+Car Talk,2025-01,70
+Car Talk,2025-02,24
+Car Talk,2025-04,101
+Car Talk,2025-05,101
+Car Talk,2025-06,1
+Car Talk,2025-08,1
+Car Talk,2025-12,31
+Car Talk,2026-03,7
+Car Talk,2026-05,1
+Car Talk,2026-07,1
+Car Talk,2026-09,26
+Car Talk,2026-10,34
+Car Talk,2026-12,1
+BioLogos,2016-08,1
+BioLogos,2016-09,1
+BioLogos,2018-03,13
+BioLogos,2018-04,9
+BioLogos,2018-07,2
+BioLogos,2018-08,3
+BioLogos,2018-10,5
+BioLogos,2018-11,18
+BioLogos,2019-01,1
+BioLogos,2019-02,6
+BioLogos,2019-04,19
+BioLogos,2019-05,1
+BioLogos,2019-06,42
+BioLogos,2019-07,115
+BioLogos,2019-08,3
+BioLogos,2019-09,7
+BioLogos,2019-10,3
+BioLogos,2019-12,1
+BioLogos,2020-01,1
+BioLogos,2020-03,28
+BioLogos,2020-04,7
+BioLogos,2020-05,2
+BioLogos,2020-06,7
+BioLogos,2020-07,6
+BioLogos,2020-08,15
+BioLogos,2020-09,8
+BioLogos,2020-11,2
+BioLogos,2021-01,66
+BioLogos,2021-02,37
+BioLogos,2021-04,1
+BioLogos,2021-05,102
+BioLogos,2021-06,261
+BioLogos,2021-07,50
+BioLogos,2021-08,76
+BioLogos,2021-09,35
+BioLogos,2021-10,37
+BioLogos,2021-11,22
+BioLogos,2021-12,26
+BioLogos,2022-01,1
+BioLogos,2022-02,16
+BioLogos,2022-04,5
+BioLogos,2022-06,39
+BioLogos,2022-07,11
+BioLogos,2022-09,3
+BioLogos,2022-10,1
+BioLogos,2022-11,9
+BioLogos,2023-03,4
+BioLogos,2023-05,116
+BioLogos,2023-07,16
+BioLogos,2023-08,26
+BioLogos,2023-11,8
+BioLogos,2024-01,51
+BioLogos,2024-02,6
+BioLogos,2025-03,1
+BioLogos,2025-04,26
+BioLogos,2025-05,20
+BioLogos,2025-10,11
+BioLogos,2025-11,291
+BioLogos,2025-12,83
+BioLogos,2026-02,1
+BioLogos,2026-04,29
+BioLogos,2026-08,29
+Peaceful Science,2018-05,87
+Peaceful Science,2018-06,34
+Peaceful Science,2018-07,3
+Peaceful Science,2018-08,8
+Peaceful Science,2018-09,47
+Peaceful Science,2018-10,1
+Peaceful Science,2018-11,22
+Peaceful Science,2018-12,16
+Peaceful Science,2019-01,3
+Peaceful Science,2019-02,15
+Peaceful Science,2019-03,3
+Peaceful Science,2019-04,43
+Peaceful Science,2019-05,111
+Peaceful Science,2019-06,19
+Peaceful Science,2019-07,25
+Peaceful Science,2019-08,1
+Peaceful Science,2019-09,19
+Peaceful Science,2019-10,3
+Peaceful Science,2019-11,1
+Peaceful Science,2019-12,10
+Peaceful Science,2020-01,44
+Peaceful Science,2020-02,1
+Peaceful Science,2020-03,4
+Peaceful Science,2020-04,1
+Peaceful Science,2020-06,13
+Peaceful Science,2020-07,36
+Peaceful Science,2020-08,2
+Peaceful Science,2020-11,2
+Peaceful Science,2020-12,8
+Peaceful Science,2021-01,1
+Peaceful Science,2021-02,44
+Peaceful Science,2021-03,21
+Peaceful Science,2021-04,9
+Peaceful Science,2021-05,2
+Peaceful Science,2021-07,3
+Peaceful Science,2021-08,51
+Peaceful Science,2021-09,1
+Peaceful Science,2021-10,83
+Peaceful Science,2021-11,4
+Peaceful Science,2021-12,16
+Peaceful Science,2022-08,9
+Peaceful Science,2022-09,13
+Peaceful Science,2022-10,56
+Peaceful Science,2022-12,1
+Peaceful Science,2023-01,18
+Peaceful Science,2023-02,24
+Peaceful Science,2023-03,2
+Peaceful Science,2023-04,2
+Peaceful Science,2023-06,2
+Peaceful Science,2023-11,10
+Peaceful Science,2024-01,8
+Peaceful Science,2024-02,2
+Peaceful Science,2025-01,12
+Peaceful Science,2025-02,21
+Peaceful Science,2025-03,13
+Peaceful Science,2025-04,4
+Peaceful Science,2025-07,2
+Peaceful Science,2025-08,2
+Peaceful Science,2025-11,2
+Peaceful Science,2025-12,2
+Peaceful Science,2026-01,3
+Peaceful Science,2026-02,13
+Peaceful Science,2026-03,2
+Peaceful Science,2026-09,4
+Peaceful Science,2026-11,1
+Peaceful Science,2026-12,3
