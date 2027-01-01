@@ -1,0 +1,15 @@
+{
+  "issue": "school_phones",
+  "stance_target": "school phone ban",
+  "points": [
+    {"id":"a","text":"I support the school phone ban. Notifications break my concentration during lessons.","text_cut":false},
+    {"id":"b","text":"I oppose the school phone ban. I need to reach parents during a lockdown.","text_cut":false},
+    {"id":"c","text":"I am neutral on the school phone ban.","text_cut":false},
+    {"id":"d","text":"Our school phone lockers need spare keys for damaged locks.","text_cut":false},
+    {"id":"e","text":"At our school, lost keys to phone lockers mean replacing locks.","text_cut":false},
+    {"id":"f","text":"Who pays for spare keys and broken locks on school phone lockers?","text_cut":false},
+    {"id":"g","parent_id":"a","text":"> I support the school phone ban.\nWhat happens in an emergency?","text_cut":false},
+    {"id":"h","text":"I hate when that happens!","text_cut":false,"on":false},
+    {"id":"i","text":"I support the school phone ban unless","text_cut":true}
+  ]
+}
