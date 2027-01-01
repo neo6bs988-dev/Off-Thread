@@ -359,8 +359,33 @@ Additional work is developed through independently reviewable pull requests.
 | Instagram prototype | [instagram-capture-demo](instagram-capture-demo/) | Platform-specific observation |
 | Reddit prototype | [reddit-capture-demo](reddit-capture-demo/) | Platform-specific observation |
 | Ranking benchmarks | [benchmarks/ranking](benchmarks/ranking/) | Mathematical evaluation |
+| Opinion tools | [opinion-tools](opinion-tools/) | Comparison opinion data, comment scoring and experimental opinion estimates |
 | Engineering tooling | [tools](tools/) | Integrity and collaboration checks |
 | Engineering documentation | [docs](docs/) | Contracts, verification and workflow |
+
+## Opinion tools
+
+[opinion-tools](opinion-tools/) is a separate Python component. It supplies opinions from outside a captured thread, so that a discussion can be compared with something other than itself. The offline exercise does not use it yet.
+
+| Part | Contents |
+|---|---|
+| [data](opinion-tools/data/) | 19,194 opinions by UK adults with the agreement each writer chose, 24,574 posts and comments from openly licensed forums, and scripts that fetch other communities again from post ids |
+| [scoring](opinion-tools/scoring/) | Scores posts on supplied axes with a language model, compares groups and selects representative comments |
+| [calibration](opinion-tools/calibration/) | Experiments that compare the support share in community posts with US opinion polls and correct it |
+| [collection](opinion-tools/collection/) | Scripts that build one SQLite file per source |
+
+The correction is experimental. Each of 109 issues was left out in turn and its estimate was compared with a published poll.
+
+| Method | Mean absolute error |
+|---|---:|
+| Community posts without correction | 24.9 percentage points |
+| Answering 50% for every issue | 16.9 percentage points |
+| Current correction | **14.5 percentage points** |
+| Current correction without reading any posts | 14.5 percentage points |
+
+The correction is much closer to the polls than the raw posts. That gain comes from knowing which political side a claim belongs to. Reading the posts added no measurable accuracy. The 95% ranges contained the poll for 94 of 109 issues and are wide, so an estimate must be shown with its range.
+
+See the [evaluation report](opinion-tools/data/issue-matrix/REPORT.md) (in Korean) for methods and limits.
 
 ## Research and integration references
 
@@ -1268,7 +1293,8 @@ See [PR #8](https://github.com/neo6bs988-dev/Off-Thread/pull/8) for the initial 
 | Impact-aware review always outperforms uncertainty sampling. | Unsupported |
 | The system accurately classifies arbitrary real-world discussions. | Requires independent evaluation |
 | The exercise improves student media literacy. | Requires user evaluation |
-| The system estimates general population opinion. | Outside the supported interpretation |
+| The exercise or a captured discussion measures general population opinion. | Outside the supported interpretation |
+| [opinion-tools](#opinion-tools) can estimate US opinion from community posts. | Experimental, with a mean error of 14.5 percentage points on 109 issues |
 
 ---
 
@@ -1975,6 +2001,15 @@ ChatGPT and Codex have assisted the team with:
 - Evaluation scripts.
 - Documentation.
 - Engineering workflow design.
+
+Claude, used through Claude Code, has assisted the team with [opinion-tools](opinion-tools/):
+
+- Writing the collection, scoring, calibration and statistics code.
+- Finding sources, polls and research papers.
+- Reading community posts and labeling their stance for the calibration experiments. No person has checked these labels.
+- Writing and translating documentation.
+
+The scoring code in `opinion-tools` also calls a language model when it runs. The default is Claude, and another model can be supplied.
 
 The basic offline exercise uses deterministic JavaScript and manually assigned synthetic labels.
 
