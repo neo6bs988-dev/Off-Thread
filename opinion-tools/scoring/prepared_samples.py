@@ -2,17 +2,22 @@
 
 코드에서:  Samples(표본 폴더).serve(topic, axes, count, issue='guns')         처음 보는 축이나 말로 적은 안건이면 ask(프롬프트) -> AI 답 도 넘긴다
 한 번에:   serve 입력.json 결과.json --samples 폴더 --count 80 (또는 --comments 댓글점.json)
-표본 만들기: prepare 채점전체.json 입력.json 표본.json [--extra 더채점한것.json]
+표본 만들기: prepare 채점전체.json 입력.json 표본.json [--extra 더채점한것.json] [--stats 통계용글수.json]
 형식과 한계는 REPRESENTATIVE.md 참고. 표본에는 댓글 원문이 있으니 공개 레포에 올리지 않는다.
 """
 import argparse, copy, glob, json, os, time
 import corrected_points as cp, opinion_points as op, representative_comments as rc
 
 
-def prepare(raw, spec, extra=()):
+def prepare(raw, spec, extra=(), stats=None):
     """채점한 점을 표본으로 바꾼다. 여론 추정은 raw(중립 검색어로 모은 것)의 수로만 하고 미리 계산해 둔다.
-    extra는 한쪽 의견이 모자라 찬반 표현으로 더 찾은 점이라, 고를 때만 쓰고 비율 계산에는 넣지 않는다. hide가 있는 점은 세기만 하고 내보내지 않는다."""
+    extra는 한쪽 의견이 모자라 찬반 표현으로 더 찾은 점이라, 고를 때만 쓰고 비율 계산에는 넣지 않는다.
+    stats는 통계용 글까지 모두 센 {커뮤니티: [찬성 수, 찬반이 드러난 수]}. 주면 raw 대신 이 수로 추정한다(통계용 글은 표본에 들어가지 않는다). hide가 있는 점은 세기만 하고 내보내지 않는다."""
     ax, pts = cp.check(spec)['axis'], raw['points']; cells = cp.counts(pts, ax); seen, keep = set(), []
+    if stats is not None:
+        if set(stats) != set(cells) or any(not 0 <= y <= n or y < cells[c][0] or n - y < cells[c][1] - cells[c][0] for c, (y, n) in stats.items()):
+            raise ValueError('stats는 raw의 글까지 포함한 커뮤니티별 [찬성 수, 찬반이 드러난 수]여야 해요')
+        cells = {c: tuple(stats[c]) for c in cells}
     for p in [*pts, *extra]:
         if p.get('hide') or p['id'] in seen: continue
         seen.add(p['id']); keep.append({k: v for k, v in p.items() if k != 'hide'})
@@ -95,13 +100,13 @@ class Samples:
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); sub = ap.add_subparsers(dest='cmd', required=True)
-    a = sub.add_parser('prepare'); a.add_argument('points'); a.add_argument('spec'); a.add_argument('out'); a.add_argument('--extra')
+    a = sub.add_parser('prepare'); a.add_argument('points'); a.add_argument('spec'); a.add_argument('out'); a.add_argument('--extra'); a.add_argument('--stats')
     a = sub.add_parser('serve'); a.add_argument('spec'); a.add_argument('out'); a.add_argument('--samples', required=True); a.add_argument('--cache'); a.add_argument('--db')
     a.add_argument('--ask', default=op.ASK); a.add_argument('--by', default='claude -p (sonnet)')
     g = a.add_mutually_exclusive_group(required=True); g.add_argument('--count', type=int); g.add_argument('--comments')
     o = ap.parse_args(); s = op._load(o.spec)
     if o.cmd == 'prepare':
-        r = prepare(op._load(o.points), s, op._load(o.extra)['points'] if o.extra else ()); print('댓글 %d개, 비율을 지키며 줄 수 있는 수 %d개' % (len(r['points']), room(r)))
+        r = prepare(op._load(o.points), s, op._load(o.extra)['points'] if o.extra else (), op._load(o.stats)[s['issue']]['cells'] if o.stats else None); print('댓글 %d개, 비율을 지키며 줄 수 있는 수 %d개' % (len(r['points']), room(r)))
     else:
         r = Samples(o.samples, o.cache).serve(s['topic'], s['axes'], o.count or len(op._load(o.comments)['points']), op.command_ask(o.ask), s.get('issue'), o.by, o.db)
         print(json.dumps(dict(correction=r['correction'], selection=r['selection'], usage=r['usage']), ensure_ascii=False))

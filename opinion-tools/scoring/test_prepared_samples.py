@@ -25,6 +25,14 @@ def test_extra_only_for_picking():
     assert all(p['id'] != '150' and 'hide' not in p for p in b['points']) and ps.room(b) > ps.room(a)
 
 
+def test_stats_only_change_the_ratio():
+    a = ps.prepare(RAW, SPEC); c = {k: list(v) for k, v in a['base']['cells'].items()}; c['b'] = [60, 90]; b = ps.prepare(RAW, SPEC, EXTRA, c)
+    assert b['base']['cells']['b'] == (60, 90) and b['estimate']['share'] < a['estimate']['share'] and len(b['points']) == len(a['points']) + len(EXTRA)
+    for bad in ({**c, 'b': [5, 90]}, {**c, 'b': [60, 61]}, {'b': [60, 90]}):
+        try: ps.prepare(RAW, SPEC, (), bad); assert False
+        except ValueError: pass
+
+
 def test_serve_without_ai():
     d, s = folder(); S = ps.Samples(d)
     for n in (5, 20, 40):
