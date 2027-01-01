@@ -385,6 +385,8 @@ The correction is experimental. Each of 109 issues was left out in turn and its 
 
 The correction is much closer to the polls than the raw posts. That gain comes from knowing which political side a claim belongs to. Reading the posts added no measurable accuracy. The 95% ranges contained the poll for 94 of 109 issues and are wide, so an estimate must be shown with its range.
 
+The code path from community posts to corrected comments is described in [opinion-tools](opinion-tools/README.md#from-community-posts-to-corrected-comments).
+
 See the [evaluation report](opinion-tools/data/issue-matrix/REPORT.md) (in Korean) for methods and limits.
 
 ## Research and integration references
