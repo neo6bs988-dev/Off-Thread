@@ -109,3 +109,15 @@ test('synthetic assumptions are separate, cached by case and isolated from guess
   assert.deepEqual(reveal(90,10).scenarios,reveal(20,80).scenarios);
   assert.ok(reveal(90,10).scenarios[0].tie<1);
 });
+
+test('reveal separates the binary example and preserves independent baseline',()=>{
+  const d=reveal(20,80);
+  assert.ok(d.example.independent<0 && d.example.paired>0);
+  assert.equal(d.topicCount,3);
+  for(const [i,s] of d.stress.entries()){
+    assert.deepEqual(s.independent,d.scenarios[i]);
+    assert.ok(s.low<=s.tagged.gain&&s.high>=s.tagged.gain);
+  }
+  d.stress[0].all.gain=50;
+  assert.ok(reveal(80,20).stress[0].all.gain<=1);
+});

@@ -7,7 +7,7 @@ const {normalizeYouTube} = require('../../core/normalize/observation');
 const {snapshot} = require('../../core/bridge/snapshot');
 const {stability} = require('../../core/analysis/stability');
 const {analyze,transitions} = require('../../core/analysis/sensitivity');
-const {uncertainty}=require('../../core/analysis/uncertainty');
+const {compare}=require('../../core/analysis/dependence');
 const {review} = require('../../core/analysis/review');
 
 const cases = new Map(require('./cases').map(item=>[item.id,prepare(item)]));
@@ -36,7 +36,9 @@ function analysis({binding,stance},target,fixture) {
   const input={target,revision:binding,y};
   const vectors=(confidence,other)=>y.flatMap((v,index)=>v===null?[]:[{index,p:[1,-1,0].map(c=>c===v ? confidence : other)}]);
   const batch={target,revision:binding,source:'synthetic',entries:vectors(.8,.1)};
-  const scenarios=[batch,{...batch,entries:vectors(.6,.2)}].map(b=>uncertainty(input,b,order,3));
+  const topic=batch.entries.filter(e=>fixture.rows[e.index][2]).map(e=>e.index);
+  const stress=[batch,{...batch,entries:vectors(.6,.2)}].map(b=>compare(input,b,order,3,topic));
+  const scenarios=stress.map(s=>s.independent);
   const priority=review(input,batch,
     {policy:'impact',metric:'improvement',order,k:3,budget:1})[0];
 
@@ -52,8 +54,16 @@ function analysis({binding,stance},target,fixture) {
   }));
   if (!priority || (radius.gain>=0 && single!==radius.singleMin) || original!==radius.original || frozen!==radius.frozen)
     throw new Error('Inconsistent lab analysis');
-  fixture.cache={binding,value:{changes,radius,single,review:priority,scenarios}};
+  fixture.cache={binding,value:{example:example(),changes,radius,single,review:priority,scenarios,stress,topicCount:topic.length}};
   return structuredClone(fixture.cache.value);
+}
+
+// Separate binary teaching example, unrelated to the selected discussion.
+function example(){
+  const meta={target:'binary',revision:'shared-v1'};
+  const entries=[.8,.6,.6].map((p,index)=>({index,p:[p,1-p,0]}));
+  const r=compare({...meta,y:[1,1,1]},{...meta,source:'synthetic',entries},[1,0,2],1,[1,2]);
+  return {independent:r.independent.gain,paired:r.tagged.gain};
 }
 
 function reveal(topic,support,id='lunch') {
