@@ -4,9 +4,9 @@ from urllib.parse import urlparse
 p=urlparse(os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy') or '')
 def con1():return websocket.create_connection('wss://relay.damus.io',timeout=30,http_proxy_host=p.hostname,http_proxy_port=p.port,proxy_type='http' if p.hostname else None,http_proxy_auth=(p.username,p.password) if p.username else None,sslopt={'ca_certs':os.path.expanduser('~/.ccr/ca-bundle.crt')} if p.hostname else {})
 def con():  # 서버가 바쁘면 503을 주므로 잠깐씩 쉬며 다시 건다
-    for a in range(12):
+    for a in range(60):
         try:return con1()
-        except Exception as e:time.sleep(4+2*a);er=e
+        except Exception as e:time.sleep(min(60,5+5*a));er=e
     raise er
 def ask(ws,f):
     ws.send(json.dumps(['REQ','x',f]));o=[]
