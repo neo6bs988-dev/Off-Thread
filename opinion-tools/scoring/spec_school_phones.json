@@ -23,8 +23,7 @@
  ],
  "issue": "school_phones",
  "correction": {
-  "axis": "stance",
-  "progressive": "none"
+  "axis": "stance"
  },
  "options": {
   "per_community": 90,
