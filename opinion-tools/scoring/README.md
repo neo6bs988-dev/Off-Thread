@@ -67,7 +67,7 @@ python3 point_stats.py missing points.json comments.json -o missing.json
 
 - [CORRECTED.md](CORRECTED.md) (Korean): `corrected_points.py` selects real posts so that their support share matches the estimated US opinion
 - [REPRESENTATIVE.md](REPRESENTATIVE.md) (Korean): `representative_comments.py` selects as many representative comments as the screen shows
-- [AXES.md](AXES.md) (Korean): notes on the axes
+- [AXES.md](AXES.md) (Korean): the common axes and their scoring rubric
 
 ## Files
 
