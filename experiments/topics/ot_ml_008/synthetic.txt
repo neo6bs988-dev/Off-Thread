@@ -1,0 +1,66 @@
+guns.safety|gun law owner firearm family right government|prevent shooting deaths and injuries|reduce firearm suicides and violence|public safety and violent crime
+guns.rights|gun law owner firearm family right government|constitutional rights and carrying firearms|constitutionally protected right|constitutional right to bear arms|self defense against intruders|protect my family and own firearms
+guns.enforcement|gun law owner firearm family right government|background checks for buyers|criminals bypass laws and illegal markets|enforce rules against law abiding owners
+school_phones.learning|device kid school student phone class home teacher parent call personal help math|distractions interrupt class and focus|students learn with educational apps|notifications and buzzing break concentration during lessons|learn better in class|attention to teachers and grades|calculators help follow math lessons
+school_phones.autonomy|device kid school student phone class home teacher parent call personal help math|students deserve freedom and choice|personal autonomy and individual rights|kids should manage their own devices|school control versus personal responsibility
+school_phones.emergency|device kid school student phone class home teacher parent call personal help math|call home during an emergency|reach parents during a lockdown|contact family in a crisis|notify parents of danger or a shooting|medical emergencies and urgent calls
+healthcare.access||uninsured patients cannot get treatment|universal access to doctors|coverage gaps for poor families
+healthcare.cost||taxpayers pay higher taxes|premiums and out of pocket costs|government spending and insurance bills
+healthcare.choice||choose my own doctor|choice of hospitals and insurance plans|freedom to select providers
+school_choice.options||parents choose better schools|educational alternatives for families|access to different programs
+school_choice.funding||drains money from public classrooms|district budgets and funding|public teacher jobs and resources
+school_choice.oversight||private school accountability standards|audits of taxpayer funds|curriculum quality oversight and transparency
+gambling.harm||addiction destroys families|problem gamblers lose their savings|compulsive betting creates debt
+gambling.liberty||adults can decide for themselves|personal freedom to spend money|individual choice of entertainment
+gambling.markets||tax revenue and legal operators|unregulated offshore betting sites|license bookmakers to stop illegal markets
+books.age||age appropriate reading material|mature content for younger children|suitable for elementary students
+books.freedom||censorship silences diverse voices|freedom to read and explore ideas|access to different perspectives
+books.authority||parents decide which books|librarians and teachers should choose|school board has the final say
+self_driving.safety||crashes and accidents from software failures|road safety compared with human drivers|pedestrians injured by faulty sensors
+self_driving.liability||who pays damages after a crash|insurance liability for manufacturers|legal responsibility when something fails
+self_driving.jobs||taxi drivers lose jobs|livelihood of truckers|replace workers and cut wages
+gaza.security||defense of a strategic ally|regional security and deterrence|protect allies from attacks
+gaza.civilian||civilian casualties and suffering|humanitarian aid for displaced families|protect human rights and children
+gaza.resources||taxpayer dollars needed at home|military budget and weapons stockpiles|spend money on domestic needs
+nuclear.supply||reliable baseload power for the grid|meet rising electricity demand|stable energy supply during blackouts
+nuclear.waste||radioactive waste storage|reactor meltdown and accident risk|radiation leaks and safety
+nuclear.climate||carbon emissions and climate change|replace fossil fuels and coal|low carbon electricity cuts greenhouse gases
+police.accountability||hold officers accountable for misconduct|victims can sue for damages|legal remedy against abuse of power
+police.safety||public safety and crime prevention|emergency response times|keep neighborhoods safe from violence
+police.workforce||recruitment and retention of officers|hesitate to act under pressure|police morale and working conditions
+ukraine.security||deter further invasion|defend sovereignty and protect allies|security of neighboring countries
+ukraine.escalation||escalation into wider war|peace talks and negotiations|prolong fighting and risk nuclear conflict
+ukraine.resources||cost to taxpayers at home|depletes military weapons stockpiles|domestic spending and defense budget
+tariffs.prices||higher prices for consumers|families pay more for goods|household purchasing power and inflation
+tariffs.industry||protect domestic manufacturing jobs|local factories compete with imports|bring production back home
+tariffs.retaliation||trading partners retaliate|trade war hurts exports|leverage in international negotiations
+drugs.health||addiction and dependency|impaired driving and accidents|health risks for teenagers
+drugs.justice||arrests and prison sentences|expunge criminal records|unfair policing and punishment
+drugs.market||tax revenue from licensed dispensaries|underground black market sales|quality control and product testing
+immigration.law||due process and legal hearings|enforcement of immigration laws|court orders and detention procedures
+immigration.family||separate parents from children|families torn apart|community ties and roots
+immigration.economy||labor shortages and wages|tax contributions and public services|impact on jobs and the economy
+trans_rights.fairness||fair competition and equal chances|competitive advantage in performance|fairness of rankings and records
+trans_rights.inclusion||inclusion and sense of belonging|discrimination and exclusion|opportunity to participate in sports
+trans_rights.criteria||eligibility rules for different sports|verification and testing requirements|age divisions and league standards
+religion.neutrality||separation of church and state|government endorsement of a faith|religious neutrality of public schools
+religion.expression||personal expression of faith|freedom to pray voluntarily|individual religious rights
+religion.pressure||peer pressure to participate|nonbelievers feel excluded|coercion and bullying of minorities
+death_penalty.errors||wrongful convictions of innocent people|irreversible mistakes by courts|new evidence proves innocence
+death_penalty.deterrence||deter future crimes|prevention of violent offenses|effect on murder rates
+death_penalty.justice||proportional punishment and justice|state power to take a life|moral justification for retribution
+abortion.autonomy||bodily autonomy and consent|personal choice over pregnancy|control of my own body
+abortion.fetal||rights of the unborn|moral status of a fetus|when human life begins
+abortion.care||access to medical care|delays in emergency treatment|patient health and safety risks
+remote_work.productivity||productivity and output per hour|focus without interruptions|finish tasks more efficiently
+remote_work.team||collaboration and communication|mentoring new employees|sharing ideas with colleagues
+remote_work.balance||commute time and transportation|work life balance|flexibility for childcare and family
+unions.conditions||higher wages and benefits|workplace safety and working conditions|reasonable hours and paid leave
+unions.power||collective bargaining power|worker representation and voice|hold leaders accountable
+unions.operations||strikes disrupt production|business operating costs|management flexibility and efficiency
+ai_rules.innovation|progress technological technology personal employee service product information data|compliance costs deter startups|barriers to entry and competition|innovation and technological progress|burdens slow development of new products
+ai_rules.privacy|progress technological technology personal employee service product information data|personal data collected without consent|privacy and surveillance|leaks of sensitive information
+ai_rules.jobs|progress technological technology personal employee service product information data|workers replaced by automation|job displacement and unemployment|retraining employees for new careers
+vaccines.public_health||reduce transmission and prevent outbreaks|protect vulnerable people|hospital capacity and public health
+vaccines.choice||individual choice and consent|bodily autonomy and personal freedom|right to refuse government coercion
+vaccines.exceptions||medical exemptions and exceptions|enforcement in schools and workplaces|eligibility requirements for employees
