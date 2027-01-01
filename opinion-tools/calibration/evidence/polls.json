@@ -1,0 +1,199 @@
+{
+ "polls": {
+  "tariffs": {
+   "share": 38.1,
+   "source": "random-12-issues"
+  },
+  "drugs": {
+   "share": 69.4,
+   "source": "random-12-issues"
+  },
+  "ai_rules": {
+   "share": 76.5,
+   "source": "random-12-issues"
+  },
+  "healthcare": {
+   "share": 66.7,
+   "source": "random-12-issues"
+  },
+  "unions": {
+   "share": 77.2,
+   "source": "random-12-issues"
+  },
+  "nuclear": {
+   "share": 60.2,
+   "source": "random-12-issues"
+  },
+  "school_choice": {
+   "share": 51.9,
+   "source": "random-12-issues"
+  },
+  "guns": {
+   "share": 57.1,
+   "source": "random-12-issues"
+  },
+  "gaza": {
+   "share": 39.4,
+   "source": "random-12-issues"
+  },
+  "death_penalty": {
+   "share": 52.1,
+   "source": "random-12-issues"
+  },
+  "ukraine": {
+   "share": 64.9,
+   "source": "random-12-issues"
+  },
+  "gambling": {
+   "share": 14.0,
+   "source": "random-12-issues"
+  },
+  "abortion": {
+   "question": "모두 또는 대부분의 경우 합법",
+   "support": 60,
+   "oppose": 38,
+   "share": 61.2,
+   "direction": 1,
+   "when": "2026-01",
+   "n": 8512,
+   "source": "https://www.pewresearch.org/politics/2026/03/12/majority-of-americans-continue-to-say-abortion-should-be-legal-in-all-or-most-cases/"
+  },
+  "immigration": {
+   "question": "불법 체류 이민자를 모두 추방",
+   "support": 39,
+   "oppose": 58,
+   "share": 40.2,
+   "direction": -1,
+   "when": "2026-06",
+   "n": 1001,
+   "source": "https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx"
+  },
+  "vaccines": {
+   "question": "정부가 부모에게 자녀 백신을 요구",
+   "support": 56,
+   "oppose": 40,
+   "share": 58.3,
+   "direction": 1,
+   "when": "2026-10",
+   "n": 1200,
+   "source": "https://news.gallup.com/poll/717203/perceived-importance-childhood-vaccines-edges.aspx"
+  },
+  "books": {
+   "question": "공립학교의 책 제한",
+   "support": 34,
+   "oppose": 65,
+   "share": 34.3,
+   "direction": -1,
+   "when": "2024-03",
+   "n": 4567,
+   "source": "https://knightfoundation.org/wp-content/uploads/2024/08/Americans-Views-on-Book-Restrictions-in-U.S.-Public-Schools-2024.pdf"
+  },
+  "religion": {
+   "question": "교실에 십계명 걸기",
+   "support": 50,
+   "oppose": 48,
+   "share": 51.0,
+   "direction": -1,
+   "when": "2026-04",
+   "n": null,
+   "source": "https://www.pewresearch.org/short-reads/2026/06/22/many-americans-favor-prayer-in-public-schools-but-few-think-it-should-be-mandatory/"
+  },
+  "school_phones": {
+   "question": "학교에서 하루 종일 휴대폰 금지",
+   "support": 48,
+   "oppose": 43,
+   "share": 52.7,
+   "direction": 0,
+   "when": "2026-05",
+   "n": 9750,
+   "source": "https://www.pewresearch.org/short-reads/2026/07/29/more-americans-now-support-than-oppose-all-day-school-cellphone-bans/"
+  },
+  "police": {
+   "question": "경찰의 면책 특권 없애기",
+   "support": 54,
+   "oppose": 31,
+   "share": 63.5,
+   "direction": 1,
+   "when": "2025-10",
+   "n": null,
+   "source": "https://blog.fiftyplusone.news/p/how-popular-are-marquee-dsa-policies"
+  },
+  "remote_work": {
+   "question": "원격으로 할 수 있는 일은 재택근무를 허용하게 하기",
+   "support": 72,
+   "oppose": 13,
+   "share": 84.7,
+   "direction": 1,
+   "when": "2026-10",
+   "n": 4659,
+   "source": "https://yougov.com/en-us/daily-results/20261029-2d337-3"
+  },
+  "trans_rights": {
+   "question": "트랜스젠더 선수를 태어난 성별 팀에서 뛰게 하기",
+   "support": 66,
+   "oppose": 15,
+   "share": 81.5,
+   "direction": -1,
+   "when": "2025-02",
+   "n": 2565,
+   "source": "https://www.pewresearch.org/wp-content/uploads/sites/20/2025/02/SR_24.02.26_transgender-policies_topline.pdf"
+  },
+  "self_driving": {
+   "question": "우리 도시의 무인 택시 허용",
+   "support": 32,
+   "oppose": 54,
+   "share": 37.2,
+   "direction": 0,
+   "when": "2024-12",
+   "n": 1110,
+   "source": "https://yougov.com/en-us/articles/51199-americans-warm-to-driverless-cars-though-skepticism-remains"
+  },
+  "same_sex_marriage": {
+   "question": "동성 결혼을 법으로 인정",
+   "support": 65,
+   "oppose": null,
+   "share": null,
+   "direction": 1,
+   "when": "2026-05",
+   "n": 1001,
+   "source": "https://news.gallup.com/poll/710810/support-lgbtq-issues-remains-down-peak"
+  },
+  "voting": {
+   "question": "투표할 때 사진 신분증 요구",
+   "support": 83,
+   "oppose": null,
+   "share": null,
+   "direction": -1,
+   "when": "2025-08",
+   "n": 3554,
+   "source": "https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/"
+  },
+  "meat": {
+   "question": "공장식 축산 금지",
+   "support": 45,
+   "oppose": null,
+   "share": null,
+   "direction": 1,
+   "when": "2026-02",
+   "n": null,
+   "source": "https://www.socialchangelab.org/research/factory-farming-attitudes.html"
+  }
+ },
+ "not_found": [
+  "housing",
+  "student_debt",
+  "free_speech"
+ ],
+ "held_out": [
+  "ai_school",
+  "assisted_dying",
+  "cars_transit",
+  "climate",
+  "dei",
+  "kids_social",
+  "min_wage",
+  "surveillance",
+  "ubi",
+  "wealth_tax"
+ ]
+}

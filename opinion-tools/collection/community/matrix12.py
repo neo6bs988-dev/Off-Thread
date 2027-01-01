@@ -8,6 +8,9 @@ for f in sorted(glob.glob('out/커뮤니티_*.db')):
         if a[:5] in('Lemmy','Stack'):a=a.split('/')[0]
         if os.path.basename(f)=='커뮤니티_레미.db':a='Lemmy'
         (C if b=='글' else T).setdefault(a,collections.Counter())[i]+=n;C.setdefault(a,collections.Counter())
+# 블루스카이와 노스트르는 기사 링크와 반복 글이 많아, 그것을 뺀 줄을 하나 더 둔다
+for f,a in(('블루스카이','Bluesky'),('노스트르','Nostr')):
+    if os.path.exists(f'out/커뮤니티_{f}.db'):C[a+' (링크·반복 글 빼고)']=collections.Counter(dict(sqlite3.connect(f'out/커뮤니티_{f}.db').execute("select i.issue,count(*) from post_issues i join post_meta m using(post_id) where m.stance_query is null and m.link_share=0 and m.repeat_n<3 group by 1")))
 for f in sorted(glob.glob('oldtag/*.csv')):
     k='(기존) '+os.path.basename(f)[:-4];C[k]=collections.Counter()
     for r in csv.reader(open(f)):

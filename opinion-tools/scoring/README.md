@@ -35,7 +35,7 @@ AI를 손으로 부를 때: `find spec.json c.json --db 폴더` → `prompts c.j
 댓글도 score_prompts()와 read_answer()로 채점해야 회색 점과 같은 기준이 된다.
 
 ## 결과
-- points[]: id(문자열), text, context(글이 달린 제목), group(학생/비학생/미상), group_confidence, genre, year, lang, source{name,url,license}, scores{축 id: -1~+1 또는 null}
+- points[]: id(문자열), text, context(글이 달린 제목), group(학생/비학생/미상), group_confidence, genre, year, lang, source{name,url,license}, on(주제에 대한 의견을 밝힌 글만 내보내므로 true), scores{축 id: -1~+1 또는 null}
 - null은 "글만 보고 알 수 없음". 0(가운데)과 다르다. 화면에서 그 축을 쓸 때는 빼고, 뺀 개수를 보여준다.
 - counts: matched(단어가 맞은 글), judged(읽은 글), failed(AI 답이 잘못돼 뺀 글), off_topic, points, null_by_axis
 - 분포는 DB에 있는 글의 분포다. 여론의 비율이 아니다.

@@ -31,6 +31,7 @@ class T(unittest.TestCase):
         self.assertEqual((r['counts']['off_topic'], r['counts']['points']), (2, 28))
         self.assertEqual(r['counts']['null_by_axis'], {'a': 0, 'b': 28})
         self.assertEqual(r['points'][0]['scores'], {'a': -0.5, 'b': None})
+        self.assertTrue(all(p['on'] is True for p in r['points']))
         self.assertNotIn('no', [p['id'] for p in r['points']])            # category는 cat이 아니다
         self.assertFalse(any(k[0] == '_' for p in r['points'] for k in p))
 

@@ -8,8 +8,12 @@ labels.json
 원글번호_*.csv
 *.xlsx
 *.db
-# 다시 배포해도 되는 자료(CC BY 4.0)만 예외
+# 다시 배포해도 되는 자료만 예외
 !data/uk-policy-questions.db
+!data/board-comments.db
+# fetch.py가 받은 글
+data/local/
+!data/issue-matrix/issue_matrix.db
 *.jsonl
 *.tar.gz
 raw/

@@ -4,3 +4,4 @@ set -e; N=${1:-7}; export DB_OUT=${DB_OUT:-./out/}; mkdir -p $DB_OUT
 python3 collect.py bsky --days $N & python3 collect.py se --days $N & python3 collect.py hn & python3 collect.py lemmy --sort TopWeek --minutes ${LEMMY_MIN:-30} & wait
 python3 prune.py; python3 parents.py; python3 stats.py
 for n in bluesky lemmy stackexchange hackernews; do python3 build.py $n; done
+# 거르기는 하지 않는다. 필요하면 quality/README.md를 볼 것

@@ -1,0 +1,659 @@
+{
+ "issues": 103,
+ "clusters": 26,
+ "pew": {
+  "items": 942,
+  "groups": 38,
+  "explained": [
+   0.552,
+   0.145,
+   0.081,
+   0.033,
+   0.02
+  ],
+  "text_predicts": [
+   0.18,
+   0.06,
+   0.39,
+   0.24,
+   0.27
+  ]
+ },
+ "axes": {
+  "안건 문장": {
+   "cv_r2": [
+    -0.26,
+    -0.241,
+    -0.222,
+    -0.245
+   ],
+   "nested_r2": 0.0,
+   "axes_picked": 0.0,
+   "p": 0.8911,
+   "axis1_by_community": [
+    1.2,
+    0.65,
+    0.55
+   ],
+   "axis1_vs": {
+    "축 1(진보–보수)": {
+     "n": 63,
+     "r": 0.4
+    },
+    "축 2(형편·학력)": {
+     "n": 12,
+     "r": -0.07
+    },
+    "축 3(종교·이민)": {
+     "n": 12,
+     "r": 0.49
+    },
+    "찬성률": {
+     "n": 103,
+     "r": -0.03
+    },
+    "진보 표시": {
+     "n": 103,
+     "r": 0.4
+    }
+   },
+   "ends": [
+    [
+     "decriminalize_hard",
+     "ice_abolish",
+     "dept_education",
+     "homework",
+     "data_centers",
+     "filibuster",
+     "court_expand",
+     "build_housing"
+    ],
+    [
+     "religion",
+     "trans_bathroom",
+     "trans_rights",
+     "death_penalty",
+     "school_choice",
+     "iran_strike",
+     "standard_tests",
+     "voter_id"
+    ]
+   ],
+   "q": 0.8911
+  },
+  "찬성 글 − 반대 글": {
+   "cv_r2": [
+    0.143,
+    -0.014,
+    -0.054,
+    -0.095
+   ],
+   "nested_r2": 0.143,
+   "axes_picked": 1.0,
+   "p": 0.001,
+   "axis1_by_community": [
+    1.41,
+    0.18,
+    0.24
+   ],
+   "axis1_vs": {
+    "축 1(진보–보수)": {
+     "n": 63,
+     "r": 0.58
+    },
+    "축 2(형편·학력)": {
+     "n": 12,
+     "r": -0.78
+    },
+    "축 3(종교·이민)": {
+     "n": 12,
+     "r": 0.74
+    },
+    "찬성률": {
+     "n": 103,
+     "r": 0.24
+    },
+    "진보 표시": {
+     "n": 103,
+     "r": 0.61
+    }
+   },
+   "ends": [
+    [
+     "filibuster",
+     "ice_abolish",
+     "abortion_pill",
+     "police",
+     "birthright",
+     "free_college",
+     "genocide",
+     "four_day"
+    ],
+    [
+     "gender_care",
+     "dept_education",
+     "books",
+     "tariffs",
+     "charter",
+     "christian_nation",
+     "doge",
+     "trans_rights"
+    ]
+   ],
+   "q": 0.005
+  },
+  "문장과 글을 이은 것": {
+   "cv_r2": [
+    0.042,
+    0.055,
+    -0.01,
+    -0.033
+   ],
+   "nested_r2": -0.006,
+   "axes_picked": 1.7,
+   "p": 0.003,
+   "axis1_by_community": [
+    1.62,
+    0.33,
+    0.47
+   ],
+   "axis1_vs": {
+    "축 1(진보–보수)": {
+     "n": 63,
+     "r": 0.63
+    },
+    "축 2(형편·학력)": {
+     "n": 12,
+     "r": -0.75
+    },
+    "축 3(종교·이민)": {
+     "n": 12,
+     "r": 0.76
+    },
+    "찬성률": {
+     "n": 103,
+     "r": 0.19
+    },
+    "진보 표시": {
+     "n": 103,
+     "r": 0.67
+    }
+   },
+   "ends": [
+    [
+     "ice_abolish",
+     "filibuster",
+     "police",
+     "birthright",
+     "four_day",
+     "abortion_pill",
+     "court_expand",
+     "healthcare"
+    ],
+    [
+     "religion",
+     "books",
+     "trans_rights",
+     "gender_care",
+     "christian_nation",
+     "doge",
+     "tariffs",
+     "charter"
+    ]
+   ],
+   "q": 0.0075
+  },
+  "조사 행렬에서 배운 축 5개": {
+   "cv_r2": [
+    -0.03,
+    -0.071,
+    -0.055,
+    -0.1
+   ],
+   "nested_r2": 0.0,
+   "axes_picked": 0.0,
+   "p": 0.6254,
+   "axis1_by_community": [
+    -0.06,
+    0.22,
+    0.53
+   ],
+   "axis1_vs": {
+    "축 1(진보–보수)": {
+     "n": 63,
+     "r": 0.04
+    },
+    "축 2(형편·학력)": {
+     "n": 12,
+     "r": 0.4
+    },
+    "축 3(종교·이민)": {
+     "n": 12,
+     "r": -0.03
+    },
+    "찬성률": {
+     "n": 103,
+     "r": -0.04
+    },
+    "진보 표시": {
+     "n": 103,
+     "r": 0.01
+    }
+   },
+   "ends": [
+    [
+     "data_centers",
+     "legacy_admission",
+     "tip_tax",
+     "right_to_work",
+     "gerrymander",
+     "ai_art",
+     "ice_masks",
+     "sanctuary"
+    ],
+    [
+     "unions",
+     "national_guard",
+     "standard_tests",
+     "charter",
+     "palestine_state",
+     "nuclear",
+     "socialism",
+     "college_worth"
+    ]
+   ],
+   "q": 0.7817
+  },
+  "조사 행렬의 축과 글의 주성분": {
+   "cv_r2": [
+    0.051,
+    0.121,
+    0.071,
+    0.034
+   ],
+   "nested_r2": 0.121,
+   "axes_picked": 2.0,
+   "p": 0.006,
+   "axis1_by_community": [
+    1.13,
+    0.03,
+    -0.01
+   ],
+   "axis1_vs": {
+    "축 1(진보–보수)": {
+     "n": 63,
+     "r": 0.5
+    },
+    "축 2(형편·학력)": {
+     "n": 12,
+     "r": -0.73
+    },
+    "축 3(종교·이민)": {
+     "n": 12,
+     "r": 0.6
+    },
+    "찬성률": {
+     "n": 103,
+     "r": 0.24
+    },
+    "진보 표시": {
+     "n": 103,
+     "r": 0.52
+    }
+   },
+   "ends": [
+    [
+     "filibuster",
+     "ice_abolish",
+     "abortion_pill",
+     "police",
+     "four_day",
+     "birthright",
+     "election_2020",
+     "welfare"
+    ],
+    [
+     "gender_care",
+     "greenland",
+     "doge",
+     "books",
+     "foreign_aid",
+     "dept_education",
+     "taiwan",
+     "tariffs"
+    ]
+   ],
+   "q": 0.01
+  },
+  "확인: 커뮤니티 말투를 뺀 찬성 글 − 반대 글": {
+   "cv_r2": [
+    0.036,
+    -0.017,
+    -0.088,
+    -0.116
+   ],
+   "nested_r2": 0.036,
+   "axes_picked": 1.0,
+   "p": 0.032,
+   "axis1_by_community": [
+    1.43,
+    0.36,
+    0.18
+   ],
+   "axis1_vs": {
+    "축 1(진보–보수)": {
+     "n": 63,
+     "r": 0.58
+    },
+    "축 2(형편·학력)": {
+     "n": 12,
+     "r": -0.68
+    },
+    "축 3(종교·이민)": {
+     "n": 12,
+     "r": 0.66
+    },
+    "찬성률": {
+     "n": 103,
+     "r": 0.2
+    },
+    "진보 표시": {
+     "n": 103,
+     "r": 0.58
+    }
+   },
+   "ends": [
+    [
+     "filibuster",
+     "ice_abolish",
+     "police",
+     "election_2020",
+     "abortion_pill",
+     "genocide",
+     "free_college",
+     "welfare"
+    ],
+    [
+     "dept_education",
+     "greenland",
+     "books",
+     "gender_care",
+     "foreign_aid",
+     "trans_rights",
+     "christian_nation",
+     "charter"
+    ]
+   ]
+  }
+ },
+ "error": {
+  "보정 안 한 글": {
+   "mean": 24.2,
+   "minus_raw": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minus_current": [
+    9.5,
+    7.0,
+    11.6
+   ]
+  },
+  "모두 50%": {
+   "mean": 17.0,
+   "minus_raw": [
+    -7.2,
+    -11.7,
+    -2.7
+   ],
+   "minus_current": [
+    2.3,
+    -0.4,
+    4.7
+   ]
+  },
+  "지금 식(진보 표시 씀)": {
+   "mean": 14.7,
+   "minus_raw": [
+    -9.5,
+    -11.6,
+    -7.0
+   ],
+   "minus_current": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "글만 넣은 릿지": {
+   "mean": 14.7,
+   "minus_raw": [
+    -9.5,
+    -12.7,
+    -5.9
+   ],
+   "minus_current": [
+    0.0,
+    -1.3,
+    1.3
+   ]
+  },
+  "진보 표시만(참고)": {
+   "mean": 14.9,
+   "minus_raw": [
+    -9.3,
+    -13.2,
+    -5.2
+   ],
+   "minus_current": [
+    0.2,
+    -2.0,
+    2.3
+   ]
+  },
+  "(가) 안건 문장": {
+   "mean": 24.2,
+   "minus_raw": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minus_current": [
+    9.5,
+    7.0,
+    11.6
+   ]
+  },
+  "(나) 안건 문장": {
+   "mean": 14.9,
+   "minus_raw": [
+    -9.3,
+    -12.5,
+    -5.8
+   ],
+   "minus_current": [
+    0.1,
+    -1.1,
+    1.5
+   ]
+  },
+  "(가) 찬성 글 − 반대 글": {
+   "mean": 22.8,
+   "minus_raw": [
+    -1.4,
+    -3.0,
+    0.3
+   ],
+   "minus_current": [
+    8.1,
+    5.5,
+    10.4
+   ]
+  },
+  "(나) 찬성 글 − 반대 글": {
+   "mean": 14.5,
+   "minus_raw": [
+    -9.7,
+    -13.1,
+    -6.0
+   ],
+   "minus_current": [
+    -0.2,
+    -1.7,
+    1.4
+   ]
+  },
+  "(가) 문장과 글을 이은 것": {
+   "mean": 25.0,
+   "minus_raw": [
+    0.9,
+    -1.2,
+    3.5
+   ],
+   "minus_current": [
+    10.3,
+    8.0,
+    12.5
+   ]
+  },
+  "(나) 문장과 글을 이은 것": {
+   "mean": 14.5,
+   "minus_raw": [
+    -9.7,
+    -13.1,
+    -6.1
+   ],
+   "minus_current": [
+    -0.2,
+    -1.7,
+    1.4
+   ]
+  },
+  "(가) 조사 행렬에서 배운 축 5개": {
+   "mean": 24.2,
+   "minus_raw": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "minus_current": [
+    9.5,
+    7.0,
+    11.6
+   ]
+  },
+  "(나) 조사 행렬에서 배운 축 5개": {
+   "mean": 14.5,
+   "minus_raw": [
+    -9.6,
+    -12.7,
+    -6.2
+   ],
+   "minus_current": [
+    -0.2,
+    -1.3,
+    1.0
+   ]
+  },
+  "(가) 조사 행렬의 축과 글의 주성분": {
+   "mean": 22.8,
+   "minus_raw": [
+    -1.4,
+    -2.8,
+    0.4
+   ],
+   "minus_current": [
+    8.1,
+    6.0,
+    10.0
+   ]
+  },
+  "(나) 조사 행렬의 축과 글의 주성분": {
+   "mean": 14.5,
+   "minus_raw": [
+    -9.6,
+    -13.1,
+    -6.0
+   ],
+   "minus_current": [
+    -0.2,
+    -1.6,
+    1.4
+   ]
+  },
+  "(가) 확인: 커뮤니티 말투를 뺀 찬성 글 − 반대 글": {
+   "mean": 23.7,
+   "minus_raw": [
+    -0.5,
+    -1.7,
+    0.7
+   ],
+   "minus_current": [
+    9.0,
+    6.2,
+    11.5
+   ]
+  },
+  "(나) 확인: 커뮤니티 말투를 뺀 찬성 글 − 반대 글": {
+   "mean": 14.2,
+   "minus_raw": [
+    -10.0,
+    -13.4,
+    -6.3
+   ],
+   "minus_current": [
+    -0.5,
+    -2.1,
+    1.2
+   ]
+  }
+ },
+ "pew_axes": [
+  [
+   "party:R",
+   "ideology:conservative",
+   "attend:weekly",
+   "…",
+   "ideology:liberal",
+   "party:D",
+   "relig:none"
+  ],
+  [
+   "race:black",
+   "income:<30k",
+   "educ:hs",
+   "…",
+   "educ:graduate",
+   "income:75k+",
+   "educ:bachelor"
+  ],
+  [
+   "marital:widowed",
+   "age:65+",
+   "party:D",
+   "…",
+   "age:18-29",
+   "marital:never",
+   "relig:none"
+  ],
+  [
+   "attend:never",
+   "relig:none",
+   "marital:widowed",
+   "…",
+   "race:black",
+   "attend:weekly",
+   "educ:bachelor"
+  ],
+  [
+   "relig:catholic",
+   "attend:monthly",
+   "marital:widowed",
+   "…",
+   "race:black",
+   "attend:never",
+   "marital:divorced"
+  ]
+ ]
+}
