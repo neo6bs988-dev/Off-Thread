@@ -16,7 +16,7 @@ We replaced the temporary correction (pulling toward 50%) with a formula from a 
 - The 95% ranges are wide, 36 to 42 pp on average. Only for two of the 12 issues, health coverage and gambling, can we say which side has the majority.
 - Bluesky clearly leans progressive (b 1.24, 0.40 to 2.10). Hacker News does not clearly lean either way (b 0.44, −0.30 to 1.18). Even so, including the direction did not reduce the error in this data.
 - The paper's two conditions cannot be solved reliably with 11 to 13 issues. In some cases there was no solution or it lay on the boundary (`paper_fit_range` in `result.json`). The paper used 436 electoral districts. The large error of this version does not mean that the paper's method is bad.
-- The new method met the criteria written in METHOD.md in advance (error no more than 1 pp worse, and a range that is right at least 80% of the time), so it became the default. The later [composition](../composition/) formula has since replaced it.
+- The new method met the criteria written in METHOD.md in advance (error no more than 1 pp worse, and a range that is right at least 80% of the time), so it became the default. It has since been replaced, first by the [composition](../composition/) formula and now by the [embedding axis](../embedding-axis/) formula.
 
 ## Limitations
 

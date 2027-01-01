@@ -6,7 +6,7 @@ import prepared_samples as ps
 
 AXES = [dict(id='stance', name='Stance', low='Against stricter gun control', high='For stricter gun control'),
         dict(id='aggression', name='Aggressiveness', low='Mild', high='Aggressive')]
-SPEC = dict(issue='guns', topic='Should US gun control be stricter?', axes=AXES, correction=dict(axis='stance', progressive='high'))
+SPEC = dict(issue='guns', topic='Should US gun control be stricter?', axes=AXES, correction=dict(axis='stance'))
 B, H, N = ['커뮤니티_' + x for x in ('블루스카이', '해커뉴스_사회이슈', '노스트르')]        # Bluesky, Hacker News, Nostr
 COMMENTS = [                                                                        # community, stance, aggressiveness, text
     (B, 1, -1, 'Background checks should cover every sale, including private ones.'),

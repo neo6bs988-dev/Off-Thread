@@ -22,4 +22,4 @@ To learn what explains the gap between support in community posts and US opinion
 
 `gss_matrix.py <table.pkl>` → `build_db.py` → `decompose.py` → `current_formula.py <calibration path>` → `variables.py` → `models.py` → `make_report.py`
 
-The current formula is in [`calibration/composition`](../../calibration/composition/), so pass the path of the `calibration` folder. The GSS table is the public 1972–2024 file reduced to 2014 and later.
+`current_formula.py` runs the previous formula in [`calibration/composition`](../../calibration/composition/), so pass the path of the `calibration` folder. The GSS table is the public 1972–2024 file reduced to 2014 and later.
