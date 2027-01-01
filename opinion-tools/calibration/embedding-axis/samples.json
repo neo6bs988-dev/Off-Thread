@@ -1,0 +1,398 @@
+{
+ "abortion": {
+  "poll": 61.2,
+  "before": [
+   61.3,
+   43.6,
+   77.5
+  ],
+  "after": [
+   58.3,
+   15.5,
+   91.4
+  ],
+  "axis_used": true,
+  "room": [
+   37,
+   34
+  ]
+ },
+ "ai_rules": {
+  "poll": 76.5,
+  "before": [
+   64.4,
+   48.3,
+   78.1
+  ],
+  "after": [
+   59.1,
+   15.9,
+   91.7
+  ],
+  "axis_used": false,
+  "room": [
+   43,
+   37
+  ]
+ },
+ "books": {
+  "poll": 34.3,
+  "before": [
+   32.1,
+   17.3,
+   48.6
+  ],
+  "after": [
+   34.7,
+   6.4,
+   80.5
+  ],
+  "axis_used": true,
+  "room": [
+   45,
+   41
+  ]
+ },
+ "death_penalty": {
+  "poll": 52.1,
+  "before": [
+   43.4,
+   25.9,
+   61.1
+  ],
+  "after": [
+   50.0,
+   12.5,
+   87.5
+  ],
+  "axis_used": true,
+  "room": [
+   35,
+   30
+  ]
+ },
+ "drugs": {
+  "poll": 69.4,
+  "before": [
+   63.6,
+   46.9,
+   79.3
+  ],
+  "after": [
+   60.9,
+   16.7,
+   92.4
+  ],
+  "axis_used": true,
+  "room": [
+   23,
+   21
+  ]
+ },
+ "gambling": {
+  "poll": 14.0,
+  "before": [
+   34.4,
+   19.1,
+   51.2
+  ],
+  "after": [
+   40.0,
+   8.1,
+   83.5
+  ],
+  "axis_used": false,
+  "room": [
+   36,
+   31
+  ]
+ },
+ "gaza": {
+  "poll": 39.4,
+  "before": [
+   32.6,
+   16.9,
+   49.5
+  ],
+  "after": [
+   35.9,
+   7.5,
+   79.4
+  ],
+  "axis_used": true,
+  "room": [
+   50,
+   45
+  ]
+ },
+ "guns": {
+  "poll": 57.1,
+  "before": [
+   55.9,
+   36.8,
+   72.5
+  ],
+  "after": [
+   50.6,
+   11.9,
+   88.6
+  ],
+  "axis_used": true,
+  "room": [
+   106,
+   116
+  ]
+ },
+ "healthcare": {
+  "poll": 66.7,
+  "before": [
+   67.9,
+   51.4,
+   83.1
+  ],
+  "after": [
+   65.8,
+   20.3,
+   93.5
+  ],
+  "axis_used": true,
+  "room": [
+   54,
+   51
+  ]
+ },
+ "immigration": {
+  "poll": 40.2,
+  "before": [
+   38.9,
+   23.0,
+   56.9
+  ],
+  "after": [
+   47.4,
+   10.4,
+   87.6
+  ],
+  "axis_used": true,
+  "room": [
+   55,
+   45
+  ]
+ },
+ "nuclear": {
+  "poll": 60.2,
+  "before": [
+   43.8,
+   27.5,
+   61.8
+  ],
+  "after": [
+   54.2,
+   13.3,
+   90.1
+  ],
+  "axis_used": true,
+  "room": [
+   50,
+   62
+  ]
+ },
+ "police": {
+  "poll": 63.5,
+  "before": [
+   66.6,
+   50.8,
+   81.5
+  ],
+  "after": [
+   65.4,
+   21.2,
+   93.0
+  ],
+  "axis_used": true,
+  "room": [
+   37,
+   36
+  ]
+ },
+ "religion": {
+  "poll": 51.0,
+  "before": [
+   36.0,
+   20.7,
+   52.2
+  ],
+  "after": [
+   40.0,
+   8.0,
+   83.6
+  ],
+  "axis_used": true,
+  "room": [
+   20,
+   18
+  ]
+ },
+ "remote_work": {
+  "poll": 84.7,
+  "before": [
+   63.6,
+   47.4,
+   78.8
+  ],
+  "after": [
+   60.3,
+   16.2,
+   92.3
+  ],
+  "axis_used": true,
+  "room": [
+   34,
+   31
+  ]
+ },
+ "school_choice": {
+  "poll": 51.9,
+  "before": [
+   37.4,
+   21.6,
+   53.9
+  ],
+  "after": [
+   43.0,
+   8.8,
+   85.5
+  ],
+  "axis_used": true,
+  "room": [
+   54,
+   47
+  ]
+ },
+ "school_phones": {
+  "poll": 52.7,
+  "before": [
+   63.6,
+   43.8,
+   79.7
+  ],
+  "after": [
+   59.4,
+   15.8,
+   91.9
+  ],
+  "axis_used": true,
+  "room": [
+   69,
+   62
+  ]
+ },
+ "self_driving": {
+  "poll": 37.2,
+  "before": [
+   49.0,
+   29.5,
+   70.1
+  ],
+  "after": [
+   50.2,
+   12.5,
+   87.6
+  ],
+  "axis_used": true,
+  "room": [
+   59,
+   61
+  ]
+ },
+ "tariffs": {
+  "poll": 38.1,
+  "before": [
+   33.5,
+   18.4,
+   51.2
+  ],
+  "after": [
+   37.1,
+   7.1,
+   82.0
+  ],
+  "axis_used": true,
+  "room": [
+   43,
+   39
+  ]
+ },
+ "trans_rights": {
+  "poll": 81.5,
+  "before": [
+   30.0,
+   16.1,
+   44.5
+  ],
+  "after": [
+   32.4,
+   6.4,
+   77.1
+  ],
+  "axis_used": true,
+  "room": [
+   57,
+   54
+  ]
+ },
+ "ukraine": {
+  "poll": 64.9,
+  "before": [
+   58.6,
+   39.6,
+   75.0
+  ],
+  "after": [
+   54.4,
+   14.8,
+   89.2
+  ],
+  "axis_used": true,
+  "room": [
+   54,
+   49
+  ]
+ },
+ "unions": {
+  "poll": 77.2,
+  "before": [
+   64.0,
+   49.3,
+   78.5
+  ],
+  "after": [
+   62.1,
+   17.3,
+   92.8
+  ],
+  "axis_used": true,
+  "room": [
+   34,
+   32
+  ]
+ },
+ "vaccines": {
+  "poll": 58.3,
+  "before": [
+   61.1,
+   42.1,
+   77.6
+  ],
+  "after": [
+   51.7,
+   12.3,
+   89.1
+  ],
+  "axis_used": true,
+  "room": [
+   39,
+   32
+  ]
+ }
+}
