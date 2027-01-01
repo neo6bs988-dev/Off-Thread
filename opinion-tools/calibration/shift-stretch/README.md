@@ -1,29 +1,31 @@
-# 치우침과 늘어남을 다른 안건에서 배우는 보정 (2026-12-31)
+# Correction that learns shift and stretch from other issues (2026-12-31)
 
-최신 논문의 식으로 임시 보정(50% 쪽으로 당기기)을 바꾸고 여론조사와 다시 비교했다. **더 정확해지지는 않았다. 새로 얻은 것은 안건마다의 95% 범위다.**
+We replaced the temporary correction (pulling toward 50%) with a formula from a recent paper and compared it with polls again. **It did not become more accurate. What we gained is a 95% range for each issue.**
 
-| 평균 오차(%p) | 무작위 12개 안건 | debate.org 14개(MRP 값) | debate.org 14개(전체 회원) |
+| Mean error (pp) | 12 random issues | 14 debate.org issues (MRP values) | 14 debate.org issues (all members) |
 |---|--:|--:|--:|
-| 보정 전 | 16.1 | 8.5 | 9.3 |
-| 모두 50% | 15.4 | 9.6 | 9.6 |
-| 지금까지 방식 | 8.4 | 7.3 | 8.1 |
-| **새 방법** | **9.2** | **7.5** | **8.4** |
-| 새 방법, 진보·보수 방향 없이 | 8.5 | 7.2 | 8.2 |
-| 논문에 더 가까운 판 | 10.7 | 18.0 | 20.0 |
-| 새 방법의 95% 범위에 조사 값이 든 안건 | 12 / 12 | 13 / 14 | 13 / 14 |
+| Before correction | 16.1 | 8.5 | 9.3 |
+| 50% for every issue | 15.4 | 9.6 | 9.6 |
+| Previous method | 8.4 | 7.3 | 8.1 |
+| **New method** | **9.2** | **7.5** | **8.4** |
+| New method without the progressive–conservative direction | 8.5 | 7.2 | 8.2 |
+| Version closer to the paper | 10.7 | 18.0 | 20.0 |
+| Issues whose poll value is inside the new method's 95% range | 12 / 12 | 13 / 14 | 13 / 14 |
 
-- 새 방법과 다른 방법의 차이는 모두 우연 범위다. 12개 안건에서 보정 전과의 차이는 −6.9(95%: −14.4 ~ +0.1), 지금까지 방식과의 차이는 +0.8(−2.4 ~ +4.1)이다.
-- 95% 범위는 평균 폭이 36~42%p로 넓다. 12개 안건 중 과반이 어느 쪽인지 말할 수 있는 것은 의료 보장과 도박 둘뿐이다.
-- 블루스카이는 뚜렷하게 진보 쪽이다(b 1.24, 0.40 ~ 2.10). 해커뉴스는 뚜렷하지 않다(b 0.44, −0.30 ~ 1.18). 그래도 방향을 빼는 쪽이 이 자료에서는 오차를 줄이지 못했다.
-- 논문의 두 조건은 안건 11~13개로는 안정적으로 풀리지 않았다. 해가 없거나 경계에 걸린 경우가 있다(`result.json`의 `paper_fit_range`). 논문은 선거구 436곳을 썼다. 이 판의 큰 오차는 논문 방법 자체가 나쁘다는 뜻이 아니다.
-- METHOD.md에 미리 적은 기준(오차가 1%p 넘게 나쁘지 않고 범위가 80% 이상 맞음)에 들어 기본 방법을 바꾼다.
+- All differences between the new method and the others are within chance. On the 12 issues the difference is −6.9 from the uncorrected values (95%: −14.4 to +0.1) and +0.8 from the previous method (−2.4 to +4.1).
+- The 95% ranges are wide, 36 to 42 pp on average. Only for two of the 12 issues, health coverage and gambling, can we say which side has the majority.
+- Bluesky clearly leans progressive (b 1.24, 0.40 to 2.10). Hacker News does not clearly lean either way (b 0.44, −0.30 to 1.18). Even so, including the direction did not reduce the error in this data.
+- The paper's two conditions cannot be solved reliably with 11 to 13 issues. In some cases there was no solution or it lay on the boundary (`paper_fit_range` in `result.json`). The paper used 436 electoral districts. The large error of this version does not mean that the paper's method is bad.
+- The new method met the criteria written in METHOD.md in advance (error no more than 1 pp worse, and a range that is right at least 80% of the time), so it became the default. It has since been replaced, first by the [composition](../composition/) formula and now by the [embedding axis](../embedding-axis/) formula.
 
-## 한계
-- 두 자료의 여론조사 값은 방법을 정하기 전에 이미 알고 있었다. 처음 보는 안건에서 확인해야 한다.
-- 12개 안건은 찬반이 드러난 글 407개뿐이고, 채점은 Claude가 한 번 했다. 채점 오차는 범위에 들어 있지 않다.
+## Limitations
 
-## 실행
-`pip install numpy scipy` → `python3 test_model.py`(가짜 자료로 확인) → `python3 evaluate.py`(약 50초, `result.json`)
+- The poll values for both datasets were known before the method was chosen. It has to be checked on issues it has never seen.
+- The 12 issues have only 407 posts with a stance, and Claude scored them once. Scoring error is not included in the ranges.
 
-- PAPERS.md: 읽은 논문과 읽은 범위
-- METHOD.md: 점수를 내기 전에 정한 식, 논문에서 바꾼 점, 판단 기준
+## Run
+
+`pip install numpy scipy` → `python3 test_model.py` (check with made-up data) → `python3 evaluate.py` (about 50 seconds, writes `result.json`)
+
+- PAPERS.md (Korean): papers read, and how much of each
+- METHOD.md (Korean): the formula, changes from the paper and decision criteria, all set before scoring

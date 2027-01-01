@@ -27,7 +27,20 @@ def test_one_side():
 
 def test_estimate():
     a, b = (cp.estimate(dict(b=(y, 20), h=(y, 20), t=(y, 20), n=(y, 20)), S) for y in (18, 4))
-    assert 0 < b['low'] < b['share'] < b['high'] < 1 and a['share'] > b['share']
+    assert 0 < b['low'] < b['share'] < b['high'] < 1 and a['share'] > b['share'] and not a['axis_used']
+
+
+def test_axis():
+    """임베딩 축을 쓰는 때와 못 쓰는 때, 찬반을 뒤집었을 때"""
+    def embed(ts): return [[1. if 'yes' in t else 0.] + [0.] * 383 for t in ts]
+    pt = lambda s, f=F[0]: dict(text='yes' if s > 0 else 'no', source=dict(file=f), scores=dict(stance=s))
+    few, ok = [pt(1)] * 9 + [pt(-1)] * 2, [pt(1)] * 9 + [pt(-1)] * 3
+    assert cp.vector(few, 'stance', embed) is None and cp.vector(few + [pt(-1, F[2])] * 5, 'stance', embed) is None      # 트루스소셜은 넣지 않는다
+    x = cp.vector(ok, 'stance', embed); assert x[0] == 1 and sum(map(abs, x)) == 1
+    g = cp.model.TRAIN['guns']; a = cp.estimate(g['cells'], S, g['x']); n = cp.estimate(g['cells'], S)
+    turned = cp.estimate({c: (m - y, m) for c, (y, m) in g['cells'].items()}, S, [-v for v in g['x']])
+    assert a['axis_used'] and not n['axis_used'] and a['share'] != n['share'] and abs(a['share'] + turned['share'] - 1) < .0011
+    assert abs(cp.estimate(dict(b=(0, 0), h=(0, 0), n=(0, 0)), S)['share'] - .5) < 1e-9
 
 
 def test_run():
