@@ -1,0 +1,167 @@
+issue	dim	group	support	oppose	org	dates	url	question
+abortion_pill	all	all	55	26	Pew	2026-01-20~26	https://www.pewresearch.org/politics/2026/03/12/majority-of-americans-say-medication-abortion-should-be-legal/	낙태약은 합법이어야
+abortion_pill	party	D	76	10	Pew	2026-01-20~26	https://www.pewresearch.org/politics/2026/03/12/majority-of-americans-say-medication-abortion-should-be-legal/	낙태약은 합법이어야
+abortion_pill	party	R	35	43	Pew	2026-01-20~26	https://www.pewresearch.org/politics/2026/03/12/majority-of-americans-say-medication-abortion-should-be-legal/	낙태약은 합법이어야
+ai_jobs	all	all	63	19	YouGov	2026-02 이전	https://www.realclearpolling.com/stories/analysis/americans-see-more-risk-than-reward-from-artificial-intelligence	AI가 일자리를 줄인다(반대: 영향 없음 12 + 늘린다 7)
+assault_ban	age	18-34	43		Gallup	2026-10-01~19	https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx	반자동 공격용 소총의 제조·소지·판매 금지
+assault_ban	age	35-54	53		Gallup	2026-10-01~19	https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx	반자동 공격용 소총의 제조·소지·판매 금지
+assault_ban	age	55+	61		Gallup	2026-10-01~19	https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx	반자동 공격용 소총의 제조·소지·판매 금지
+assault_ban	all	all	54	44	Gallup	2026-10-01~19	https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx	반자동 공격용 소총의 제조·소지·판매 금지
+assault_ban	party	D	75		Gallup	2026-10-01~19	https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx	반자동 공격용 소총의 제조·소지·판매 금지
+assault_ban	party	I	52		Gallup	2026-10-01~19	https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx	반자동 공격용 소총의 제조·소지·판매 금지
+assault_ban	party	R	28		Gallup	2026-10-01~19	https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx	반자동 공격용 소총의 제조·소지·판매 금지
+assault_ban	sex	F	70		Gallup	2026-10-01~19	https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx	반자동 공격용 소총의 제조·소지·판매 금지
+assault_ban	sex	M	36		Gallup	2026-10-01~19	https://news.gallup.com/poll/716537/majorities-favor-stricter-gun-laws-assault-rifle-ban.aspx	반자동 공격용 소총의 제조·소지·판매 금지
+birthright	all	all	68	32	Marquette	2026-05-20~26	https://law.marquette.edu/assets/community/poll/MLSPSC32/MLSPSC32PressRelease_CourtIssues.pdf	대법원이 출생 시민권을 인정해야 하나(반대: 대통령이 제한 가능)
+birthright	party	D	91	9	Marquette	2026-05-20~26	https://law.marquette.edu/assets/community/poll/MLSPSC32/MLSPSC32PressRelease_CourtIssues.pdf	대법원이 출생 시민권을 인정해야 하나(반대: 대통령이 제한 가능)
+birthright	party	I	71	29	Marquette	2026-05-20~26	https://law.marquette.edu/assets/community/poll/MLSPSC32/MLSPSC32PressRelease_CourtIssues.pdf	대법원이 출생 시민권을 인정해야 하나(반대: 대통령이 제한 가능)
+birthright	party	R	43	57	Marquette	2026-05-20~26	https://law.marquette.edu/assets/community/poll/MLSPSC32/MLSPSC32PressRelease_CourtIssues.pdf	대법원이 출생 시민권을 인정해야 하나(반대: 대통령이 제한 가능)
+body_cameras	all	all	92	8	Cato-YouGov	2015-11-19~24	https://www.cato.org/survey-reports/cato/yougov-poll-92-support-police-body-cameras-55-willing-pay-more-taxes-equip	경찰 몸 카메라 의무화
+border_wall	all	all	36	52	WaPo-Ipsos	2025-06-06~10	https://www.ipsos.com/sites/default/files/ct/news/documents/2025-06/Washington%20Post_Ipsos_budget%20bill_poll_June%202025.pdf	국경 장벽에 500억 달러
+campaign_money	all	all	72	11	Pew	2023-07-10~16	https://www.pewresearch.org/short-reads/2023/10/23/7-facts-about-americans-views-of-money-in-politics/	선거에 쓰는 돈에 한도가 있어야
+college_worth	all	all	33	63	NBC	2025-10-24~28	https://www.aol.com/articles/vast-majority-americans-4-college-151629304.html	4년제 대학은 돈만큼의 값어치가 있다(등록 유권자)
+college_worth	educ	college	46		NBC	2025-10-24~28	https://www.aol.com/articles/vast-majority-americans-4-college-151629304.html	4년제 대학은 돈만큼의 값어치가 있다(등록 유권자)
+college_worth	educ	noncollege	26	71	NBC	2025-10-24~28	https://www.aol.com/articles/vast-majority-americans-4-college-151629304.html	4년제 대학은 돈만큼의 값어치가 있다(등록 유권자)
+college_worth	party	D	47		NBC	2025-10-24~28	https://www.aol.com/articles/vast-majority-americans-4-college-151629304.html	4년제 대학은 돈만큼의 값어치가 있다(등록 유권자)
+college_worth	party	I	32	62	NBC	2025-10-24~28	https://www.aol.com/articles/vast-majority-americans-4-college-151629304.html	4년제 대학은 돈만큼의 값어치가 있다(등록 유권자)
+college_worth	party	R	22	74	NBC	2025-10-24~28	https://www.aol.com/articles/vast-majority-americans-4-college-151629304.html	4년제 대학은 돈만큼의 값어치가 있다(등록 유권자)
+concealed_carry	all	all	24		Pew	2023-06	https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/	허가 없이 총을 숨겨 지니기
+concealed_carry	party	D	9		Pew	2023-06	https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/	허가 없이 총을 숨겨 지니기
+concealed_carry	party	R	40		Pew	2023-06	https://www.pewresearch.org/politics/2023/06/28/americans-views-of-specific-gun-policy-proposals/	허가 없이 총을 숨겨 지니기
+contraception	all	all	84		Navigator	2024-06 발표	https://thefulcrum.us/governance-legislation/support-for-access-to-contraceptives	피임은 합법이어야(등록 유권자, 권리 보장과 물음이 조금 다름)
+court_expand	all	all	50	50	Marquette	2026-05-20~26	https://law.marquette.edu/assets/community/poll/MLSPSC32/MLSPSC32PressRelease_CourtIssues.pdf	연방 대법관 수 늘리기
+court_expand	party	D	62	38	Marquette	2026-05-20~26	https://law.marquette.edu/assets/community/poll/MLSPSC32/MLSPSC32PressRelease_CourtIssues.pdf	연방 대법관 수 늘리기
+court_expand	party	R	39	61	Marquette	2026-05-20~26	https://law.marquette.edu/assets/community/poll/MLSPSC32/MLSPSC32PressRelease_CourtIssues.pdf	연방 대법관 수 늘리기
+covid_mandate	all	all	65		Harvard	2024-03-21~04-02	https://hsph.harvard.edu/news/poll-majority-of-americans-say-key-covid-19-policies-were-a-good-idea-but-views-of-individual-policies-vary/	의료인 백신 의무화는 좋은 생각이었나
+data_centers	age	18-29	70		Annenberg	2026-06-16~07-19	https://www.annenbergpublicpolicycenter.org/opposition-to-local-data-centers-rises-sharply/	우리 동네 새 데이터센터에 반대
+data_centers	age	65+	57		Annenberg	2026-06-16~07-19	https://www.annenbergpublicpolicycenter.org/opposition-to-local-data-centers-rises-sharply/	우리 동네 새 데이터센터에 반대
+data_centers	all	all	61	14	Annenberg	2026-06-16~07-19	https://www.annenbergpublicpolicycenter.org/opposition-to-local-data-centers-rises-sharply/	우리 동네 새 데이터센터에 반대
+data_centers	party	D	69		Annenberg	2026-06-16~07-19	https://www.annenbergpublicpolicycenter.org/opposition-to-local-data-centers-rises-sharply/	우리 동네 새 데이터센터에 반대
+data_centers	party	I	53		Annenberg	2026-06-16~07-19	https://www.annenbergpublicpolicycenter.org/opposition-to-local-data-centers-rises-sharply/	우리 동네 새 데이터센터에 반대
+data_centers	party	R	54		Annenberg	2026-06-16~07-19	https://www.annenbergpublicpolicycenter.org/opposition-to-local-data-centers-rises-sharply/	우리 동네 새 데이터센터에 반대
+defund_police	all	all	26	51	YouGov	2020-06-21~23	https://yougov.com/en-us/articles/30569-more-americans-support-reallocating-police-funds	경찰 예산 줄이기(defund)
+dept_education	all	all	25	55	New America	2025-02-21~25	https://newamerica.org/education-policy/edcentral/trumps-proposal-to-dismantle-ed-unpopular-among-americans	연방 교육부 없애기
+dp_fair	all	all	47	50	Gallup	2023-10-02~23	https://news.gallup.com/poll/513806/new-low-say-death-penalty-fairly-applied.aspx	사형은 공정하게 집행되나
+dp_fair	party	D	28		Gallup	2023-10-02~23	https://news.gallup.com/poll/513806/new-low-say-death-penalty-fairly-applied.aspx	사형은 공정하게 집행되나
+dp_fair	party	I	46		Gallup	2023-10-02~23	https://news.gallup.com/poll/513806/new-low-say-death-penalty-fairly-applied.aspx	사형은 공정하게 집행되나
+dp_fair	party	R	68		Gallup	2023-10-02~23	https://news.gallup.com/poll/513806/new-low-say-death-penalty-fairly-applied.aspx	사형은 공정하게 집행되나
+drug_prices	all	all	85		KFF	2024-08-26~09-04	https://kff.org/health-costs/public-opinion-on-prescription-drugs-and-their-prices/	연방 정부가 메디케어 약값 협상
+drug_prices	party	D	90		KFF	2024-08-26~09-04	https://kff.org/health-costs/public-opinion-on-prescription-drugs-and-their-prices/	연방 정부가 메디케어 약값 협상
+drug_prices	party	I	87		KFF	2024-08-26~09-04	https://kff.org/health-costs/public-opinion-on-prescription-drugs-and-their-prices/	연방 정부가 메디케어 약값 협상
+drug_prices	party	R	79		KFF	2024-08-26~09-04	https://kff.org/health-costs/public-opinion-on-prescription-drugs-and-their-prices/	연방 정부가 메디케어 약값 협상
+electoral_college	age	18-49	66		Pew	2024-08-26~09-02	https://www.pewresearch.org/short-reads/2024/09/25/majority-of-americans-continue-to-favor-moving-away-from-electoral-college/	전국 득표로 대통령 뽑기
+electoral_college	age	50+	59		Pew	2024-08-26~09-02	https://www.pewresearch.org/short-reads/2024/09/25/majority-of-americans-continue-to-favor-moving-away-from-electoral-college/	전국 득표로 대통령 뽑기
+electoral_college	all	all	63	35	Pew	2024-08-26~09-02	https://www.pewresearch.org/short-reads/2024/09/25/majority-of-americans-continue-to-favor-moving-away-from-electoral-college/	전국 득표로 대통령 뽑기
+electoral_college	party	D	80		Pew	2024-08-26~09-02	https://www.pewresearch.org/short-reads/2024/09/25/majority-of-americans-continue-to-favor-moving-away-from-electoral-college/	전국 득표로 대통령 뽑기
+electoral_college	party	R	46	53	Pew	2024-08-26~09-02	https://www.pewresearch.org/short-reads/2024/09/25/majority-of-americans-continue-to-favor-moving-away-from-electoral-college/	전국 득표로 대통령 뽑기
+epstein	all	all	80	7	YouGov	2025-11-15~17	https://yougov.com/en-us/articles/53427-bipartisan-majorities-want-government-to-release-jeffrey-epstein-records-november-15-17-2025-economist-yougov-poll	엡스타인 문서 모두 공개
+epstein	party	D	91		YouGov	2025-11-15~17	https://yougov.com/en-us/articles/53427-bipartisan-majorities-want-government-to-release-jeffrey-epstein-records-november-15-17-2025-economist-yougov-poll	엡스타인 문서 모두 공개
+epstein	party	I	83		YouGov	2025-11-15~17	https://yougov.com/en-us/articles/53427-bipartisan-majorities-want-government-to-release-jeffrey-epstein-records-november-15-17-2025-economist-yougov-poll	엡스타인 문서 모두 공개
+epstein	party	R	67		YouGov	2025-11-15~17	https://yougov.com/en-us/articles/53427-bipartisan-majorities-want-government-to-release-jeffrey-epstein-records-november-15-17-2025-economist-yougov-poll	엡스타인 문서 모두 공개
+free_college	age	18-29	73		Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
+free_college	age	65+	51		Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
+free_college	all	all	63	36	Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
+free_college	party	D	85		Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
+free_college	party	R	36	63	Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
+free_college	race	asian	69		Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
+free_college	race	black	86		Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
+free_college	race	hispanic	82		Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
+free_college	race	white	53		Pew	2021-07-08~18	https://www.pewresearch.org/short-reads/2021/08/11/democrats-overwhelmingly-favor-free-college-tuition-while-republicans-are-divided-by-age-education/	공립 대학 등록금 무료
+gambling_ads	all	all	58	27.2	Sacred Heart	2026-02-02~05	https://www.sacredheart.edu/media/shu-media/press-room-2026/SHU-2026-Nationwide-Sports-Gambling-Poll-Report-ADA.pdf	경기 중 스포츠 도박 광고 제한(금지보다 약한 물음)
+gender_care	all	all	56		Pew	2025-02-10~17	https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/	미성년자 성전환 의료 금지
+gender_care	party	D	35		Pew	2025-02-10~17	https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/	미성년자 성전환 의료 금지
+gender_care	party	R	79		Pew	2025-02-10~17	https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/	미성년자 성전환 의료 금지
+gerrymander	all	all	69	9	YouGov	2025-08-01~04	https://yougov.com/en-us/articles/52740-large-majorities-americans-say-gerrymandering-major-problem-unfair-should-be-illegal-redistricting-texas-california-poll	당파적 게리맨더링은 불법이어야 하나
+gerrymander	party	D	80	7	YouGov	2025-08-01~04	https://yougov.com/en-us/articles/52740-large-majorities-americans-say-gerrymandering-major-problem-unfair-should-be-illegal-redistricting-texas-california-poll	당파적 게리맨더링은 불법이어야 하나
+gerrymander	party	I	69	6	YouGov	2025-08-01~04	https://yougov.com/en-us/articles/52740-large-majorities-americans-say-gerrymandering-major-problem-unfair-should-be-illegal-redistricting-texas-california-poll	당파적 게리맨더링은 불법이어야 하나
+gerrymander	party	R	57	14	YouGov	2025-08-01~04	https://yougov.com/en-us/articles/52740-large-majorities-americans-say-gerrymandering-major-problem-unfair-should-be-illegal-redistricting-texas-california-poll	당파적 게리맨더링은 불법이어야 하나
+greenland	all	all	37	55	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	그린란드를 사기(등록 유권자)
+greenland	party	D	9	85	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	그린란드를 사기(등록 유권자)
+greenland	party	I	36	58	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	그린란드를 사기(등록 유권자)
+greenland	party	R	67	22	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	그린란드를 사기(등록 유권자)
+greenland	sex	F	26	66	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	그린란드를 사기(등록 유권자)
+greenland	sex	M	50	42	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	그린란드를 사기(등록 유권자)
+h1b	all	all	59	28	WSJ	2025-01-09~14	https://publicpulse.stanford.edu/reports/immigration/visas-immigrant-workers	H-1B 비자 늘리기(등록 유권자)
+ice_abolish	all	all	50	39	YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 없애기
+ice_abolish	party	I	52		YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 없애기
+ice_abolish	party	R	23	68	YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 없애기
+ice_masks	all	all	59	31	YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 요원이 얼굴을 가리는 마스크를 못 쓰게
+ice_masks	party	D	87		YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 요원이 얼굴을 가리는 마스크를 못 쓰게
+ice_masks	party	I	68		YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 요원이 얼굴을 가리는 마스크를 못 쓰게
+ice_masks	party	R	20	65	YouGov	2026-02-27~03-02	https://yougov.com/en-us/articles/54225-support-for-abolishing-ice-reaches-50-percent-february-27-march-2-2026-economist-yougov-poll	ICE 요원이 얼굴을 가리는 마스크를 못 쓰게
+impeach	all	all	48	41	YouGov	2026-11-04	https://yougov.com/en-us/daily-results/20261104-4d626-3	의원들이 탄핵·파면을 요구하는 것을 지지하나
+iran_strike	age	18-29	36	64	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+iran_strike	all	all	44	56	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+iran_strike	party	D	14	86	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+iran_strike	party	I	39	61	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+iran_strike	party	R	84	16	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+iran_strike	race	black	32	68	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+iran_strike	race	hispanic	40	60	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+iran_strike	race	white	48	52	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+iran_strike	sex	F	41	59	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+iran_strike	sex	M	48	52	Marist	2026-03 초	https://www.npr.org/2026/03/06/nx-s1-5737627/iran-us-military-poll-trump-approval	미국의 이란 군사 행동
+legacy_admission	all	all	75		Pew	2022-03-07~13	https://www.weforum.org/stories/education-and-skills/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/	가족이 다녔는지를 입시에 넣으면 안 된다
+legacy_admission	race	asian	59		Pew	2022-03-07~13	https://www.weforum.org/stories/education-and-skills/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/	가족이 다녔는지를 입시에 넣으면 안 된다
+legacy_admission	race	black	62		Pew	2022-03-07~13	https://www.weforum.org/stories/education-and-skills/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/	가족이 다녔는지를 입시에 넣으면 안 된다
+legacy_admission	race	hispanic	67		Pew	2022-03-07~13	https://www.weforum.org/stories/education-and-skills/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/	가족이 다녔는지를 입시에 넣으면 안 된다
+legacy_admission	race	white	80		Pew	2022-03-07~13	https://www.weforum.org/stories/education-and-skills/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/	가족이 다녔는지를 입시에 넣으면 안 된다
+low_birthrate	all	all	32	59	Yahoo-YouGov	2025-04-25~28	https://www.yahoo.com/news/poll-elon-musk-is-obsessed-with-americas-falling-birth-rate-everyday-americans-not-so-much-120056145.html	떨어지는 출생률이 걱정되나
+mail_voting	all	all	58		Pew	2025-08-04~10	https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/	원하는 유권자 누구나 우편 투표
+mail_voting	party	D	83		Pew	2025-08-04~10	https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/	원하는 유권자 누구나 우편 투표
+mail_voting	party	R	32	68	Pew	2025-08-04~10	https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/	원하는 유권자 누구나 우편 투표
+mask_mandate	all	all	68		YouGov	2025-03-03~05	https://yougov.com/en-us/articles/51911-five-years-after-what-americans-think-about-covid-19-pandemic-poll	실내 마스크 의무화는 옳은 결정이었나
+mask_mandate	party	D	89		YouGov	2025-03-03~05	https://yougov.com/en-us/articles/51911-five-years-after-what-americans-think-about-covid-19-pandemic-poll	실내 마스크 의무화는 옳은 결정이었나
+mask_mandate	party	R	46		YouGov	2025-03-03~05	https://yougov.com/en-us/articles/51911-five-years-after-what-americans-think-about-covid-19-pandemic-poll	실내 마스크 의무화는 옳은 결정이었나
+nato	all	all	68		Chicago Council	2026-06-05~08	https://globalaffairs.org/research/public-opinion-survey/strong-bipartisan-support-nato-ahead-2026-summit	나토에 대한 약속을 유지하거나 늘리기(남기·떠나기와 물음이 조금 다름)
+nato	party	D	86		Chicago Council	2026-06-05~08	https://globalaffairs.org/research/public-opinion-survey/strong-bipartisan-support-nato-ahead-2026-summit	나토에 대한 약속을 유지하거나 늘리기(남기·떠나기와 물음이 조금 다름)
+nato	party	I	67		Chicago Council	2026-06-05~08	https://globalaffairs.org/research/public-opinion-survey/strong-bipartisan-support-nato-ahead-2026-summit	나토에 대한 약속을 유지하거나 늘리기(남기·떠나기와 물음이 조금 다름)
+nato	party	R	55		Chicago Council	2026-06-05~08	https://globalaffairs.org/research/public-opinion-survey/strong-bipartisan-support-nato-ahead-2026-summit	나토에 대한 약속을 유지하거나 늘리기(남기·떠나기와 물음이 조금 다름)
+obamacare	all	all	61	38	KFF	2026-09-16~21	https://files.kff.org/attachment/topline-kff-health-tracking-poll-october-2026.pdf	건강보험개혁법에 호의적인가
+palestine_state	all	all	58		Reuters-Ipsos	2025-08-13~16	https://www.aljazeera.com/news/2025/8/20/most-americans-support-international-recognition-of-palestine-poll	모든 유엔 회원국이 팔레스타인을 나라로 인정해야
+palestine_state	party	D	78		Reuters-Ipsos	2025-08-13~16	https://www.aljazeera.com/news/2025/8/20/most-americans-support-international-recognition-of-palestine-poll	모든 유엔 회원국이 팔레스타인을 나라로 인정해야
+palestine_state	party	R	41		Reuters-Ipsos	2025-08-13~16	https://www.aljazeera.com/news/2025/8/20/most-americans-support-international-recognition-of-palestine-poll	모든 유엔 회원국이 팔레스타인을 나라로 인정해야
+prediction_markets	all	all	59		Ipsos	2026-02-27~03-01	https://www.ipsos.com/en-us/americans-view-prediction-markets-closer-gambling	온라인 도박처럼 규제하는 것이 좋다
+proof_citizenship	all	all	83	15	Gallup	2024-10-01~12	https://news.gallup.com/poll/652523/americans-endorse-early-voting-voter-verification.aspx	처음 등록할 때 시민권 증명
+proof_citizenship	party	D	66		Gallup	2024-10-01~12	https://news.gallup.com/poll/652523/americans-endorse-early-voting-voter-verification.aspx	처음 등록할 때 시민권 증명
+proof_citizenship	party	I	84		Gallup	2024-10-01~12	https://news.gallup.com/poll/652523/americans-endorse-early-voting-voter-verification.aspx	처음 등록할 때 시민권 증명
+proof_citizenship	party	R	96		Gallup	2024-10-01~12	https://news.gallup.com/poll/652523/americans-endorse-early-voting-voter-verification.aspx	처음 등록할 때 시민권 증명
+psychedelics	all	all	23		RAND	2025	https://www.rand.org/pubs/research_reports/RRA4334-2.html	실로시빈 버섯의 합법 사용(반대 값은 요약에 없음)
+public_broadcast	all	all	24	43	Pew	2025-03-10~16	https://www.pewresearch.org/short-reads/2025/03/26/americans-more-likely-to-support-than-oppose-continuing-federal-funding-for-npr-and-pbs/	NPR·PBS 연방 지원 끊기
+public_broadcast	party	D	5	69	Pew	2025-03-10~16	https://www.pewresearch.org/short-reads/2025/03/26/americans-more-likely-to-support-than-oppose-continuing-federal-funding-for-npr-and-pbs/	NPR·PBS 연방 지원 끊기
+public_broadcast	party	R	44	19	Pew	2025-03-10~16	https://www.pewresearch.org/short-reads/2025/03/26/americans-more-likely-to-support-than-oppose-continuing-federal-funding-for-npr-and-pbs/	NPR·PBS 연방 지원 끊기
+ranked_choice	all	all	66		UMD PPC	2026 (기사 2026-10-15)	https://fairvote.org/survey-americans-want-ranked-choice-voting-in-congressional-elections/	의회 선거에 순위 투표(반대 값은 기사에 없음)
+ranked_choice	party	D	70		UMD PPC	2026 (기사 2026-10-15)	https://fairvote.org/survey-americans-want-ranked-choice-voting-in-congressional-elections/	의회 선거에 순위 투표(반대 값은 기사에 없음)
+ranked_choice	party	R	64		UMD PPC	2026 (기사 2026-10-15)	https://fairvote.org/survey-americans-want-ranked-choice-voting-in-congressional-elections/	의회 선거에 순위 투표(반대 값은 기사에 없음)
+reparations	age	18-29	45		Pew	2021-10-04~17	https://www.pewresearch.org/short-reads/2022/11/28/black-and-white-americans-are-far-apart-in-their-views-of-reparations-for-slavery/	노예의 후손에게 갚아야 하나
+reparations	age	65+	18		Pew	2021-10-04~17	https://www.pewresearch.org/short-reads/2022/11/28/black-and-white-americans-are-far-apart-in-their-views-of-reparations-for-slavery/	노예의 후손에게 갚아야 하나
+reparations	all	all	30	68	Pew	2021-10-04~17	https://www.pewresearch.org/short-reads/2022/11/28/black-and-white-americans-are-far-apart-in-their-views-of-reparations-for-slavery/	노예의 후손에게 갚아야 하나
+reparations	party	D	48	49	Pew	2021-10-04~17	https://www.pewresearch.org/short-reads/2022/11/28/black-and-white-americans-are-far-apart-in-their-views-of-reparations-for-slavery/	노예의 후손에게 갚아야 하나
+reparations	party	R	8	91	Pew	2021-10-04~17	https://www.pewresearch.org/short-reads/2022/11/28/black-and-white-americans-are-far-apart-in-their-views-of-reparations-for-slavery/	노예의 후손에게 갚아야 하나
+reparations	race	black	77		Pew	2021-10-04~17	https://www.pewresearch.org/short-reads/2022/11/28/black-and-white-americans-are-far-apart-in-their-views-of-reparations-for-slavery/	노예의 후손에게 갚아야 하나
+reparations	race	white	18		Pew	2021-10-04~17	https://www.pewresearch.org/short-reads/2022/11/28/black-and-white-americans-are-far-apart-in-their-views-of-reparations-for-slavery/	노예의 후손에게 갚아야 하나
+same_sex	all	all	65		Gallup	2026-05-01~17	https://news.gallup.com/poll/710810/support-lgbtq-issues-remains-down-peak.aspx	동성 결혼을 법으로 인정
+same_sex	party	D	87		Gallup	2026-05-01~17	https://news.gallup.com/poll/710810/support-lgbtq-issues-remains-down-peak.aspx	동성 결혼을 법으로 인정
+same_sex	party	I	67		Gallup	2026-05-01~17	https://news.gallup.com/poll/710810/support-lgbtq-issues-remains-down-peak.aspx	동성 결혼을 법으로 인정
+same_sex	party	R	37		Gallup	2026-05-01~17	https://news.gallup.com/poll/710810/support-lgbtq-issues-remains-down-peak.aspx	동성 결혼을 법으로 인정
+sanctuary	all	all	54	43	Gallup	2026-06-01~15	https://news.gallup.com/poll/712289/americans-support-immigration-down-strong.aspx	피난처 도시 금지(뒤집음)
+social_moderation	all	all	60		Pew	2025-02-24~03-02	https://www.pewresearch.org/short-reads/2025/04/14/support-dips-for-us-government-tech-companies-restricting-false-or-violent-online-content/	IT 회사가 거짓 정보를 제한해야
+social_moderation	party	D	73		Pew	2025-02-24~03-02	https://www.pewresearch.org/short-reads/2025/04/14/support-dips-for-us-government-tech-companies-restricting-false-or-violent-online-content/	IT 회사가 거짓 정보를 제한해야
+social_moderation	party	R	47		Pew	2025-02-24~03-02	https://www.pewresearch.org/short-reads/2025/04/14/support-dips-for-us-government-tech-companies-restricting-false-or-violent-online-content/	IT 회사가 거짓 정보를 제한해야
+standard_tests	all	all	85		Pew	2022-03-07~13	https://www.weforum.org/stories/education-and-skills/u-s-public-continues-to-view-grades-test-scores-as-top-factors-in-college-admissions/	입시에서 시험 점수가 주된 요소 39 + 작은 요소 46
+taiwan	all	all	26	63	Chicago Council	2026-10-30~11-01	https://globalaffairs.org/research/public-opinion-survey/americans-support-sending-arms-taiwan-not-troops	중국이 쳐들어가면 미군 보내기
+third_term	all	all	14		YouGov	2025-12-12~15	https://yougov.com/en-us/articles/53752-few-americans-want-donald-trump-to-attempt-to-serve-a-second-term	세 번째 임기에 도전해야 하나(반대 값은 기사에 없음)
+third_term	party	D	2		YouGov	2025-12-12~15	https://yougov.com/en-us/articles/53752-few-americans-want-donald-trump-to-attempt-to-serve-a-second-term	세 번째 임기에 도전해야 하나(반대 값은 기사에 없음)
+third_term	party	I	10		YouGov	2025-12-12~15	https://yougov.com/en-us/articles/53752-few-americans-want-donald-trump-to-attempt-to-serve-a-second-term	세 번째 임기에 도전해야 하나(반대 값은 기사에 없음)
+third_term	party	R	31		YouGov	2025-12-12~15	https://yougov.com/en-us/articles/53752-few-americans-want-donald-trump-to-attempt-to-serve-a-second-term	세 번째 임기에 도전해야 하나(반대 값은 기사에 없음)
+tip_tax	all	all	65	21	WaPo-Ipsos	2025-06-06~10	https://www.ipsos.com/sites/default/files/ct/news/documents/2025-06/Washington%20Post_Ipsos_budget%20bill_poll_June%202025.pdf	팁에 매기는 세금 없애기
+trans_bathroom	all	all	49	26	Pew	2025-02-10~17	https://www.pewresearch.org/short-reads/2025/02/26/americans-have-grown-more-supportive-of-restrictions-for-trans-people-in-recent-years/	태어난 성별의 화장실을 쓰게
+vape_ban	all	all	52	44	KFF	2019-10-03~08	https://www.kff.org/other-health/poll-about-half-of-public-supports-a-ban-on-both-flavored-and-all-e-cigarettes-though-most-young-adults-are-opposed/	향이 나는 전자담배 판매 금지
+venezuela	all	all	21	73	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	베네수엘라를 통제하려고 지상군 보내기(등록 유권자)
+venezuela	party	D	3	92	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	베네수엘라를 통제하려고 지상군 보내기(등록 유권자)
+venezuela	party	I	16	80	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	베네수엘라를 통제하려고 지상군 보내기(등록 유권자)
+venezuela	party	R	47	45	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	베네수엘라를 통제하려고 지상군 보내기(등록 유권자)
+venezuela	sex	F	17	77	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	베네수엘라를 통제하려고 지상군 보내기(등록 유권자)
+venezuela	sex	M	27	67	Quinnipiac	2026-01-08~12	https://poll.qu.edu/images/polling/us/us01142026_uphx88.pdf	베네수엘라를 통제하려고 지상군 보내기(등록 유권자)
+voter_id	all	all	83		Pew	2025-08-04~10	https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/	사진 있는 신분증 요구
+voter_id	party	D	71		Pew	2025-08-04~10	https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/	사진 있는 신분증 요구
+voter_id	party	R	95		Pew	2025-08-04~10	https://www.pewresearch.org/politics/2025/08/22/majority-of-americans-continue-to-back-expanded-early-voting-voting-by-mail-voter-id/	사진 있는 신분증 요구
