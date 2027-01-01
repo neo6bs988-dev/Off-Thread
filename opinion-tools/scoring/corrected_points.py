@@ -51,20 +51,22 @@ def find(spec, db_dir):
           and length(p.text) between 40 and 900 ''' + ("and coalesce(m.stance_query, '') = '' " if 'stance_query' in cols else '')
         # 먼저 번호와 본문만 훑고, 뽑힌 글만 나머지를 읽는다. cross join은 작은 표부터 읽게 하는 표시다
         if spec.get('issue'):
-            rows = c.execute("select p.id, p.text from (select distinct post_id from post_issues where issue = ? and basis = '글') i cross join posts p on p.id = i.post_id "
+            rows = c.execute("select p.id, p.text, p.uid from (select distinct post_id from post_issues where issue = ? and basis = '글') i cross join posts p on p.id = i.post_id "
                              'cross join post_meta m on m.post_id = p.id where ' + where + 'order by p.id', (spec['issue'],)).fetchall()
         else:
             res, like, arg = [op._re(g) for g in spec['search']], '', []
             for g in spec['search']:                     # 정규식보다 빠른 LIKE로 먼저 거른다. 여러 단어로 된 말은 첫 단어만 본다
                 like += 'and (' + ' or '.join('p.text like ?' for _ in g) + ') '; arg += ['%' + w.split()[0] + '%' for w in g]
-            rows = [r for r in c.execute('select p.id, p.text from posts p cross join post_meta m on m.post_id = p.id where ' + where + like + 'order by p.id', arg) if all(x.search(r[1]) for x in res)]
-        matched += len(rows); random.Random('%s-%s' % (o['seed'], name)).shuffle(rows); k = 0
-        for pid, text in rows:
+            rows = [r for r in c.execute('select p.id, p.text, p.uid from posts p cross join post_meta m on m.post_id = p.id where ' + where + like + 'order by p.id', arg) if all(x.search(r[1]) for x in res)]
+        matched += len(rows); k = 0
+        # 글마다 정해진 무작위 순서. DB에 새 글이 들어와도 뽑히는 글이 대부분 그대로라서 저장된 점수를 다시 쓸 수 있다
+        rows.sort(key=lambda r: hashlib.sha256(('%s-%s-%s' % (o['seed'], name, r[2])).encode()).digest())
+        for pid, text, uid in rows:
             t = clean(text)
             w = re.findall(r'\w+', t.lower()); run = {tuple(w[i:i + 8]) for i in range(len(w) - 7)}
             if len(t) < 30 or t.lower() in seen or run & runs: continue      # 여덟 단어가 이어서 똑같으면 같은 문구를 돌려쓴 글로 본다
             seen.add(t.lower()); runs |= run; k += 1
-            uid, year, lang, kind, grp, conf, sn, su, sl, title, parent = c.execute('''select p.uid, p.year, p.lang, p.kind, p.grp, p.grp_confidence, s.name, s.url, s.license,
+            year, lang, kind, grp, conf, sn, su, sl, title, parent = c.execute('''select p.year, p.lang, p.kind, p.grp, p.grp_confidence, s.name, s.url, s.license,
               (select title from contexts x where x.context_id = p.context_id), (select target_excerpt from post_links l where l.post_id = p.id limit 1)
               from posts p join sources s using(source_id) where p.id = ?''', (pid,)).fetchone()
             items.append(dict(id=uid, text=t, text_cut=False, context=clean(parent or (title if COMMUNITY[name] == 'h' else ''))[:200] or None, kind=kind, genre='커뮤니티',

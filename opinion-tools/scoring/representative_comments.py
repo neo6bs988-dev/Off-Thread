@@ -69,12 +69,17 @@ def quota(raw, axis, share, count):
     return 0, 0, 0
 
 
-def pick(raw, spec, count, est=None):
+def pick(raw, spec, count, est=None, store=None, partial=False):
     """채점한 댓글에서 count개를 고른다. 찬반 비율은 보정한 여론, 나머지 축은 모은 댓글의 분포 그대로를 따른다.
     실제 댓글이 모자라면 복사하지 않고 적게 돌려주며 selection.short에 적는다."""
     ids, c = [a['id'] for a in raw['axes']], spec.get('correction'); out = {x: copy.deepcopy(v) for x, v in raw.items() if x not in ('points', 'usage')}
     if c:
-        ax = c['axis']; cells = cp.counts(raw['points'], ax); est = est or cp.estimate(cells, spec); need = quota(raw, ax, est['share'], count)
+        ax = c['axis']; cells = cp.counts(raw['points'], ax)
+        k = store and store.key('estimate', CODE, cells, c, spec.get('issue')); est = est or (store and store.get(k))
+        if not est:
+            est = cp.estimate(cells, spec)
+            if store and not partial: store.put(k, est)
+        need = quota(raw, ax, est['share'], count)
         pts = [p for s, n in zip((1, -1, 0), need) if n for p in match([q for q in raw['points'] if cp.side(q, ax) == s], n, ids)]
         v = [cp.side(p, ax) for p in raw['points']]
         out['correction'] = dict(axis=ax, corrected_axes=[ax], uncorrected_axes=[x for x in ids if x != ax], estimate=est, before=round(v.count(1) / max(1, v.count(1) + v.count(-1)), 3),
@@ -82,7 +87,7 @@ def pick(raw, spec, count, est=None):
         out['note'] = '찬반 비율만 추정한 미국 여론에 맞췄어요. 다른 축은 모은 커뮤니티 댓글의 점수 그대로예요.'
     else:
         pts = match(raw['points'], count, ids); out['note'] = '찬반을 나누는 축이 없어서 여론에 맞추지 않았어요. 모은 커뮤니티 댓글의 분포 그대로예요.'
-    out['points'] = pts; out['selection'] = dict(requested=count, selected=len(pts), short=len(pts) < count, pool=len(raw['points']))
+    out['points'] = pts; out['selection'] = dict(requested=count, selected=len(pts), short=len(pts) < count, pool=len(raw['points']), partial=partial)
     out['counts'].update(points=len(pts), null_by_axis={a: sum(p['scores'][a] is None for p in pts) for a in ids}, by_group={g: sum(p['group'] == g for p in pts) for g in out['counts']['by_group']})
     return out
 
@@ -107,14 +112,7 @@ def run(topic, axes, count, ask, db_dir, scored_by='AI', max_read=600, cache=Non
         s = [cp.side(p, spec['correction']['axis']) for p in raw['points']] if spec.get('correction') else [1, -1]
         if 1 in s and -1 in s: on_update(finish(raw, True))
 
-    def finish(raw, partial):
-        cells = cp.counts(raw['points'], spec['correction']['axis']) if spec.get('correction') else None
-        k = store.key('estimate', CODE, cells, spec.get('correction'), spec.get('issue')); est = store.get(k) if cells else None
-        if cells and est is None:
-            est = cp.estimate(cells, spec)
-            if not partial: store.put(k, est)
-        out = pick(raw, spec, count, est); out['selection']['partial'] = partial
-        return out
+    finish = lambda raw, partial: pick(raw, spec, count, store=store, partial=partial)
 
     while True:
         spec['options'] = dict(spec.get('options', {}), per_community=per)
@@ -134,13 +132,13 @@ if __name__ == '__main__':
     a = sub.add_parser('setup'); a.add_argument('spec')
     a = sub.add_parser('pick'); a.add_argument('points'); a.add_argument('spec'); a.add_argument('out'); q = [a]
     a = sub.add_parser('run'); a.add_argument('spec'); a.add_argument('out'); a.add_argument('--db', required=True); q.append(a)
-    a.add_argument('--cache', help='채점 결과를 적어 둘 파일')
     a.add_argument('--ask', default=op.ASK); a.add_argument('--by', default='claude -p (sonnet)')
     for a in q:
+        a.add_argument('--cache', help='채점과 추정 결과를 적어 둘 파일')
         g = a.add_mutually_exclusive_group(required=True); g.add_argument('--count', type=int, help='화면에 나온 댓글 수'); g.add_argument('--comments', help='댓글 점 파일. 그 안의 점 수만큼 고른다')
     o = ap.parse_args(); s = op._load(o.spec)
     if o.cmd == 'setup': print(setup_prompt(s)); raise SystemExit
     n = o.count or len(op._load(o.comments)['points'])
-    if o.cmd == 'pick': r = pick(op._load(o.points), s, n)
+    if o.cmd == 'pick': r = pick(op._load(o.points), s, n, store=cp.Store(o.cache))
     else: r = run(s.pop('topic'), s.pop('axes'), n, op.command_ask(o.ask), o.db, o.by, cache=o.cache, **{x: v for x, v in s.items() if x != 'version'})
     op._save(o.out, r); print(json.dumps(dict(correction=r.get('correction'), selection=r['selection'], usage=r.get('usage')), ensure_ascii=False))

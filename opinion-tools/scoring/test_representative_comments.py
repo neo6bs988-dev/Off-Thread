@@ -92,11 +92,16 @@ def test_run():
         try: rc.run('얼룩말', A, 30, no, d, cache=store, scored_by='다른 AI')
         except AssertionError: pass
         else: assert False
+        for f in (F,):                                                                # 새 글이 들어와도 저장된 점수를 대부분 다시 쓴다
+            c = sqlite3.connect(os.path.join(d, f + '.db'))
+            for i in range(200, 220): c.execute('insert into posts values(?,?,?,?,?,?,?,?,?,?)', (i, f + str(i), 's', 1, 'post', '미상', None, 2026, 'en', '%d made up words on zebra rules number %d' % (i, i))); c.execute('insert into post_meta values(?,0,0,1)', (i,))
+            c.commit(); c.close()
+        y = rc.run('얼룩말', A, 12, ask, d, cache=store); assert y['usage']['asked'] <= 15 and y['usage']['reused'] >= 35, y['usage']
         bad = []
         def flaky(p):
             if 'progressive' not in p and not bad: bad.append(1); raise OSError('끊김')
             return ask(p)
-        x = rc.run('얼룩말', A, 30, flaky, d); assert x['usage']['errors'] == 1 and x['points'] == a['points']
+        x = rc.run('얼룩말', A, 30, flaky, d); assert x['usage']['errors'] == 1 and len(x['points']) == 30
 
 
 for k, f in list(globals().items()):
