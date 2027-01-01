@@ -2,9 +2,9 @@
 출력에는 글마다의 벡터가 있으므로 공개 폴더에 넣지 않는다.
 이미 만들어진 공개 벡터를 먼저 찾아봤지만 우리 글과 겹치는 것이 없었다: ClickHouse 해커뉴스 벡터는 2021-10-03까지(글 번호 28,738,664까지)이고 우리 해커뉴스 글은 2025년부터, 블루스카이 벡터는 2025-07-13~08-09이고 우리 블루스카이 글은 2026년부터다. 그래서 같은 모델(all-MiniLM-L6-v2)로 만들었다."""
 import glob, json, os, sys
-import numpy as np, onnxruntime as ort
+import numpy as np, onnxruntime as ort, tokenizers
 from tokenizers import Tokenizer
-M, A, B, OUT = sys.argv[1:5]; tk = Tokenizer.from_file(M + "/tokenizer.json"); tk.enable_truncation(256); tk.enable_padding(); S = ort.InferenceSession(M + "/model.onnx"); names = {i.name for i in S.get_inputs()}
+M, A, B, OUT = sys.argv[1:5]; tk = Tokenizer.from_file(M + "/tokenizer.json"); tk.truncation = tokenizers.Truncation(256); tk.padding = tokenizers.Padding(); tk = tk.compile(); S = ort.InferenceSession(M + "/model.onnx"); names = {i.name for i in S.get_inputs()}
 def embed(T):
     o = np.argsort([len(t) for t in T]); E = [None] * len(T)
     for i in range(0, len(T), 64):

@@ -1,0 +1,577 @@
+{
+"big_government": {
+"b": 9,
+"h": 85,
+"n": 1
+},
+"gov_waste": {
+"b": 4,
+"h": 23,
+"n": 2
+},
+"corp_profit": {
+"b": 49,
+"h": 86,
+"n": 4
+},
+"aid_dependency": {
+"b": 20,
+"h": 139,
+"n": 11
+},
+"inequality": {
+"b": 26,
+"h": 154,
+"n": 1
+},
+"hard_work": {
+"b": 61,
+"h": 322,
+"n": 5
+},
+"econ_fair": {
+"b": 154,
+"h": 828,
+"n": 11
+},
+"free_trade": {
+"b": 29,
+"h": 756,
+"n": 7
+},
+"social_security": {
+"b": 164,
+"h": 237,
+"n": 3
+},
+"infrastructure": {
+"b": 16,
+"h": 75,
+"n": 4
+},
+"science_funding": {
+"b": 15,
+"h": 136,
+"n": 0
+},
+"school_funding": {
+"b": 53,
+"h": 55,
+"n": 0
+},
+"space_spending": {
+"b": 9,
+"h": 87,
+"n": 2
+},
+"parks": {
+"b": 11,
+"h": 31,
+"n": 1
+},
+"addiction": {
+"b": 34,
+"h": 107,
+"n": 2
+},
+"voting_right": {
+"b": 217,
+"h": 145,
+"n": 2
+},
+"illegal_voting": {
+"b": 29,
+"h": 76,
+"n": 2
+},
+"compromise": {
+"b": 142,
+"h": 210,
+"n": 6
+},
+"two_parties": {
+"b": 59,
+"h": 295,
+"n": 8
+},
+"us_democracy": {
+"b": 58,
+"h": 213,
+"n": 3
+},
+"us_greatest": {
+"b": 4,
+"h": 46,
+"n": 0
+},
+"trust_press": {
+"b": 51,
+"h": 203,
+"n": 7
+},
+"trust_court": {
+"b": 419,
+"h": 990,
+"n": 33
+},
+"trust_congress": {
+"b": 445,
+"h": 1187,
+"n": 26
+},
+"trust_banks": {
+"b": 61,
+"h": 427,
+"n": 142
+},
+"trust_bigbiz": {
+"b": 45,
+"h": 475,
+"n": 1
+},
+"trust_science": {
+"b": 34,
+"h": 298,
+"n": 2
+},
+"trust_medicine": {
+"b": 29,
+"h": 81,
+"n": 0
+},
+"trust_military": {
+"b": 167,
+"h": 685,
+"n": 6
+},
+"churches_good": {
+"b": 481,
+"h": 227,
+"n": 40
+},
+"tech_companies": {
+"b": 117,
+"h": 1226,
+"n": 21
+},
+"colleges_good": {
+"b": 128,
+"h": 878,
+"n": 8
+},
+"public_schools": {
+"b": 204,
+"h": 334,
+"n": 3
+},
+"united_nations": {
+"b": 4,
+"h": 27,
+"n": 0
+},
+"european_union": {
+"b": 93,
+"h": 2650,
+"n": 33
+},
+"who_benefit": {
+"b": 0,
+"h": 1,
+"n": 0
+},
+"china_view": {
+"b": 28,
+"h": 1267,
+"n": 10
+},
+"china_tough": {
+"b": 15,
+"h": 314,
+"n": 12
+},
+"foreign_students": {
+"b": 8,
+"h": 137,
+"n": 0
+},
+"world_affairs": {
+"b": 20,
+"h": 139,
+"n": 78
+},
+"peace_strength": {
+"b": 21,
+"h": 150,
+"n": 2
+},
+"legal_immigration": {
+"b": 50,
+"h": 1292,
+"n": 13
+},
+"citizenship_path": {
+"b": 22,
+"h": 71,
+"n": 2
+},
+"immig_identity": {
+"b": 17,
+"h": 179,
+"n": 6
+},
+"immig_crime": {
+"b": 63,
+"h": 74,
+"n": 1
+},
+"immig_jobs": {
+"b": 16,
+"h": 45,
+"n": 1
+},
+"immig_economy": {
+"b": 35,
+"h": 139,
+"n": 2
+},
+"race_attention": {
+"b": 14,
+"h": 77,
+"n": 2
+},
+"racial_equality": {
+"b": 20,
+"h": 15,
+"n": 0
+},
+"white_privilege": {
+"b": 42,
+"h": 33,
+"n": 1
+},
+"blm": {
+"b": 60,
+"h": 67,
+"n": 2
+},
+"slavery_history": {
+"b": 131,
+"h": 405,
+"n": 10
+},
+"women_obstacles": {
+"b": 104,
+"h": 100,
+"n": 1
+},
+"woman_president": {
+"b": 5,
+"h": 7,
+"n": 0
+},
+"harassment": {
+"b": 31,
+"h": 93,
+"n": 2
+},
+"feminism": {
+"b": 23,
+"h": 50,
+"n": 5
+},
+"birth_sex": {
+"b": 15,
+"h": 42,
+"n": 3
+},
+"trans_acceptance": {
+"b": 844,
+"h": 228,
+"n": 12
+},
+"gay_ok": {
+"b": 95,
+"h": 163,
+"n": 12
+},
+"premarital": {
+"b": 5,
+"h": 22,
+"n": 0
+},
+"affairs": {
+"b": 12,
+"h": 24,
+"n": 1
+},
+"marriage_priority": {
+"b": 49,
+"h": 194,
+"n": 5
+},
+"stay_home": {
+"b": 8,
+"h": 32,
+"n": 0
+},
+"spanking": {
+"b": 6,
+"h": 11,
+"n": 0
+},
+"sex_education": {
+"b": 11,
+"h": 21,
+"n": 0
+},
+"divorce": {
+"b": 19,
+"h": 85,
+"n": 4
+},
+"school_prayer": {
+"b": 12,
+"h": 3,
+"n": 0
+},
+"god_moral": {
+"b": 19,
+"h": 65,
+"n": 2
+},
+"evolution": {
+"b": 84,
+"h": 745,
+"n": 16
+},
+"bible_literal": {
+"b": 77,
+"h": 141,
+"n": 12
+},
+"afterlife": {
+"b": 16,
+"h": 74,
+"n": 4
+},
+"free_speech": {
+"b": 1202,
+"h": 3804,
+"n": 598
+},
+"campus_speech": {
+"b": 312,
+"h": 230,
+"n": 86
+},
+"offended": {
+"b": 15,
+"h": 94,
+"n": 3
+},
+"prison_time": {
+"b": 78,
+"h": 237,
+"n": 8
+},
+"police_force": {
+"b": 1014,
+"h": 82,
+"n": 11
+},
+"more_guns": {
+"b": 79,
+"h": 285,
+"n": 8
+},
+"guns_kill": {
+"b": 4,
+"h": 40,
+"n": 1
+},
+"gun_permit": {
+"b": 13,
+"h": 50,
+"n": 1
+},
+"violent_games": {
+"b": 1,
+"h": 11,
+"n": 0
+},
+"gmo": {
+"b": 4,
+"h": 13,
+"n": 1
+},
+"organic": {
+"b": 6,
+"h": 5,
+"n": 1
+},
+"additives": {
+"b": 5,
+"h": 50,
+"n": 1
+},
+"pesticides": {
+"b": 10,
+"h": 23,
+"n": 2
+},
+"animal_testing": {
+"b": 6,
+"h": 7,
+"n": 0
+},
+"gene_edit": {
+"b": 4,
+"h": 28,
+"n": 1
+},
+"deextinction": {
+"b": 0,
+"h": 14,
+"n": 0
+},
+"overmedication": {
+"b": 22,
+"h": 56,
+"n": 9
+},
+"medical_cost": {
+"b": 66,
+"h": 124,
+"n": 5
+},
+"covid_lockdown": {
+"b": 20,
+"h": 124,
+"n": 8
+},
+"robot_work": {
+"b": 28,
+"h": 209,
+"n": 2
+},
+"ai_hiring": {
+"b": 30,
+"h": 189,
+"n": 5
+},
+"safety_driver": {
+"b": 59,
+"h": 649,
+"n": 16
+},
+"social_news": {
+"b": 0,
+"h": 44,
+"n": 0
+},
+"misinformation": {
+"b": 78,
+"h": 450,
+"n": 11
+},
+"factcheck": {
+"b": 11,
+"h": 95,
+"n": 1
+},
+"media_bias": {
+"b": 53,
+"h": 468,
+"n": 4
+},
+"internet_right": {
+"b": 7,
+"h": 148,
+"n": 3
+},
+"housing_right": {
+"b": 235,
+"h": 617,
+"n": 5
+},
+"national_debt": {
+"b": 26,
+"h": 103,
+"n": 101
+},
+"work_culture": {
+"b": 31,
+"h": 144,
+"n": 3
+},
+"english_only": {
+"b": 3,
+"h": 74,
+"n": 1
+},
+"trust_people": {
+"b": 5,
+"h": 78,
+"n": 1
+},
+"better_life": {
+"b": 31,
+"h": 322,
+"n": 8
+},
+"world_war": {
+"b": 21,
+"h": 213,
+"n": 6
+},
+"women_leaders": {
+"b": 3,
+"h": 12,
+"n": 0
+},
+"elites": {
+"b": 101,
+"h": 686,
+"n": 39
+},
+"experts": {
+"b": 82,
+"h": 638,
+"n": 12
+},
+"nanny_state": {
+"b": 11,
+"h": 209,
+"n": 2
+},
+"corp_power": {
+"b": 265,
+"h": 1501,
+"n": 72
+},
+"lgbt_rights": {
+"b": 259,
+"h": 198,
+"n": 6
+},
+"nra": {
+"b": 530,
+"h": 481,
+"n": 87
+},
+"own_interest": {
+"b": 129,
+"h": 560,
+"n": 192
+},
+"college_admission_athletes": {
+"b": 20,
+"h": 20,
+"n": 0
+},
+"appropriation": {
+"b": 6,
+"h": 9,
+"n": 0
+}
+}
