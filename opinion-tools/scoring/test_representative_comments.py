@@ -11,7 +11,7 @@ def pt(i, s, a, t='지어낸 댓글 ' * 15, c=None): return dict(id='%03d' % i, 
 def data(pts): return dict(version=op.VERSION, topic='t', axes=A, points=pts, note='', counts=dict(points=len(pts), by_group={'미상': len(pts)}))
 
 
-S, E = dict(axes=A, correction=dict(axis='stance', progressive='high')), dict(share=.4, low=.3, high=.5)
+S, E = dict(axes=A, correction=dict(axis='stance')), dict(share=.4, low=.3, high=.5)
 
 
 def test_count_and_ratio():
@@ -38,26 +38,26 @@ def test_no_stance_axis():
 
 
 def test_setup():
-    s = rc.setup(dict(version=op.VERSION, topic='t', axes=A), '답: {"search": [["phone"]], "axis": "stance", "progressive": "none", "same_polls": []}')
-    assert s['correction'] == dict(axis='stance', progressive='none', same_polls=[]) and s['search'] == [['phone']]
-    for bad in ('모르겠어요', '{"search": [["a"]], "axis": "없는축", "progressive": "high", "same_polls": []}', '{"search": [["a"]], "axis": "stance", "progressive": "high"}',
-                '{"search": [["a"]], "axis": "stance", "progressive": "high", "same_polls": ["없는안건"]}', '{"search": [], "axis": null}'):
+    s = rc.setup(dict(version=op.VERSION, topic='t', axes=A), '답: {"search": [["phone"]], "axis": "stance", "same_polls": []}')
+    assert s['correction'] == dict(axis='stance', same_polls=[]) and s['search'] == [['phone']]
+    for bad in ('모르겠어요', '{"search": [["a"]], "axis": "없는축", "same_polls": []}', '{"search": [["a"]], "axis": "stance"}',
+                '{"search": [["a"]], "axis": "stance", "same_polls": ["없는안건"]}', '{"search": [], "axis": null}'):
         try: rc.setup(dict(version=op.VERSION, topic='t', axes=A), bad)
         except ValueError: continue
         assert False, bad
 
 
 def test_own_poll_is_left_out():
-    """같은 안건의 여론조사를 바꿔도 추정값이 그대로여야 한다"""
-    import sys; sys.path.insert(0, cp.CAL)
-    import evaluate as e
-    assert set(e.K) == set(cp.LEARNED)
-    cells, c = dict(b=(20, 28), h=(13, 21), t=(0, 0), n=(5, 30)), dict(axis='stance', progressive='high')
+    """같은 주제 묶음의 여론조사를 바꿔도 추정값이 그대로여야 한다"""
+    cells, c, T = dict(b=(20, 28), h=(13, 21), t=(0, 0), n=(5, 30)), dict(axis='stance'), cp.model.TRAIN
     by_issue, by_search = dict(axes=A, issue='guns', correction=c), dict(axes=A, search=[['gun']], correction=dict(c, same_polls=['guns']))
-    one = cp.estimate(cells, by_issue); assert one == cp.estimate(cells, by_search)
-    keep = e.POLL['guns'], e.PARTY['guns']; cp.learned.cache_clear(); e.POLL['guns'], e.PARTY['guns'] = .05, keep[1] - 4
+    one = cp.estimate(cells, by_issue); same = [k for k in T if T[k]['cluster'] == 'guns']; assert one == cp.estimate(cells, by_search) and one['polls_left_out'] == same and len(same) > 1
+    keep = {k: T[k]['poll'] for k in same}; cp.model.learned.cache_clear()
+    for k in same: T[k]['poll'] = .02
     try: assert cp.estimate(cells, by_search) == one and cp.estimate(cells, dict(by_search, correction=dict(c, same_polls=[]))) != one
-    finally: e.POLL['guns'], e.PARTY['guns'] = keep; cp.learned.cache_clear()
+    finally:
+        for k in same: T[k]['poll'] = keep[k]
+        cp.model.learned.cache_clear()
     try: cp.estimate(cells, dict(axes=A, search=[['gun']], correction=c))
     except ValueError: return
     assert False
@@ -76,11 +76,11 @@ def test_run():
         asked = []
 
         def ask(p):
-            if 'progressive' in p: return '{"search": [["zebra"]], "axis": "stance", "progressive": "high", "same_polls": ["guns"]}'
+            if '- same_polls' in p: return '{"search": [["zebra"]], "axis": "stance", "same_polls": ["guns"]}'
             n = p.count('"제목"'); asked.append(n); return json.dumps([dict(i=i, on=True, s=dict(stance=1 if i % 10 == 0 else -.5, aggression=(i % 5) / 2 - 1)) for i in range(n)])
         r = rc.run('얼룩말', A, 30, ask, d)
         assert len(r['points']) == 30 and all(p['source']['file'] == F and p['text'] for p in r['points'])
-        assert r['correction']['estimate']['polls_left_out'] == ['guns']
+        assert r['correction']['estimate']['polls_left_out'][0] in cp.LEARNED and 'guns' in r['correction']['estimate']['polls_left_out']
         assert sum(asked) > 50 and sum(asked) <= 200                                 # 모자라면 더 읽고, 읽은 글은 다시 묻지 않는다
         store, seen = os.path.join(d, '기록'), []
         turn = []
@@ -101,7 +101,7 @@ def test_run():
         y = rc.run('얼룩말', A, 12, ask, d, cache=store); assert y['usage']['asked'] <= 15 and y['usage']['reused'] >= 35, y['usage']
         bad = []
         def flaky(p):
-            if 'progressive' not in p and not bad: bad.append(1); raise OSError('끊김')
+            if '- same_polls' not in p and not bad: bad.append(1); raise OSError('끊김')
             return ask(p)
         x = rc.run('얼룩말', A, 30, flaky, d); assert x['usage']['errors'] == 1 and len(x['points']) == 30
 

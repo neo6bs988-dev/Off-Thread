@@ -6,7 +6,8 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), "."]
 import variables as v
 from clusters import C
 F = np.load(sys.argv[1]); key = {k: i for i, k in enumerate(F["keys"])}; B = 10000; rng = np.random.default_rng(7)
-K, y, raw, X0 = v.setup(); prog = X0[0][3]; I = len(K); cl = np.array([C[k] for k in K]); d = np.array([F["pos"][key[k]] - F["neg"][key[k]] for k in K]); ap = np.array([F["pos"][key[k]] for k in K]); s = np.array([(F["pos"][key[k]] + F["neg"][key[k]]) / 2 for k in K])
+SET = os.environ.get("SET", "")  # 빈칸: 전체, old: 전 안건만, new: 새 안건만
+K, y, raw, X0 = v.setup(drop=[k for k in v.ISS if SET and (v.ISS[k]["kind"] == "wider") == (SET == "old")]); prog = X0[0][3]; I = len(K); cl = np.array([C[k] for k in K]); d = np.array([F["pos"][key[k]] - F["neg"][key[k]] for k in K]); ap = np.array([F["pos"][key[k]] for k in K]); s = np.array([(F["pos"][key[k]] + F["neg"][key[k]]) / 2 for k in K])
 idx = {}; [idx.setdefault((a, c), []).append(i) for i, (a, c) in enumerate(zip(F["issue"], F["com"]))]; post, sign = F["post"], F["sign"]; D_ = post.shape[1]; unit = lambda x: x / (np.linalg.norm(x, axis=-1, keepdims=True) + 1e-12)
 # 안건 × 커뮤니티 글 평균, 안건 평균, 찬성 − 반대, 퍼짐
 mc = np.full((I, 3, D_), np.nan); spread = np.full((I, 3), np.nan); var = np.full((I, D_), np.nan); mi = np.full((I, D_), np.nan); yn = np.full((I, D_), np.nan); sep = np.full(I, np.nan)

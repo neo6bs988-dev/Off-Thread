@@ -4,23 +4,28 @@
 코드에서: run(spec, ask, db_dir)
 형식과 한계는 CORRECTED.md 참고.
 """
-import argparse, copy, functools, hashlib, html, json, os, random, re, sqlite3, sys
+import argparse, copy, functools, hashlib, html, importlib.util, json, os, random, re, sqlite3, sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import opinion_points as op
 
-COMMUNITY = {'블루스카이': 'b', '해커뉴스_사회이슈': 'h', '트루스소셜': 't', '노스트르': 'n'}    # 보정식이 특성을 배운 네 곳만 쓴다
-LEARNED = dict(tariffs='관세 인상', drugs='대마초 합법화', ai_rules='AI 규제 강화', healthcare='정부의 의료보험 보장', unions='노동조합', nuclear='원자력 발전 확대',
-               school_choice='사립학교 바우처·학교 선택제', guns='총기 규제 강화', gaza='미국의 이스라엘 지원', death_penalty='사형', ukraine='미국의 우크라이나 군사 지원',
-               gambling='스포츠 베팅·도박', abortion='임신중지', immigration='불법 체류 이민자 추방', vaccines='백신 의무화', books='공립학교의 책 제한',
-               religion='공립학교에 종교 들이기', school_phones='학교 휴대폰 금지', police='경찰 개혁(면책 특권)', remote_work='재택근무', trans_rights='트랜스젠더 선수 출전 제한',
-               self_driving='무인 자동차·택시')                                    # 식이 여론조사로 배운 안건
-CAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'calibration', 'composition')
+COMMUNITY = {'블루스카이': 'b', '해커뉴스_사회이슈': 'h', '트루스소셜': 't', '노스트르': 'n'}    # 트루스소셜은 세기만 하고 추정에는 쓰지 않는다
+CAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'calibration')
+
+
+def _load(name):
+    s = importlib.util.spec_from_file_location('embedding_axis_' + name, os.path.join(CAL, 'embedding-axis', name + '.py')); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+
+
+model = _load('model'); LEARNED = {k: t['topic'] for k, t in model.TRAIN.items()}      # 식이 여론조사로 배운 안건
+
+
+@functools.lru_cache(maxsize=1)
+def embedder(): return _load('embedder').load()
 
 
 def check(spec):
     c = spec.get('correction') or {}
     if c.get('axis') not in [a['id'] for a in spec['axes']]: raise ValueError('correction.axis가 axes에 없어요')
-    if c.get('progressive') not in ('high', 'low', 'none'): raise ValueError("correction.progressive는 high, low, none 중 하나예요")
     bad = set(c.get('same_polls') or []) - set(LEARNED)
     if bad: raise ValueError('correction.same_polls에 모르는 안건이 있어요: %s' % sorted(bad))
     return c
@@ -91,25 +96,16 @@ def counts(points, axis):
     return out
 
 
-@functools.lru_cache(maxsize=32)
-def learned(out):
-    """out의 안건을 빼고 여론조사로 배운 것. 글의 수와 상관없어서 한 번만 계산하면 된다."""
-    sys.path.insert(0, CAL)
-    import numpy as np, evaluate as e
-    m, tr, rng = e.m, [k for k in e.K if k not in out], np.random.default_rng(0)
-    pr = m.prior([e.PARTY[k][0] * e.SIGN[k] for k in tr if k in e.PARTY and e.SIGN[k]])
-    lc = {k: e.PARTY[k] if k in e.PARTY else m.draws(pr, e.SIGN[k], e.POLL[k], rng) for k in tr}
-    return m, pr, {c: m.learn([(m.table(*e.CELL[k][j]), lc[k]) for k in tr], e.BETA[j]) for j, c in enumerate(e.COM)}
+def vector(points, axis, embed=None):
+    """찬성 글 평균 벡터 − 반대 글 평균 벡터. 한쪽이 3개 미만이거나 임베딩 모델이 없으면 None"""
+    use = [p for p in points if COMMUNITY.get(p['source']['file'].replace('커뮤니티_', '')) in tuple(model.COM)]; embed = embed or embedder()
+    return model.direction([p['text'] for p in use], [side(p, axis) for p in use], embed) if embed else None
 
 
-def estimate(cells, spec):
-    """진보·보수 비율 식으로 축의 high 쪽 비율을 추정한다. 같은 안건의 여론조사는 배우는 데서 뺀다."""
-    out = same_polls(spec); m, pr, post = learned(tuple(out))
-    lp = m.log_prior(pr, dict(high=1, low=-1, none=0)[spec['correction']['progressive']]); without = m.predict(lp)
-    for c in post:
-        if cells[c][1]: lp = lp + m.evidence(post[c], m.table(*cells[c]))
-    r = m.predict(lp)
-    return dict(share=round(float(r[0]), 3), low=round(float(r[1]), 3), high=round(float(r[2]), 3), without_posts=round(float(without[0]), 3), polls_left_out=out)
+def estimate(cells, spec, vec=None):
+    """커뮤니티별 글 찬성률과 임베딩 축으로 축의 high 쪽 비율을 추정한다. 같은 주제의 여론조사는 배우는 데서 뺀다.
+    vec은 vector()의 값. 없으면 글 찬성률만 쓰고 axis_used가 false가 된다."""
+    return model.predict(cells, vec, same_polls(spec))
 
 
 def spread(pool, n, rng):
@@ -125,7 +121,7 @@ def spread(pool, n, rng):
 
 def correct(data, spec, est=None):
     """채점된 점에서 high : low 비율이 추정값과 같아지도록 고른다. 글을 만들거나 복사하지 않는다."""
-    ax, pts = check(spec)['axis'], data['points']; cells = counts(pts, ax); est = est or estimate(cells, spec)
+    ax, pts = check(spec)['axis'], data['points']; cells = counts(pts, ax); est = est or estimate(cells, spec, vector(pts, ax))
     P, N, Z = ([p for p in pts if side(p, ax) == s] for s in (1, -1, 0)); q = est['share']
     if not P or not N: raise ValueError('한쪽 의견이 0개라 비율을 맞출 수 없어요. 글을 더 모아야 해요')
     total = min(len(P) / q, len(N) / (1 - q)); a, b = min(len(P), round(total * q)), min(len(N), round(total * (1 - q)))

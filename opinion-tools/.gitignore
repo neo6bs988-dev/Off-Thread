@@ -22,3 +22,4 @@ hntext/
 out/
 dl/
 __pycache__/
+calibration/embedding-axis/minilm/

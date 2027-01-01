@@ -205,3 +205,118 @@ gss_scibnfts	The benefits of science outweigh the harms.	The harms of science ou
 gss_satfin	I am satisfied with my finances.	I am not satisfied with my finances.
 gss_happy	I am very happy.	I am not happy.
 gss_life	Life is exciting.	Life is dull.
+big_government	We should have a bigger government providing more services.	We should have a smaller government providing fewer services.
+gov_waste	Government is almost always wasteful and inefficient.	Government often does a better job than people give it credit for.
+corp_profit	Corporations make too much profit.	Corporations make a fair and reasonable profit.
+aid_dependency	Government aid to the poor does more harm than good by making people dependent.	Government aid to the poor does more good than harm.
+inequality	There is too much economic inequality.	The level of economic inequality is fine.
+hard_work	Most people can get ahead if they are willing to work hard.	Hard work is no guarantee of success for most people.
+econ_fair	The economic system is generally fair to most Americans.	The economic system unfairly favors powerful interests.
+free_trade	America has gained more than it has lost from free trade.	America has lost more than it has gained from free trade.
+social_security	Social Security benefits should not be cut.	Social Security benefits need to be reduced for future retirees.
+infrastructure	The government should spend more on roads and bridges.	The government should spend less on roads and bridges.
+science_funding	The government should spend more on scientific research.	The government should spend less on scientific research.
+school_funding	The government should spend more on education.	The government should spend less on education.
+space_spending	The government should spend more on space exploration.	The government should spend less on space exploration.
+parks	The government should spend more on parks.	The government should spend less on parks.
+addiction	The government should spend more on dealing with drug addiction.	The government should spend less on dealing with drug addiction.
+voting_right	Voting is a fundamental right that should not be restricted.	Voting is a privilege that can be limited.
+illegal_voting	Ineligible people are successfully kept from voting in our elections.	Ineligible people are voting in our elections.
+compromise	Compromise in politics is just selling out.	Compromise is how things get done in politics.
+two_parties	There is hardly any difference between the two parties.	The two parties stand for very different things.
+us_democracy	Democracy in the United States is working well.	Democracy in the United States is not working.
+us_greatest	The United States is one of the greatest countries in the world.	Other countries are better than the United States.
+trust_press	The news media can be trusted.	The news media cannot be trusted.
+trust_court	The Supreme Court can be trusted.	The Supreme Court cannot be trusted.
+trust_congress	Congress can be trusted.	Congress cannot be trusted.
+trust_banks	Banks can be trusted.	Banks cannot be trusted.
+trust_bigbiz	Big business can be trusted.	Big business cannot be trusted.
+trust_science	Scientists can be trusted.	Scientists cannot be trusted.
+trust_medicine	The medical profession can be trusted.	The medical profession cannot be trusted.
+trust_military	The military can be trusted.	The military cannot be trusted.
+churches_good	Churches have a positive effect on the country.	Churches have a negative effect on the country.
+tech_companies	Technology companies have a positive effect on the country.	Technology companies have a negative effect on the country.
+colleges_good	Colleges and universities have a positive effect on the country.	Colleges and universities have a negative effect on the country.
+public_schools	Public schools have a positive effect on the country.	Public schools have a negative effect on the country.
+united_nations	The United Nations is good.	The United Nations is bad.
+european_union	The European Union is good.	The European Union is bad.
+who_benefit	The US benefits from being a member of the World Health Organization.	The US does not benefit from the World Health Organization.
+china_view	China is good.	China is bad.
+china_tough	The US should get tougher with China on economic issues.	The US should build a strong economic relationship with China.
+foreign_students	It is good for US universities to accept international students.	It is bad for US universities to accept international students.
+world_affairs	America should focus on problems at home instead of overseas.	America should be active in world affairs.
+peace_strength	The best way to ensure peace is military strength.	The best way to ensure peace is good diplomacy.
+legal_immigration	The US should admit more legal immigrants.	The US should admit fewer legal immigrants.
+citizenship_path	Undocumented immigrants should get a path to citizenship.	Illegal immigrants should not get amnesty.
+immig_identity	If America is too open to immigrants we risk losing our identity.	Openness to immigrants is essential to who we are as a nation.
+immig_crime	Immigrants increase crime.	Immigrants do not increase crime.
+immig_jobs	Immigrants take jobs away from Americans.	Immigrants do not take jobs from Americans.
+immig_economy	Immigrants are good for the economy.	Immigrants are bad for the economy.
+race_attention	There is too much attention paid to race.	There is too little attention paid to racial issues.
+racial_equality	The country has not gone far enough in giving Black people equal rights.	The country has gone far enough in giving Black people equal rights.
+white_privilege	White people benefit from advantages that Black people do not have.	White people do not benefit from special advantages.
+blm	I support the Black Lives Matter movement.	I do not support the Black Lives Matter movement.
+slavery_history	Paying more attention to the history of slavery and racism is good for society.	Paying more attention to the history of slavery and racism is bad for society.
+women_obstacles	Women still face significant obstacles to getting ahead.	The obstacles to women getting ahead are largely gone.
+woman_president	It would be good for the country to elect a woman president.	It would be bad for the country to elect a woman president.
+harassment	Men getting away with sexual harassment is a major problem.	Men getting away with sexual harassment is not a major problem.
+feminism	I am a feminist.	I am not a feminist.
+birth_sex	Whether someone is a man or a woman is determined by sex at birth.	Someone can be a man or a woman even if that is different from their sex at birth.
+trans_acceptance	Greater acceptance of transgender people is good for society.	Greater acceptance of transgender people is bad for society.
+gay_ok	Same-sex relations are not wrong.	Same-sex relations are wrong.
+premarital	Sex before marriage is not wrong.	Sex before marriage is wrong.
+affairs	Extramarital affairs are always wrong.	Extramarital affairs are not always wrong.
+marriage_priority	Society is better off if people make marriage and children a priority.	Society is just as well off if people have other priorities than marriage and children.
+stay_home	Children are better off when a parent stays home.	Children are just as well off when both parents work.
+spanking	Children sometimes need a good hard spanking.	Children should never be spanked.
+sex_education	Sex education should be taught in public schools.	Sex education should not be taught in public schools.
+divorce	Divorce should be easier to get.	Divorce should be harder to get.
+school_prayer	Public schools should not be allowed to require prayer.	Public schools should be allowed to require prayer.
+god_moral	Belief in God is essential to being moral.	People can be moral without believing in God.
+evolution	Humans have evolved over time.	Humans have existed in their present form since the beginning.
+bible_literal	The Bible is the literal word of God.	The Bible is a book written by people.
+afterlife	There is life after death.	There is no life after death.
+free_speech	Even racists should be allowed to speak in public.	Racists should not be allowed to speak in public.
+campus_speech	Colleges should let people speak freely even if it offends students.	Colleges should protect students from offensive views.
+offended	People being too easily offended is a major problem.	People being too easily offended is not a major problem.
+prison_time	People convicted of crimes spend too much time in prison.	People convicted of crimes spend too little time in prison.
+police_force	There are situations where it is okay for police to hit a citizen.	It is never okay for police to hit a citizen.
+more_guns	More guns in the country is bad for society.	More guns in the country is good for society.
+guns_kill	People who want to kill are less likely to do it without a gun.	People who want to kill will find a way without a gun.
+gun_permit	People should need a police permit to buy a gun.	People should not need a police permit to buy a gun.
+violent_games	Violence in video games contributes to gun violence.	Video games do not contribute to gun violence.
+gmo	Genetically modified foods are worse for your health.	Genetically modified foods are not worse for your health.
+organic	Organic fruits and vegetables are better for your health.	Organic fruits and vegetables are not better for your health.
+additives	Additives in food pose a serious risk to health.	Additives in food are not a serious risk to health.
+pesticides	Eating food grown with pesticides is a health risk.	Eating food grown with pesticides is not a health risk.
+animal_testing	Animals should be used in scientific research.	Animals should not be used in scientific research.
+gene_edit	Gene editing to treat a serious disease in a baby is appropriate.	Gene editing of babies is taking technology too far.
+deextinction	Bringing back an extinct animal is an appropriate use of technology.	Bringing back an extinct animal is taking technology too far.
+overmedication	People rely too much on prescription drugs they do not need.	Overuse of prescription drugs is not a big problem.
+medical_cost	The cost of medical treatment is a big problem.	The cost of medical treatment is not a big problem.
+covid_lockdown	There should have been more COVID restrictions.	There should have been fewer COVID restrictions.
+robot_work	Robots doing much of the work would be good for the country.	Robots doing much of the work would be bad for the country.
+ai_hiring	Computers should not make hiring decisions.	It is fine for computers to make hiring decisions.
+safety_driver	Driverless cars should be required to have a person who can take control.	Driverless cars should not need a person in the driver's seat.
+social_news	News on social media is accurate.	News on social media is not accurate.
+misinformation	Steps should be taken to restrict misinformation.	People should be free to publish even false information.
+factcheck	Fact-checkers deal fairly with all sides.	Fact-checkers favor one side.
+media_bias	News organizations favor one side.	News organizations deal fairly with all sides.
+internet_right	The government should provide high-speed internet access for all.	Internet access is not the government's responsibility.
+housing_right	The government has a responsibility to provide adequate housing for all.	Providing housing is not the government's responsibility.
+national_debt	Reducing the national debt should be a priority.	Reducing the national debt should not be a priority.
+work_culture	Society places too much importance on work.	Society does not place enough importance on work.
+english_only	It bothers me when people speak other languages in public.	It does not bother me when people speak other languages in public.
+trust_people	Most people can be trusted.	You can't be too careful in dealing with people.
+better_life	People today live better than their parents did.	People today live worse than their parents did.
+world_war	There will be a world war in the next ten years.	There will not be a world war in the next ten years.
+women_leaders	There are too few women in high political offices.	There are enough women in high political offices.
+elites	People in power understand the challenges of ordinary people.	People in power do not understand ordinary people.
+experts	Experts usually make better policy decisions than other people.	Experts usually make worse policy decisions than other people.
+nanny_state	Laws to protect people from themselves are sometimes necessary.	It is not the government's job to protect people from themselves.
+corp_power	Large corporations have too much power.	Large corporations do not have too much power.
+lgbt_rights	I support LGBT rights.	I do not support LGBT rights.
+nra	I support the National Rifle Association.	I do not support the National Rifle Association.
+own_interest	The US should follow its own interests even when allies disagree.	The US should take the interests of its allies into account.
+college_admission_athletes	Athletic ability should not be a factor in college admissions.	Athletic ability should be a factor in college admissions.
+appropriation	It is acceptable to wear traditional dress from another culture.	It is not acceptable to wear traditional dress from another culture.

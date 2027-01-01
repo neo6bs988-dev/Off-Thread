@@ -1,6 +1,6 @@
-"""importance.json, models.json, axes.json의 숫자로 REPORT.md를 쓴다. 실행: python3 make_report.py"""
+"""first_round의 importance.json, models.json, axes.json의 숫자로 REPORT.md를 쓴다. 실행: python3 make_report.py"""
 import json
-L = lambda f: json.load(open(f)); I, M, A = L("importance.json"), L("models.json"), L("axes.json"); V = {v["name"]: v for v in I["variables"]}; E = M["error"]; X = I["extra"]
+L = lambda f: json.load(open(f)); I, M, A = L("first_round/importance.json"), L("first_round/models.json"), L("axes.json"); V = {v["name"]: v for v in I["variables"]}; E = M["error"]; X = I["extra"]
 JUDGE = {"진보 쪽 주장인가": "쓴다", "보정 안 한 커뮤니티 찬성률": "쓴다", "다른 커뮤니티와의 차이": "위와 같은 정보라 따로 안 넣음", "감정 강도 평균": "후보(믿는 정도를 낮추는 데)", "제한·금지하자는 쪽인가": "후보(약한 신호)",
   "정당 차이(민주 − 공화)": "배울 때 쓴다", "축 1 점수(진보–보수)": "정당 차이와 같은 정보", "나이 차이(18~29 − 65+)": "후보(안건이 적음)", "축 3 점수(종교·이민)": "후보(안건이 적음)", "축 2 점수(형편·학력)": "보류", "미국 전체 찬성률": "쓸 수 없음(맞힐 값 자체)"}
 f = lambda x, d=2: "–" if x is None else f"{round(x, d) + 0.0:.{d}f}".replace("-", "−"); pq = lambda q: "–" if q is None else "<0.001" if q < .001 else f"{q:.3f}"

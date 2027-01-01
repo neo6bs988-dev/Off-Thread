@@ -2,7 +2,7 @@
 import json, os, tempfile
 import corrected_points as cp, opinion_points as op, prepared_samples as ps
 A = [dict(id='stance', name='입장', low='반대', high='찬성'), dict(id='aggression', name='공격성', low='온건', high='공격적')]
-SPEC = dict(issue='guns', topic='총기 규제', axes=A, correction=dict(axis='stance', progressive='high')); F = '커뮤니티_블루스카이'
+SPEC = dict(issue='guns', topic='총기 규제', axes=A, correction=dict(axis='stance')); F = '커뮤니티_블루스카이'
 
 
 def pt(i, s, a=0, **k): return dict(id='%03d' % i, text='지어낸 댓글 %d ' % i * 10, context=None, source=dict(file=F), group='미상', scores=dict(stance=s, aggression=a), **k)

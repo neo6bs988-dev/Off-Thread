@@ -5,22 +5,20 @@
 손으로:    setup 입력.json > 프롬프트 -> 답을 입력.json에 옮김 -> corrected_points.py find ... -> pick 보정전.json 입력.json 결과.json --count 80
 형식과 한계는 REPRESENTATIVE.md 참고.
 """
-import argparse, copy, glob, hashlib, json, math, os, threading, time
+import argparse, copy, hashlib, json, math, os, time
 import numpy as np
 import corrected_points as cp, opinion_points as op
 
-CODE = hashlib.sha256(b''.join(open(p, 'rb').read() for d in ('composition', 'shift-stretch', 'evidence', 'new-issues', 'random-12-issues')
-                                   for p in sorted(glob.glob(os.path.join(cp.CAL, '..', d, '*.py')) + glob.glob(os.path.join(cp.CAL, '..', d, '*.json'))))).hexdigest()   # 식이나 배운 자료가 바뀌면 추정을 새로 한다
+CODE = hashlib.sha256(b''.join(open(os.path.join(cp.CAL, 'embedding-axis', f), 'rb').read() for f in ('model.py', 'train.json'))).hexdigest()   # 식이나 배운 자료가 바뀌면 추정을 새로 한다
 
 
 def setup_prompt(spec):
     ax = '\n'.join('- %s (%s): low = %s / high = %s' % (a['id'], a.get('name', a['id']), a['low'], a['high']) for a in spec['axes'])
-    return ('아래 안건과 축을 보고 네 가지를 정한다. 자료는 미국 커뮤니티의 영어 글이다.\n\n안건: %s\n축:\n%s\n\n'
+    return ('아래 안건과 축을 보고 세 가지를 정한다. 자료는 미국 커뮤니티의 영어 글이다.\n\n안건: %s\n축:\n%s\n\n'
             '- search: 글을 찾을 검색어. 뜻이 다른 개념마다 묶음 하나(1~3개), 묶음 안에는 같은 뜻의 영어 단어. 모든 묶음에서 하나 이상 나와야 찾은 것으로 친다. 찬성이나 반대 쪽에서만 쓰는 표현은 넣지 않는다.\n'
             '- axis: 안건에 대한 찬성과 반대를 나누는 축의 id. 그런 축이 없으면 null.\n'
-            '- progressive: 미국에서 그 축의 어느 끝이 진보 쪽 주장인지. "high", "low", 정당에 따라 뚜렷하게 갈리지 않으면 "none".\n'
             '- same_polls: 아래 목록에서 이 안건과 같은 질문이거나, 그 여론조사를 알면 이 안건의 답을 거의 알 수 있는 것의 id를 모두. 없으면 [].\n%s\n'
-            'JSON 객체만 답한다. 예: {"search": [["phone", "cellphone"], ["school", "classroom"]], "axis": "stance", "progressive": "none", "same_polls": ["school_phones"]}') % (
+            'JSON 객체만 답한다. 예: {"search": [["phone", "cellphone"], ["school", "classroom"]], "axis": "stance", "same_polls": ["school_phones"]}') % (
                 spec['topic'], ax, '\n'.join('  %s = %s' % x for x in cp.LEARNED.items()))
 
 
@@ -31,7 +29,7 @@ def setup(spec, answer):
     except ValueError: raise ValueError('AI의 준비 답이 JSON이 아니에요')
     out = dict(spec)
     if not out.get('issue'): out.setdefault('search', r.get('search'))
-    if 'correction' not in out: out['correction'] = dict(axis=r['axis'], progressive=r.get('progressive')) if r.get('axis') else None
+    if 'correction' not in out: out['correction'] = dict(axis=r['axis']) if r.get('axis') else None
     if out['correction'] and 'same_polls' not in out['correction']:
         if not isinstance(r.get('same_polls'), list): raise ValueError('AI의 준비 답에 same_polls가 없어요')
         out['correction'] = dict(out['correction'], same_polls=r['same_polls'])
@@ -76,9 +74,10 @@ def pick(raw, spec, count, est=None, store=None, partial=False):
     ids, c = [a['id'] for a in raw['axes']], spec.get('correction'); out = {x: copy.deepcopy(v) for x, v in raw.items() if x not in ('points', 'usage', 'base')}
     if c:
         ax = c['axis']; cells = raw['base']['cells'] if 'base' in raw else cp.counts(raw['points'], ax)
-        k = store and store.key('estimate', CODE, cells, c, spec.get('issue')); est = est or (store and store.get(k))
+        vec = None if est else raw['base'].get('vector') if 'base' in raw else cp.vector(raw['points'], ax)
+        k = store and store.key('estimate', CODE, cells, vec, c, spec.get('issue')); est = est or (store and store.get(k))
         if not est:
-            est = cp.estimate(cells, spec)
+            est = cp.estimate(cells, spec, vec)
             if store and not partial: store.put(k, est)
         need = quota(raw, ax, est['share'], count)
         pts = [p for s, n in zip((1, -1, 0), need) if n for p in match([q for q in raw['points'] if cp.side(q, ax) == s], n, ids)]
@@ -103,8 +102,6 @@ def run(topic, axes, count, ask, db_dir, scored_by='AI', max_read=600, cache=Non
         p = setup_prompt(spec); k = store.key('setup', scored_by, p); r = store.get(k)
         if r is None: r = ask(p); r = r[0] if isinstance(r, tuple) else r; asked_setup = True
         spec = setup(spec, r); store.put(k, r)           # 쓸 수 있는 답만 적어 둔다
-    warm = None
-    if spec.get('correction'): warm = threading.Thread(target=cp.learned, args=(tuple(cp.same_polls(spec)),), daemon=True)
     per, seen = spec.get('options', {}).get('per_community', max(50, math.ceil(count * .7))), -1
 
     def part(raw):
@@ -115,7 +112,6 @@ def run(topic, axes, count, ask, db_dir, scored_by='AI', max_read=600, cache=Non
 
     while True:
         spec['options'] = dict(spec.get('options', {}), per_community=per)
-        if warm and not warm.ident and on_update: warm.start()                     # 채점을 기다리는 동안 식을 미리 계산해 둔다
         raw = cp.score(spec, ask, db_dir, scored_by, store=store, on_part=part if on_update else None); use = raw.pop('usage'); read = raw['counts']['judged']
         if seen >= 0: use['reused'] = 0                 # 두 번째부터는 방금 채점한 글이 섞여서 세지 않는다
         for k in total: total[k] += use[k]
