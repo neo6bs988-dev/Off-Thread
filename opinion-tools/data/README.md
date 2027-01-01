@@ -118,3 +118,7 @@ with open('opinion-tools/data/community-stats/posts_by_issue.csv') as f:
 
 - Tessler, M. H. 외 (2024). AI can help humans find common ground in democratic deliberation. *Science*. [자료](https://github.com/google-deepmind/habermas_machine), CC BY 4.0. 바꾼 점: 사람이 쓴 의견만 남기고 표를 새로 짰다.
 - Chuang 외 (2025). DEBATE. [arXiv:2510.25110](https://arxiv.org/abs/2510.25110).
+
+## 안건 × 집단 행렬
+
+[issue-matrix/](issue-matrix/)에 안건 119개와 전국 조사 98문항의 집단별 찬성률(issue_matrix.db), 행렬 분해, 보정 변수 31개의 통계적 중요도 평가([REPORT.md](issue-matrix/REPORT.md))가 있다. 글 원문은 없다.
