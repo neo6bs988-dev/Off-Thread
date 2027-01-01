@@ -76,8 +76,15 @@ if __name__ == "__main__":
             m = prog != 0; rows[n] = dict(cv_r2=[round(float(r2(x)), 3) for x in s], nested_r2=round(float(r2(p)), 3), axes_picked=round(float(np.mean(pick)), 1), p=round(float((1 + (z >= a).sum()) / 1001), 4), axis1_by_community=[round(float(x * np.sqrt((t ** 2).mean())), 2) for x in abs(b) * np.sign(b * np.sign(b.sum()))],
               axis1_vs={k: dict(n=int(np.isfinite(q).sum()), r=round(e.u(t[np.isfinite(q)], q[np.isfinite(q)]), 2)) for k, q in real.items()}, ends=[[K[i] for i in np.argsort(-t)[:8]], [K[i] for i in np.argsort(t)[:8]]])
     e.bh([rows[n] for n in INP]); res["axes"] = rows
+    if not e.SET:  # 전 안건으로만 배운 축을 새 안건에 옮겨 보기
+        new = np.array([v.ISS[k]["kind"] == "wider" for k in K]); res["transfer"] = {}
+        for n, X in {**INP, **CHECK}.items():
+            b = fit(X[~new], Y[~new], OK[~new], 1)[0][0]; res["transfer"][n] = {}
+            for lab, m in (("새 안건 모두", new), ("묶음이 겹치지 않는 새 안건", new & ~np.isin(cl, cl[~new]))):
+                f = lambda o: 1 - ((Y[m] - X[m][o] @ b) ** 2 * OK[m]).sum() / (Y[m] ** 2 * OK[m]).sum(); a = f(np.arange(m.sum())); z = np.array([f(o) for o in e.perms(m, 1000)]); q = X[m] @ b
+                res["transfer"][n][lab] = dict(issues=int(m.sum()), r2=round(float(a), 3), r=round(e.u(q[OK[m]], Y[m][OK[m]]), 2), p=round(float((1 + (z >= a).sum()) / 1001), 4))
     Z = np.nan_to_num(raw); cur = json.load(open("current.json")); mean = lambda q: np.array([np.nanmean(np.where(OK[i], q[i], np.nan)) for i in range(I)]); pred = {"보정 안 한 글": sg(mean(raw)), "모두 50%": np.full(I, .5), "지금 식(진보 표시 씀)": np.array([cur[k]["formula"][0] for k in K]), "글만 넣은 릿지": ridge_poll(Z), "진보 표시만(참고)": ridge_poll(prog[:, None])}
     for n, X in {**INP, **CHECK}.items(): pred[f"(가) {n}"] = sg(mean(raw - P1[n])); pred[f"(나) {n}"] = ridge_poll(Z, X)
     E = {n: 100 * abs(a - sg(poll)) for n, a in pred.items()}; B = e.boots(np.ones(I, bool), 5000); ci = lambda q: [round(float(x), 1) for x in (q.mean(), *np.percentile([q[i].mean() for i in B], [2.5, 97.5]))]
     res["error"] = {n: dict(mean=round(float(a.mean()), 1), minus_raw=ci(a - E["보정 안 한 글"]), minus_current=ci(a - E["지금 식(진보 표시 씀)"])) for n, a in E.items()}; res["pew_axes"] = [[GR[i] for i in np.argsort(-Vt[j])[:3]] + ["…"] + [GR[i] for i in np.argsort(Vt[j])[:3]] for j in range(5)]
-    json.dump(res, open(here + ("/free_axes_mpnet.json" if e.post.shape[1] == 768 else "/free_axes.json"), "w"), ensure_ascii=False, indent=1); print(res["pew"]); [print(a) for a in res["pew_axes"]]; [print(n, a) for n, a in {**rows, **res["error"]}.items()]
+    json.dump(res, open(here + "/free_axes" + ("_mpnet" if e.post.shape[1] == 768 else "") + ("_" + e.SET if e.SET else "") + ".json", "w"), ensure_ascii=False, indent=1); print(res["pew"]); [print(a) for a in res["pew_axes"]]; [print(n, a) for n, a in {**rows, **res["error"]}.items()]
