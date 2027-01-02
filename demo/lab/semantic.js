@@ -4,6 +4,7 @@ const fs=require('node:fs');
 const {measure}=require('../engine');
 const {seats}=require('../../core/analysis/seats');
 const {stability}=require('../../core/analysis/stability');
+const {bounds,school}=require('../../core/analysis/missing');
 const report=require('./review-output.json');
 const raw=fs.readFileSync(require.resolve('../../experiments/topics/engine/example.json'),'utf8').replaceAll('\r\n','\n');
 const fixture=JSON.parse(raw);
@@ -41,7 +42,15 @@ function replay(output=report){
     return {ids,chosen:prefix.map(i=>ids[i]),stance,topic,missing,
       original:s.original,reverse:s.reverse.radius};
   }
-  return {rows,candidates:output.candidates,revision:output.revision,target:fixture.stance_target,
+  const base=school(rows,'school_phones.emergency','hybrid');
+  const limits={};
+  for(const c of ['?',0,1]) for(const g of ['?',0,1]){
+    const v=base.slice();
+    if(c!=='?') v[2]=c;
+    if(g!=='?') v[6]=g;
+    limits[String(c)+g]=bounds(v,[0,3,6]);
+  }
+  return {limits,rows,candidates:output.candidates,revision:output.revision,target:fixture.stance_target,
     contract:{version:'lab-review-1',source:'engine/example.json',platform:'synthetic',
       population:'assigned comments and replies',denominator:'ids per mode',time:null,
       order:'fixture',targetRevision:output.revision,issue:output.issue,
