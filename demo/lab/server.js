@@ -13,6 +13,7 @@ const {review} = require('../../core/analysis/review');
 const {compareReferences}=require('../../core/analysis/references');
 const {seats}=require('../../core/analysis/seats');
 const reasons=require('./reasons');
+const {replay}=require('./semantic');
 const cases = new Map(require('./cases').map(item=>[item.id,prepare(item)]));
 function prepare({id,text,prompt,rows,reverseOrder}) {
   const s = schema.createSession({videoId:'demo',reportedCommentCount:rows.length});
@@ -63,7 +64,7 @@ function analysis({binding,stance},target,fixture,greedy) {
   }));
   const references=compareReferences(context,y,order,3,panels);
   const slide=seats(y,greedy,fixture.tags);
-  fixture.cache={binding,value:{slide,references,example:example(),changes,radius,single,review:priority,scenarios,stress,topicCount:topic.length}};
+  fixture.cache={binding,value:{semantic:target==='lunch'?replay():null,slide,references,example:example(),changes,radius,single,review:priority,scenarios,stress,topicCount:topic.length}};
   return structuredClone(fixture.cache.value);
 }
 

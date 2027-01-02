@@ -1,0 +1,131 @@
+{
+  "version": "comment-review-1.0",
+  "backend": "learned",
+  "discovery": "tfidf",
+  "issue": "school_phones",
+  "revision": "8a92d1c448519bdcc5304589a34e9c0eda47788685cb65d5f600e425109e024d",
+  "candidates": [
+    {
+      "label": "candidate.1",
+      "title": "keys / lockers / locks",
+      "naming": "keywords",
+      "keywords": [
+        "keys",
+        "lockers",
+        "locks",
+        "spare"
+      ],
+      "n": 3,
+      "distinct": 3,
+      "cohesion": 0.8836,
+      "representative_ids": [
+        "d",
+        "f"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "id": "a",
+      "fixed": [
+        "school_phones.learning"
+      ],
+      "dynamic": null,
+      "fixed_similarity": {
+        "school_phones.learning": 0.99832
+      },
+      "scope": "direct",
+      "stance_hold": [],
+      "stance": 1
+    },
+    {
+      "id": "b",
+      "fixed": [
+        "school_phones.emergency"
+      ],
+      "dynamic": null,
+      "fixed_similarity": {
+        "school_phones.emergency": 0.98153
+      },
+      "scope": "direct",
+      "stance_hold": [],
+      "stance": -1
+    },
+    {
+      "id": "c",
+      "fixed": [],
+      "dynamic": null,
+      "fixed_similarity": {},
+      "scope": "direct",
+      "stance_hold": [],
+      "stance": 0
+    },
+    {
+      "id": "d",
+      "fixed": [],
+      "dynamic": "candidate.1",
+      "fixed_similarity": {},
+      "scope": "direct",
+      "stance_hold": [
+        "uncertain_or_indirect"
+      ],
+      "stance": null
+    },
+    {
+      "id": "e",
+      "fixed": [],
+      "dynamic": "candidate.1",
+      "fixed_similarity": {},
+      "scope": "direct",
+      "stance_hold": [
+        "uncertain_or_indirect"
+      ],
+      "stance": null
+    },
+    {
+      "id": "f",
+      "fixed": [],
+      "dynamic": "candidate.1",
+      "fixed_similarity": {},
+      "scope": "direct",
+      "stance_hold": [
+        "uncertain_or_indirect"
+      ],
+      "stance": null
+    },
+    {
+      "id": "g",
+      "fixed": [],
+      "dynamic": null,
+      "fixed_similarity": {},
+      "scope": "held",
+      "stance_hold": [
+        "outside_queue"
+      ],
+      "stance": null
+    },
+    {
+      "id": "h",
+      "fixed": [],
+      "dynamic": null,
+      "fixed_similarity": {},
+      "scope": "excluded",
+      "stance_hold": [
+        "outside_queue"
+      ],
+      "stance": null
+    },
+    {
+      "id": "i",
+      "fixed": [],
+      "dynamic": null,
+      "fixed_similarity": {},
+      "scope": "held",
+      "stance_hold": [
+        "outside_queue",
+        "incomplete"
+      ],
+      "stance": null
+    }
+  ]
+}

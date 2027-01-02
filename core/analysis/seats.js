@@ -28,7 +28,13 @@ function suggestions(report,issue,ids){
 }
 
 function seats(y,greedy,tags){
-  check(Array.isArray(y) && y.length>=3 && y.length<=24 &&
+  return solve(y,greedy,tags,false);
+}
+function grouped(y,greedy,tags){
+  return solve(y,greedy,tags,true);
+}
+function solve(y,greedy,tags,compact){
+  check(Array.isArray(y) && y.length>=3 && y.length<=(compact?1000:24) &&
     Array.isArray(tags) && tags.length===y.length);
   const n=y.length, indices=Array.from(y,(_,i)=>i);
   stability(y,greedy,3,'resolved',0);
@@ -41,9 +47,19 @@ function seats(y,greedy,tags){
     }
   }
   check(totals.size && totals.size<=16);
-  function score(prefix){
+  const classes=[1,-1,0,null];
+  const counts=compact && classes.map(c=>y.filter(x=>x===c).length);
+  function distance(prefix){
+    if(compact){
+      const residual=classes.reduce((s,c,i)=>s+Math.abs(
+        n*prefix.filter(j=>y[j]===c).length-3*counts[i]),0);
+      return residual/(6*n);
+    }
     const order=prefix.concat(indices.filter(i=>!prefix.includes(i)));
-    const stance=stability(y,order,3,'resolved',0).frozen;
+    return stability(y,order,3,'resolved',0).frozen;
+  }
+  function score(prefix){
+    const stance=distance(prefix);
     let shared=0;
     for(let j=1;j<3;j++) for(let i=0;i<j;i++)
       if(tags[prefix[i]].some(t=>tags[prefix[j]].includes(t))) shared++;
@@ -59,14 +75,36 @@ function seats(y,greedy,tags){
   const priorities={topicOnly:['topic'],stanceFirst:['stance','topic','missing','shared'],
     topicFirst:['topic','stance','missing','shared'],coverage:['missing','topic','stance','shared']};
   const policies=Object.entries(priorities);
-  for(let i=0;i<n-2;i++) for(let j=i+1;j<n-1;j++) for(let k=j+1;k<n;k++){
-    const row=score([i,j,k]);
+  let states=0;
+  function consider(prefix){
+    states++;
+    const row=score(prefix);
     for(const [key,axes] of policies){
       const best=result[key];
       const axis=best && axes.find(a=>row[a]!==best[a]);
-      if(!best || (axis && row[axis]<best[axis])) result[key]=row;
+      const firstDifference=best && !axis && prefix.findIndex((v,i)=>v!==best.prefix[i]);
+      if(!best || (axis ? row[axis]<best[axis] :
+        firstDifference>=0 && prefix[firstDifference]<best.prefix[firstDifference])) result[key]=row;
     }
   }
-  return result;
+  if(!compact){
+    for(let i=0;i<n-2;i++) for(let j=i+1;j<n-1;j++) for(let k=j+1;k<n;k++) consider([i,j,k]);
+    return result;
+  }
+  // All objectives are invariant within a stance + topic signature.
+  // Retain the earliest three positions to reproduce the original tie break.
+  const bins=new Map();
+  for(const i of indices){
+    const key=JSON.stringify([y[i],tags[i].slice().sort()]);
+    if(!bins.has(key)) bins.set(key,[]);
+    check(bins.size<=32);
+    if(bins.get(key).length<3) bins.get(key).push(i);
+  }
+  const g=[...bins.values()];
+  for(let i=0;i<g.length;i++) for(let j=i;j<g.length;j++) for(let k=j;k<g.length;k++){
+    const b=g[j][Number(i===j)], c=g[k][Number(i===k)+Number(j===k)];
+    if(b!==undefined && c!==undefined) consider([g[i][0],b,c].sort((a,b)=>a-b));
+  }
+  return {result,states,groups:g.length};
 }
-module.exports={seats,suggestions};
+module.exports={seats,suggestions,grouped};
