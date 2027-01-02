@@ -43,14 +43,19 @@ function replay(output=report){
       original:s.original,reverse:s.reverse.radius};
   }
   const base=school(rows,'school_phones.emergency','hybrid');
-  const limits={};
+  const {joint}=require('../../core/analysis/joint');
+  const limits={},stress={};
   for(const c of ['?',0,1]) for(const g of ['?',0,1]){
     const v=base.slice();
     if(c!=='?') v[2]=c;
     if(g!=='?') v[6]=g;
+    const human=[2,6].filter(i=>v[i]!==null);
+    for(const ai of [0,1]) for(const reviewer of [0,1]){
+      stress[String(c)+g+ai+reviewer]=joint(v,[0,3,6],human,ai,reviewer);
+    }
     limits[String(c)+g]=bounds(v,[0,3,6]);
   }
-  return {limits,rows,candidates:output.candidates,revision:output.revision,target:fixture.stance_target,
+  return {limits,stress,rows,candidates:output.candidates,revision:output.revision,target:fixture.stance_target,
     contract:{version:'lab-review-1',source:'engine/example.json',platform:'synthetic',
       population:'assigned comments and replies',denominator:'ids per mode',time:null,
       order:'fixture',targetRevision:output.revision,issue:output.issue,
