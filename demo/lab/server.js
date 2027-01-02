@@ -11,6 +11,8 @@ const {compare}=require('../../core/analysis/dependence');
 const {review} = require('../../core/analysis/review');
 
 const {compareReferences}=require('../../core/analysis/references');
+const {seats}=require('../../core/analysis/seats');
+const reasons=require('./reasons');
 const cases = new Map(require('./cases').map(item=>[item.id,prepare(item)]));
 function prepare({id,text,prompt,rows,reverseOrder}) {
   const s = schema.createSession({videoId:'demo',reportedCommentCount:rows.length});
@@ -25,10 +27,10 @@ function prepare({id,text,prompt,rows,reverseOrder}) {
     revision:doc.revision,targetId:target.id,targetText:target.text,entries});
   const ids=view.rows.filter((_,i)=>rows[i][2]).map(r=>r.id);
   const start=()=>view.exercise({revision:view.revision,ids,version:'manual-1',prompt});
-  return {start,rows,reverseOrder,preview:{...start().preview,target:target.text}};
+  return {tags:reasons({id,rows,prompt}),start,rows,reverseOrder,preview:{...start().preview,target:target.text}};
 }
 // One cache slot per server-owned fixture. Never retain guesses.
-function analysis({binding,stance},target,fixture) {
+function analysis({binding,stance},target,fixture,greedy) {
   const cache=fixture.cache;
   if (cache?.binding===binding) return structuredClone(cache.value);
   const {y,order,original,frozen}=stance;
@@ -60,7 +62,8 @@ function analysis({binding,stance},target,fixture) {
     ...context,schema:'synthetic-root-all-v1',source:i?'forum-B':'forum-A',n:100,counts
   }));
   const references=compareReferences(context,y,order,3,panels);
-  fixture.cache={binding,value:{references,example:example(),changes,radius,single,review:priority,scenarios,stress,topicCount:topic.length}};
+  const slide=seats(y,greedy,fixture.tags);
+  fixture.cache={binding,value:{slide,references,example:example(),changes,radius,single,review:priority,scenarios,stress,topicCount:topic.length}};
   return structuredClone(fixture.cache.value);
 }
 
@@ -78,6 +81,7 @@ function reveal(topic,support,id='lunch') {
   const {start,rows,reverseOrder}=fixture;
   if (![topic,support].every(x=>Number.isInteger(x)&&x>=0&&x<=100)) throw new RangeError();
   const result=start().predict(topic);
+  const greedy=result.stance.order;
   if (reverseOrder) {
     const {y}=result.stance;
     const order=y.map((_,i)=>y.length-1-i);
@@ -85,7 +89,7 @@ function reveal(topic,support,id='lunch') {
   }
   const {y,order,original,frozen}=result.stance;
   return {prompt:fixture.preview.prompt,reverseOrder:!!reverseOrder,topic:result.topic,support:support/100,y,order,original,frozen,
-    comments:rows.map(([,text,tag,reason])=>({text,tag:!!tag,reason})),...analysis(result,id,fixture)};
+    comments:rows.map(([,text,tag,reason])=>({text,tag:!!tag,reason})),...analysis(result,id,fixture,greedy)};
 }
 
 function server() {

@@ -88,7 +88,39 @@ function show(){
       </select>
       <div id="contrast" role="status" aria-atomic="true"></div>
       <p>거리(TVD)는 0%일 때 네 범주의 비율이 같습니다. 두 게시판은 가정의 예시이며 실제 조사나 신뢰구간이 아닙니다. 아래 단계의 가상 수정은 이 비교에 반영되지 않습니다.</p>
+    </details>
+    <details id="slide"><summary>학생회 발표에 댓글 세 개만 싣는다면?</summary>
+      <p>직접 붙인 합성 주제표로 비교합니다. 한 댓글이 여러 주제를 다룰 수 있어요. 이 선택은 다음 실험의 순서를 바꾸지 않습니다.</p>
+      <label for="priority">세 자리를 고르는 기준</label>
+      <select id="priority">
+        <option value="original">처음 본 순서</option>
+        <option value="greedy">기존 입장 균형 순서</option>
+        <option value="topicOnly">주제 비율만 맞추기</option>
+        <option value="stanceFirst">입장 우선 → 주제 비율</option>
+        <option value="topicFirst">주제 비율 우선 → 입장</option>
+        <option value="coverage">놓치는 주제 최소화</option>
+      </select>
+      <div id="seats" role="status" aria-atomic="true"></div>
+      <p>입장 거리는 판단 유보를 포함한 TVD입니다. 주제 오차는 주제마다 세 댓글과 전체의 언급률 차이를 구한 뒤 절댓값을 평균합니다. 둘 다 작을수록 가깝습니다.</p>
     </details><button class="cta" id="next">순서를 바꾸고 결론 시험하기　→</button>`);
+  function slide(){
+    const {original,stanceFirst,topicFirst}=result.slide;
+    const row=result.slide[$('priority').value];
+    const points=v=>+(100*v).toFixed(1)+'%p';
+    const missing=row.topics.filter(t=>!t.count).map(t=>esc(t.name));
+    const change=(a,b)=>a<b?'감소':a>b?'증가':'같음';
+    $('seats').innerHTML=`<p><b>처음 세 댓글과 비교</b><br>
+      입장 거리　${pct(original.stance)} → ${pct(row.stance)} · ${change(row.stance,original.stance)}<br>
+      주제 오차　${points(original.topic)} → ${points(row.topic)} · ${change(row.topic,original.topic)}</p>
+      <b>놓친 주제 · ${missing.join(' / ')||'없음'}</b>
+      ${row.prefix.map(i=>`<p><b>${no(i)} · ${label(y[i])}</b>　${esc(result.comments[i].text)}</p>`).join('')}
+      <p>주제별 언급 수 · 선택 / 전체<br>
+      ${row.topics.map(t=>`${esc(t.name)}　${t.count}/3 · ${t.total}/${y.length}`).join('<br>')}</p>
+      <p>${stanceFirst.topic===topicFirst.topic?'이 사례에서는 입장과 주제 비율을 동시에 최적으로 맞출 수 있습니다.':'입장과 주제 비율의 최적 조합이 다릅니다.'}
+      누락을 줄이면 다른 오차가 커질 수도 있습니다.</p>`;
+  }
+  $('priority').onchange=slide;
+  slide();
   function contrast(){
     const ref=result.references;
     const panel=ref.results[Number($('forum').value)];
