@@ -59,7 +59,9 @@ def test_filters_stack():
 
 
 def test_filter_limits_the_regions():
-    r = go('absent', talk(30), filters={'axes': {'evidence': 'high'}}); x = r['regions'][0]; assert x['box']['evidence'] == [.5, 1] and all(p['scores']['evidence'] == 1 for p in r['points']) and not any('근거' in w for w in x['words'])
+    f = {'axes': {'evidence': 'high'}}; r = go('absent', talk(30), filters=f); x = r['regions'][0]; assert x['judged_on'] == 'region' and x['available'] == 12 and {p['scores']['evidence'] for p in r['points']} == {1} and sides(r) == {-1}
+    small = go('absent', talk(10), filters=f); assert small['regions'] and small['points']                  # 반대 전체가 없으면, 수가 적은 '근거 있는 반대'도 없다고 말할 수 있다
+    r = go('lacking', talk(38) + talk(2, -1, 1, 50), filters=f); x = r['regions'][0]; assert x['judged_on'] == 'region_and_filters' and x['box']['evidence'] == [.5, 1] and x['count'] == 2 and not any('근거' in w for w in x['words'])
     r = go('absent', talk(30), filters={'community': 'hackernews'}); assert r['ratio'] == dict(source='community_posts', share=.25, low=None, high=None, n=20) and {p['source']['file'] for p in r['points']} == {H}
     assert '자료 부족' in go('absent', talk(30), filters={'community': 'hackernews', 'years': [2026, 2026]})['note']
 
@@ -68,8 +70,9 @@ def test_unknown_values_are_counted_not_guessed():
     r = go('us', count=9, filters={'tags': ['비상 연락']}); assert not r['points'] and r['left']['steps'][0]['unknown'] == len(POOL)
     r = go('us', count=9, filters={'group': ['학생']}); assert not r['points'] and r['left']['steps'][0]['unknown'] == len(POOL)
     t = ps.Samples(DIR); [p.update(tags=['비상 연락'] if p['scores']['stance'] == -1 else []) for p in t.all['guns']['points']]
-    f = dict(issue='guns', rounds=300, filters={'tags': '비상 연락'}); r = cm.compare(t, 'absent', '총기 규제', A, [dict(c, tags=[]) for c in talk(30)], **f); assert r['regions'] and sides(r) == {-1}
-    assert not cm.compare(t, 'absent', '총기 규제', A, talk(30), **f)['regions']             # 댓글창에 태그가 없으면 '없다'고 말하지 않는다
+    f = dict(issue='guns', rounds=300, filters={'tags': '비상 연락'}); both = talk(20) + talk(10, -1, -1, 50) + talk(10, -1, 1, 70)      # 반대는 있다. 그 이유를 말한 반대가 있는지만 다르다
+    r = cm.compare(t, 'absent', '총기 규제', A, [dict(c, tags=[]) for c in both], **f); assert r['regions'][0]['judged_on'] == 'region_and_filters' and sides(r) == {-1}
+    assert not cm.compare(t, 'absent', '총기 규제', A, both, **f)['regions']                 # 댓글창에 태그가 없으면 '없다'고 말하지 않는다
 
 
 def test_community():
@@ -102,7 +105,7 @@ def test_scores_missing_comments():
 
 def test_bad_input():
     assert all(fails(go, 'us', talk(3), filters=f) for f in ({'모름': 1}, {'axes': {'없는축': 'low'}}, {'axes': {'stance': 'up'}}, {'axes': {'stance': [1, -1]}}, {'side': 'left'}, {'community': 'x'}, {'years': 'low'}))
-    assert fails(go, '모름', talk(3)) and fails(go, 'absent') and fails(go, 'us', filters={'side': 'same'}) and fails(go, 'us', preset='모름') and fails(go, 'us', axes=A[1:], count=3) and fails(go, 'us', issue='없는안건', count=3)
+    assert fails(go, '모름', talk(3)) and fails(go, 'absent') and fails(go, 'us', filters={'side': 'same'}) and fails(go, 'us', preset='모름') and fails(go, 'us', axes=A[1:], count=3) and fails(cm.compare, S, 'us', '다른 안건', A, count=3, issue='없는안건')
 
 
 if __name__ == '__main__':

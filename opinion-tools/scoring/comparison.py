@@ -278,17 +278,22 @@ def _choose(r, s, flip, pool, talk, axes, main, f, want, limit, rounds):
             keep = {p['id'] for p in rows}; part = draw(rows, np.array([x for p, x in zip(mine, w) if p['id'] in keep]), main, ids, want // len(files) + (i < want % len(files))); picked += part
             r['communities'].append(dict(community=names[file], share=rate['share'], n=rate['n'], enough=rate['n'] >= MIN_COUNTED, left=len(rows), selected=len(part)))
         return picked, steps, '커뮤니티마다 그곳 글의 찬반 비율을 따랐어요. 미국 전반의 비율이 아니에요.'
-    rate, z = ratio(s, flip, outside, f, main); r['ratio'] = rate
+    rate, z = ratio(s, flip, outside, f, main); r['ratio'], picked = rate, []
     if rate['source'] != 'us_estimate' and rate['n'] < MIN_COUNTED: raise LookupError('고른 범위에 찬반이 드러난 글이 %d개뿐이라 비율을 낼 수 없어요(자료 부족).' % rate['n'])
     if basis == 'us':
         w = weights(outside, main, rate['share'], z); keep = {p['id'] for p in left}; r['is_us_estimate'] = not src and not say
         note = '찬반 비율을 추정한 미국 여론에 맞췄어요. 다른 축은 모은 커뮤니티 댓글의 점수 그대로예요.' if r['is_us_estimate'] else '필터를 걸어서 고른 댓글의 찬반 비율은 더 이상 미국 전반의 추정이 아니에요.'
         return draw(left, np.array([x for p, x in zip(outside, w) if p['id'] in keep]), main, ids, want), steps, note
     if not talk: raise LookupError('의견을 밝힌 댓글이 없어서 비교할 수 없어요.')
-    found = scan(outside, talk, axes, main, rate, z, basis, say, limit, rounds); picked = []
+    found = []
+    if say and basis == 'absent':                        # 구역 전체가 없으면 그 안의 필터에 맞는 의견도 없다. 그래서 필터 없이 먼저 찾는다
+        found = [dict(x, judged_on='region') for x in scan(outside, talk, axes, main, rate, z, basis, None, limit, rounds) if 2 * x['chance'] < ALPHA and any(_passes(p, say) for p in x['_points'])]
+    if not found: found = [dict(x, judged_on='region_and_filters' if say else 'region') for x in scan(outside, talk, axes, main, rate, z, basis, say, limit, rounds)]
     for x in found:
-        x['_points'] = [p for p in x['_points'] if _passes(p, show)]; x['available'] = len(x['_points'])
-        for a, v in f.get('axes', {}).items(): x['box'][a] = [max(v[0], x['box'][a][0]), min(v[1], x['box'][a][1])]
+        if say and basis == 'absent': x['chance'] = min(1, round(2 * x['chance'], 4)); x['clear'] = x['chance'] < ALPHA      # 두 번 찾아봤으니 확률도 두 배로 적는다
+        x['_points'] = [p for p in x['_points'] if _passes(p, {**say, **show})]; x['available'] = len(x['_points'])
+        if x['judged_on'] == 'region_and_filters':
+            for a, v in f.get('axes', {}).items(): x['box'][a] = [max(v[0], x['box'][a][0]), min(v[1], x['box'][a][1])]
     yes, no = [x for x in found if x['clear']], [x for x in found if not x['clear']]
     for i, (x, n) in enumerate(zip(yes, deal(yes, want))): picked += [dict(p, region=i) for p in rc.match(x['_points'], n, ids)] if n else []
     for x in found: del x['_points']
