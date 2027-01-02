@@ -1,0 +1,7 @@
+# From suggestions to a three-comment decision
+
+Frozen evaluation on #45. Use the public nine English school-phone rows in experiments/topics/engine/example.json. Never pass reference labels into prediction. Gold topic sets by ID: a learning, b emergency, c empty, d/e/f locker cost, g emergency, h/i unknown. Collapse a discovered group to locker cost only in scoring if its representative text concerns locker keys (manual alignment). Compare fixed vs hybrid suggestions, selective coverage over nine, micro P/R/F1 and macro F1 on seven known rows over learning/emergency/locker cost plus any extra emitted classes. Count held as no positive predictions only in scoring. Rank only assigned rows, report denominator changes, never equate unknown with reviewed empty. Hold on fewer than three. Evaluate stance-first three-seat choice against reference topic error on the same eligible set. Compare frozen stance with one resolved change. No model promotion.
+
+Controlled topic edits on bus, fixed stance, compare true mean topic error and F1. Search all single binary tag flips for a higher F1 but worse selection. Include correlated loss, merge, split and unknown. Public diagnostics only.
+
+Exact grouped search on 12/24/50/100/300/1000 cyclic synthetic rows. Compare all policy outputs including IDs against seats at 12/24, require exact equality. Preserve the original cap. Group budget 32 distinct signatures, 1000 rows, 16 labels. Abort outside budget. Median of five runs after two warmups, time and process RSS, no speed threshold or default replacement.
