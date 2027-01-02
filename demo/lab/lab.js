@@ -80,6 +80,16 @@ function show(){
     '같은 댓글에서 무엇을 이야기했는지와 어떤 입장인지를 따로 셌습니다.',
     `<div class="grid">${chart('주제 · '+esc(result.prompt),topic.guess,topic.first,topic.all)}
     ${chart('입장 · 제안 찬성',support,count(y.slice(0,3)),count(y))}</div>
+    ${result.semantic?`<details id="offline"><summary>AI가 놓친 긴급 연락 · 영어 합성 토론</summary>
+      <p>별도 안건 · 학교 휴대폰 금지. 팀의 영어 모델을 미리 실행한 결과입니다. 주제는 학습 모델과 단어 군집으로 제안하고 입장은 직접 표현한 문구로 판별합니다.</p>
+      <label for="reviewMode">비교할 분류</label>
+      <select id="reviewMode"><option value="fixed">고정 주제만</option>
+        <option value="hybrid">새 주제 후보 포함</option>
+        <option value="reply">가상 검토 · g를 긴급 연락으로 추가</option>
+        <option value="empty">가상 검토 · c에 해당 주제 없음 확인</option></select>
+      <div id="selection" role="status" aria-atomic="true"></div>
+      <details><summary>모델이 본 댓글과 근거 확인</summary><div id="audit"></div></details>
+    </details>`:''}
     ${evidence()}
     <details id="panel"><summary>누구의 목소리에 가까울까요? · 합성 비교</summary>
       <p>학생회가 처음 세 댓글만 공유한다면? 같은 안건을 다룬 가상의 다른 게시판 두 곳을 비교해 보세요. 한 사람의 여러 댓글도 각각 세므로 주민 전체의 의견을 뜻하지 않습니다.</p>
@@ -103,6 +113,7 @@ function show(){
       <div id="seats" role="status" aria-atomic="true"></div>
       <p>입장 거리는 판단 유보를 포함한 TVD입니다. 주제 오차는 주제마다 세 댓글과 전체의 언급률 차이를 구한 뒤 절댓값을 평균합니다. 둘 다 작을수록 가깝습니다.</p>
     </details><button class="cta" id="next">순서를 바꾸고 결론 시험하기　→</button>`);
+  if(result.semantic) reviewPanel(result.semantic);
   function slide(){
     const {original,stanceFirst,topicFirst}=result.slide;
     const row=result.slide[$('priority').value];
@@ -240,3 +251,22 @@ function experiment(){
   select();
 }
 start().catch(()=>{$('error').textContent='시작하지 못했어요. 로컬 서버를 확인하고 처음부터 다시 시도하세요.';});
+
+function reviewPanel(data){
+  const name=t=>({'school_phones.learning':'학습','school_phones.emergency':'긴급 연락',
+    'school_phones.autonomy':'자율성'}[t] || data.candidates.find(c=>c.label===t)?.title || t);
+  $('audit').innerHTML='<p>고정 주제 옆 숫자는 유사도이며 정답 확률이 아닙니다. 영문 키워드는 자동 군집 후보입니다. 인용문은 작성자의 입장으로 세지 않습니다.</p>'+
+    data.rows.map(r=>`<p><b>${esc(r.id)} · ${label(r.stance)}</b>　${esc(r.text)}<br>
+    ${r.tags?r.tags.map(t=>esc(name(t))+' '+esc(r.fixed_similarity[t]??'')).join(' / '):'주제 미확정 · '+esc(r.scope)}</p>`).join('');
+  function update(){
+    const x=data[$('reviewMode').value];
+    $('selection').innerHTML=`<p>비교 대상 ${x.ids.length}/${data.rows.length}개 · ${x.ids.map(esc).join(', ')}</p>`+
+      (x.held?'세 자리를 채울 수 없어 추천 보류':`<p><b>입장 우선 선택 · ${x.chosen.map(esc).join(' / ')}</b></p>
+       ${x.chosen.map(id=>'<p>'+esc(data.rows.find(r=>r.id===id).text)+'</p>').join('')}
+       <p>대상 내 첫 세 개 → 선택한 세 개<br>입장 거리 ${pct(x.original)} → ${pct(x.stance)} · 주제 누락률 ${pct(x.missing)}</p>
+       <p>${x.reverse===null?'판단 유보를 고정하고 입장 하나를 바꿔도 역전 사례를 찾지 못했습니다.':'현재 또는 한 번의 변경으로 원래 순서가 앞설 수 있습니다.'}</p>`)+
+       '<p>미확정 주제는 비교에서 제외합니다. 검토에 따라 분모가 달라져 수치만으로 개선을 판단할 수 없습니다. 가상 검토는 각각 독립적입니다.</p>';
+  }
+  $('reviewMode').onchange=update;
+  update();
+}
