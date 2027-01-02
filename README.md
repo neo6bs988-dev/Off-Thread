@@ -365,7 +365,9 @@ Additional work is developed through independently reviewable pull requests.
 
 ## Opinion tools
 
-[opinion-tools](opinion-tools/) is a separate Python component. Given an issue, it returns real community comments whose balance of support and opposition follows an estimate of US opinion, so that a discussion can be compared with views from outside the thread. The offline exercise does not use it yet.
+[opinion-tools](opinion-tools/) is a separate Python component. Given a discussion, it finds opinions that are common in other communities but absent or rare in that discussion, and returns real comments that express them. Results can be narrowed with stacked filters such as stance, tone, evidence and community. It can also return representative comments whose balance of support and opposition follows an estimate of US opinion. The offline exercise does not use it yet.
+
+"Missing" means missing compared with the comments we collected. Gaps that could be chance are reported separately.
 
 The estimate learns how far each community leans from public opinion, using an axis found in post embeddings. It is experimental. On 179 issues its mean error against published polls was 15.1 percentage points, compared with 25.6 for uncorrected community posts and 17.4 for answering 50% every time. Its 95% ranges are too wide to tell which side has the majority. The axis removes the need to label a side as progressive or conservative, but it did not make the estimate more accurate.
 

@@ -1,0 +1,56 @@
+{
+ "issues": [
+  "abortion",
+  "ai_rules",
+  "books",
+  "death_penalty",
+  "gambling",
+  "gaza",
+  "guns",
+  "healthcare",
+  "immigration",
+  "nuclear",
+  "police",
+  "remote_work",
+  "school_choice",
+  "school_phones",
+  "self_driving",
+  "tariffs",
+  "trans_rights",
+  "ukraine",
+  "unions",
+  "vaccines"
+ ],
+ "threads_per_cell": 240,
+ "rounds": 400,
+ "sizes": [
+  {
+   "comments": 10,
+   "false_absent": 0.042,
+   "false_lacking": 0.05,
+   "found_when_one_side_is_gone": 0.963,
+   "found_when_one_side_is_cut_to_a_quarter": 0.458
+  },
+  {
+   "comments": 20,
+   "false_absent": 0.05,
+   "false_lacking": 0.037,
+   "found_when_one_side_is_gone": 1.0,
+   "found_when_one_side_is_cut_to_a_quarter": 0.683
+  },
+  {
+   "comments": 40,
+   "false_absent": 0.071,
+   "false_lacking": 0.062,
+   "found_when_one_side_is_gone": 1.0,
+   "found_when_one_side_is_cut_to_a_quarter": 0.875
+  },
+  {
+   "comments": 80,
+   "false_absent": 0.054,
+   "false_lacking": 0.062,
+   "found_when_one_side_is_gone": 1.0,
+   "found_when_one_side_is_cut_to_a_quarter": 0.942
+  }
+ ]
+}

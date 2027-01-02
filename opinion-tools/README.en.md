@@ -2,9 +2,18 @@
 
 [한국어](README.md)
 
-**Give it an issue, and it returns a small set of real comments whose balance of support and opposition follows an estimate of US opinion.**
+**Give it a discussion, and it finds opinions that are common outside but missing from that discussion, and shows them as real comments.**
 
-Online communities lean one way or another, so a plain sample of their comments misrepresents how divided people are. This Python code collects community comments, scores them, estimates how the whole country would split on the issue, and then picks **representative comments** to match that split. Off-Thread can place them next to a captured discussion to show which views the discussion is missing.
+A reader of one thread cannot easily notice the views that never appear in it. This Python code collects comments from several communities, scores them, and estimates how the whole country would split on the issue. That gives a picture of opinion outside the thread. It compares the thread with that picture, finds the opinions that are **absent** or **lacking**, and returns real comments that express them. It can also return only the **representative comments** that match the estimated split.
+
+| Basis | What it returns |
+|---|---|
+| `absent` | Opinions found outside that have no comment in this thread |
+| `lacking` | Opinions in this thread at less than half of their share outside |
+| `us` | Representative comments that follow the estimated US split |
+| `community` | The split and comments of each community separately |
+
+Choose one basis, then stack as many [filters](#7-stack-filters) on it as you like.
 
 This page explains the whole system. You do not need to open the subfolders to follow it. Nothing else in this repository calls this code yet.
 
@@ -14,16 +23,37 @@ This page explains the whole system. You do not need to open the subfolders to f
 |---|---|
 | Issue | Should US gun control be stricter? |
 | Axes, each with a low (-1) and a high (+1) end | Stance: against to for. Aggressiveness: mild to aggressive |
-| Number of comments | 8 |
+| Comments in the thread | 10 invented comments, all in support |
+| Basis and filters | `absent`, no filters |
 
-The output is the estimate and the selected comments. Run this example from the repository root. It needs numpy, but no AI and no extra data.
+The output is the region missing from the thread and comments that belong to it. Run this example from the repository root. It needs numpy, but no AI and no extra data.
 
 ```sh
 pip install numpy
 python3 opinion-tools/scoring/example.py
 ```
 
-**The comments in this example are invented.** The vote counts behind the estimate are real totals. The example has 13 comments to choose from, and it returns these 8:
+**The comments in this example are invented.** The vote counts behind the estimate are real totals.
+
+### Absent opinions
+
+| Missing region | Outside | This thread | Expected if it matched | Probability of chance |
+|---|--:|--:|--:|--:|
+| Stance: against | 45.6% | 0 of 10 | 4.6 | 0.6% |
+
+| Stance | Aggressiveness | Comment from this region |
+|--:|--:|---|
+| -1.0 | 0.0 | The laws we already have are not enforced, so new ones will not help. |
+| -1.0 | -1.0 | Rural police can be an hour away. People there need a way to defend themselves. |
+| -0.5 | -1.0 | I doubt another federal law would change much. |
+| -1.0 | +1.0 | Hands off. It is a right and you do not get to vote it away. |
+| -1.0 | +0.5 | Criminals ignore the rules, so you only disarm everyone else. |
+
+With the filter `{'axes': {'aggression': 'low'}}`, only the second and third comments remain.
+
+### The country as a whole
+
+With the basis `us` and a request for 8 comments, these 8 of the 13 collected comments follow the estimated split:
 
 | Stance | Aggressiveness | Comment |
 |--:|--:|---|
@@ -57,7 +87,13 @@ flowchart TD
     B --> E["Pool of scored comments"]
     D --> F["5. Select comments that match the estimate"]
     E --> F
-    F --> G["Representative comments"]
+    F --> G["Representative comments (us)"]
+    D --> H["6. Compare with the thread"]
+    E --> H
+    T["The thread you supply"] --> H
+    H --> M["Absent opinions<br>Lacking opinions"]
+    G --> Z["7. Stack filters"]
+    M --> Z
 ```
 
 ### 1. Collect
@@ -122,9 +158,73 @@ Code: [`model.py`](calibration/embedding-axis/model.py), called by `estimate()` 
 
 1. The requested number is split into support and opposition by the estimate. Comments in the middle keep the share they had in the collected posts.
 2. Within each side, comments are picked one at a time so that the scores on the other axes and the mix of communities stay as close as possible to all collected comments on that side.
-3. If one side has too few comments, fewer are returned. Comments are never invented or copied to fill a gap.
+3. If one side has too few comments, fewer are returned. Comments are never invented or copied to fill a gap. With a `filler`, only the missing side is searched for in the source databases, scored and saved. Comments added this way never enter the estimated split ([FILL.md](scoring/FILL.md), Korean).
 
 Code: [`representative_comments.py`](scoring/representative_comments.py) collects and scores on request. [`prepared_samples.py`](scoring/prepared_samples.py) picks from comments scored in advance and needs no AI when the issue and axes match.
+
+### 6. Find what the thread is missing
+
+A scored comment is a point with one coordinate per axis. We look for **regions** with many outside points and few points from the thread. On the screen such a region becomes the red box.
+
+1. Outside comments are weighted so that their split equals the estimate from step 4. Comments from this thread are removed from the outside set.
+2. A region is a stance (against, middle, for) combined with at most two other axes, for example against + mild + gives evidence. Every possible region is checked.
+3. A region is a candidate if its outside share $x$ is at least 5% and its share in the thread $y$ is less than half of that. With no comments it is **absent**, with one or more it is **lacking**.
+4. A log-likelihood ratio measures how unusual the gap is for $m$ comments. Up to three regions that do not overlap are kept, largest first.
+
+$$
+\Lambda = m\left(y\ln\frac{y}{x}+(1-y)\ln\frac{1-y}{1-x}\right)
+$$
+
+**Gaps that may be chance are held back.** In a short thread almost any opinion can look missing. We therefore simulate 2,000 threads drawn at random from outside and record the largest $\Lambda$ over all regions each time. A real region enters `regions` only if its $\Lambda$ is in the top 5% of those values. The others go to `unsure`, without comments.
+
+`any_ratio` tells whether the finding survives an error in the estimated split. It is `true` if the share in the thread stays below half of the outside share at both ends of the 95% range.
+
+Code: [`comparison.py`](scoring/comparison.py)
+
+### 7. Stack filters
+
+Only comments that pass every filter remain.
+
+| Filter | Example | In the current samples |
+|---|---|---|
+| Stance, emotion, evidence, aggressiveness | `{'axes': {'emotion': 'low', 'evidence': [0, 1]}}` | Works |
+| Same side as the thread's majority, or the opposite side | `{'side': 'opposite'}` | Works |
+| Community | `{'community': 'hackernews'}`, `{'not_community': 'nostr'}` | Bluesky, Hacker News, Nostr |
+| Year | `{'years': [2026, 2026]}` | 2025 and 2026 |
+| Length in characters | `{'length': [0, 200]}` | Works |
+| Reason tag | `{'tags': 'emergency contact'}` | No values yet |
+| Student or not | `{'group': '학생'}` (student) | No values yet |
+
+Common combinations have names. `preset='calm_opposite'` means the opposite side, not aggressive, with at least some evidence.
+
+- **A filtered result is no longer the national split.** `is_us_estimate` becomes `false`. Length is the exception, because the split is kept while choosing.
+- Community, year and student filters change what the thread is compared with. The split is then counted from the chosen posts instead of estimated, and fewer than 20 counted posts are reported as insufficient data.
+- `left` records how many comments remain after each filter. Each issue has only 45 to 116 scored comments, so three filters may leave very few.
+
+Every field is described in [COMPARISON.md](scoring/COMPARISON.md) (Korean).
+
+### Collect issues and comments for both sides
+
+To have enough comments on both sides, the code collects issues and up to 100 supporting and 100 opposing posts per issue with almost no AI.
+
+| Step | What it does | AI |
+|---|---|---|
+| List issues | Groups 21,985 debate-site titles that ask what "should" be done and keeps the 121 issues with at least 300 community posts | None |
+| Sort by side | Applies one rule file of word combinations per issue | One call to write the rules, one per revision |
+| Pick 100 per side | Removes near copies and mixes communities. Gaps are filled with debate-site posts whose authors chose a side themselves | None |
+| Check | Reads 30 posts per side. A side is used as is only if at least 80% are right | 60 posts per issue |
+
+Results on three issues:
+
+| Issue | Support: collected, right | Oppose: collected, right |
+|---|---|---|
+| Legalize marijuana | 100, 80% | 74, 83% |
+| Stricter gun laws | 100, **63%** | 100, 90% |
+| Religion in public schools | **36, 67%** | 100, 87% |
+
+The two sides in bold missed the bar. They need better rules or a second check by an AI. Each figure comes from only 12 to 30 posts, so the error is large. The collected posts are not scored on the four axes yet and never enter the estimated split.
+
+Formats: [COLLECT.md](scoring/COLLECT.md). Test results: [calibration/fill](calibration/fill/README.md). Both are in Korean.
 
 ## How accurate it is
 
@@ -143,6 +243,20 @@ We estimated 179 issues, each time leaving out the whole cluster of similar issu
 - **It cannot say with confidence which side has the majority.** The 95% range contained the poll for 171 issues (95.5%), but it is 75 points wide on average. For all 179 issues the range includes 50%. Always show the range with the estimate.
 - It cannot fix issues on which the communities differ strongly from the public. For limits on transgender athletes the poll is 81.5% and the estimate 32.4%.
 
+### Does it find what is missing?
+
+We treated the scores of 20 issues as the truth and drew 240 artificial threads of each size from them.
+
+| Comments | Nothing missing, but reported absent | Nothing missing, but reported lacking | Found when one side was removed | Found when one side was cut to a quarter |
+|--:|--:|--:|--:|--:|
+| 10 | 4.2% | 5.0% | 96.3% | 45.8% |
+| 20 | 5.0% | 3.7% | 100% | 68.3% |
+| 40 | 7.1% | 6.2% | 100% | 87.5% |
+| 80 | 5.4% | 6.2% | 100% | 94.2% |
+
+- False reports stay near the 5% target.
+- **This test assumes that the scores and the estimated split are right.** Scoring mistakes or a wrong estimate will cause more errors in practice. Filtered comparisons were not measured separately.
+
 ### What we found about the embedding axis
 
 - Although no side was labeled, the axis correlates 0.44 with our progressive label. Its cross-validated $R^2$ for the lean is 0.12 (permutation test, q = 0.0025 after correction for multiple comparisons).
@@ -152,6 +266,10 @@ Full results are in [RESULT.md](data/issue-matrix/embedding/RESULT.md) (Korean).
 
 ## What to keep in mind
 
+- **"Missing" means missing compared with the community comments we collected.** It may only reflect a difference in atmosphere between the thread and those communities. Always show what the thread was compared with.
+- An "opinion" here is a region of axis scores. Which reasons are missing can only be told once reason tags are supplied.
+- The thread and the samples must be scored by the same AI with the same rubric. Otherwise a difference in scoring looks like a missing opinion.
+- An empty `regions` does not mean that nothing is missing. It means that the number of comments cannot rule out chance.
 - **Only the balance of support and opposition is corrected.** Aggressiveness, emotion, evidence and every other axis keep the distribution of the collected comments.
 - Claude read and labeled the posts once. No person has checked those labels.
 - The comments are in English and the polls are American. The result says nothing about other countries.
@@ -176,16 +294,21 @@ Columns, licenses and examples are in the [data README](data/README.md).
 ```python
 import sys; sys.path.insert(0, 'opinion-tools/scoring')
 from prepared_samples import Samples
+from comparison import compare
 
-samples = Samples('SAMPLE_FOLDER')                      # comments scored in advance, one file per issue
-result = samples.serve(topic, axes, 40, issue='guns')   # no AI needed if the axes match the sample
+samples = Samples('SAMPLE_FOLDER')                # comments scored in advance, one file per issue
+result = compare(samples, 'absent', topic, axes, comments, issue='guns',      # comments: the thread, with axis scores
+                 filters={'axes': {'aggression': 'low'}})                     # no AI needed if the axes match the sample
 
-result['points']       # the selected comments, with text, scores and source
-result['correction']   # the estimate, its range, and the support share before and after
-result['selection']    # requested and selected numbers, and whether it fell short
+result['regions']          # missing regions: box, shares outside and in the thread, probability of chance
+result['points']           # comments from those regions, with text, scores and source
+result['left']             # how many comments remain after each filter
+result['is_us_estimate']   # whether the split of the selected comments may be called a US estimate
 ```
 
-For an issue without a prepared sample, `run(topic, axes, count, ask, db_dir)` in `representative_comments.py` performs all five steps. It needs the community databases and `ask`, a function that sends a prompt to a language model and returns the answer. To use the embedding axis on a new issue, download the model (90 MB) once.
+All four bases return the same fields. If you only need representative comments, `samples.serve(topic, axes, 40, issue='guns')` still works. Comments without scores are scored if you pass `ask`.
+
+`comparison.py` works only on issues with a prepared sample. For representative comments on any other issue, `run(topic, axes, count, ask, db_dir)` in `representative_comments.py` performs all five steps. It needs the community databases and `ask`, a function that sends a prompt to a language model and returns the answer. To use the embedding axis on a new issue, download the model (90 MB) once.
 
 ```sh
 pip install onnxruntime tokenizers
@@ -200,6 +323,11 @@ python3 test_opinion_points.py
 python3 test_corrected_points.py
 python3 test_representative_comments.py
 python3 test_prepared_samples.py
+python3 test_comparison.py
+python3 test_stance_rules.py
+python3 test_pick_sides.py
+python3 test_issue_list.py
+python3 test_fill.py
 ```
 
 ## Where to find details
@@ -208,7 +336,7 @@ You only need these to change or check a part. Notes marked * are in Korean, as 
 
 | Folder | What it holds | Details |
 |---|---|---|
-| `scoring/` | Scoring, correction, selection and group statistics | [Formats and commands](scoring/README.md), [correction](scoring/CORRECTED.md)\*, [selection](scoring/REPRESENTATIVE.md)\* |
-| `calibration/` | The formula and the experiments that led to it | [Current formula](calibration/embedding-axis/METHOD.md)\*, [previous formula](calibration/composition/METHOD.md)\*, [papers](calibration/evidence/METHOD_PAPERS.md)\* |
+| `scoring/` | Scoring, correction, selection, missing opinions, filters and group statistics | [Formats and commands](scoring/README.md), [bases and filters](scoring/COMPARISON.md)\*, [correction](scoring/CORRECTED.md)\*, [selection](scoring/REPRESENTATIVE.md)\*, [filling gaps](scoring/FILL.md)\*, [collecting both sides](scoring/COLLECT.md)\* |
+| `calibration/` | The formula and the experiments that led to it, and the [test of missing opinions](calibration/missing-opinions/evaluate.py) | [Current formula](calibration/embedding-axis/METHOD.md)\*, [previous formula](calibration/composition/METHOD.md)\*, [papers](calibration/evidence/METHOD_PAPERS.md)\* |
 | `data/` | Public databases and the issue matrix | [Data](data/README.md), [embedding axis tests](data/issue-matrix/embedding/RESULT.md)\*, [evaluation of the previous formula](data/issue-matrix/REPORT.md)\* |
 | `collection/` | Scripts that build one database per source | [Collection](collection/README.md) |

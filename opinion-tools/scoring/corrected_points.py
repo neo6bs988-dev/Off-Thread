@@ -39,21 +39,22 @@ def same_polls(spec):
     return sorted(set(c.get('same_polls') or []) | ({k} & set(LEARNED)))
 
 
-def find(spec, db_dir):
-    """커뮤니티마다 같은 수만큼 무작위로 뽑는다. 봇, 링크만 옮긴 글, 되풀이된 글, 같은 문구를 돌려쓴 글, 찬반 표현으로 찾은 글은 뺀다."""
+def find(spec, db_dir, communities=None, stance_posts=False, skip=()):
+    """커뮤니티마다 같은 수만큼 무작위로 뽑는다. 봇, 링크만 옮긴 글, 되풀이된 글, 같은 문구를 돌려쓴 글, 찬반 표현으로 찾은 글은 뺀다.
+    비율을 셀 글이면 뒤의 세 인자를 쓰지 않는다. fill.py만 쓴다: 찾을 커뮤니티, 찬반 표현으로 찾은 글도 넣을지, 이미 읽어서 뺄 글 번호."""
     op.check_spec(dict(spec, search=spec.get('search') or [['-']]))
     if spec.get('correction'): check(spec)
     o = dict(dict(per_community=50, seed=1, exclude=['트루스소셜']), **spec.get('options', {})); items, matched, seen, runs = [], 0, set(), set()
     if not spec.get('issue') and not spec.get('search'): raise ValueError('issue나 search가 필요해요')
     clean = lambda t: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>|https?://\S+', ' ', t or ''))).strip()
-    for name in COMMUNITY:
+    for name in communities or COMMUNITY:
         if name in o['exclude']: continue                # 트루스소셜은 약관이 자동 수집을 금지해서 기본으로 뺀다
         path = os.path.join(db_dir, '커뮤니티_%s.db' % name)
         if not os.path.exists(path): continue
         c = sqlite3.connect('file:%s?mode=ro&immutable=1' % path, uri=True)
         cols = {r[1] for r in c.execute('pragma table_info(post_meta)')}
         where = '''p.lang = 'en' and coalesce(m.bot_label, 0) = 0 and coalesce(m.link_share, 0) = 0 and coalesce(m.repeat_n, 1) < 3
-          and length(p.text) between 40 and 900 ''' + ("and coalesce(m.stance_query, '') = '' " if 'stance_query' in cols else '')
+          and length(p.text) between 40 and 900 ''' + ("and coalesce(m.stance_query, '') = '' " if 'stance_query' in cols and not stance_posts else '')
         # 먼저 번호와 본문만 훑고, 뽑힌 글만 나머지를 읽는다. cross join은 작은 표부터 읽게 하는 표시다
         if spec.get('issue'):
             rows = c.execute("select p.id, p.text, p.uid from (select distinct post_id from post_issues where issue = ? and basis = '글') i cross join posts p on p.id = i.post_id "
@@ -67,6 +68,7 @@ def find(spec, db_dir):
         # 글마다 정해진 무작위 순서. DB에 새 글이 들어와도 뽑히는 글이 대부분 그대로라서 저장된 점수를 다시 쓸 수 있다
         rows.sort(key=lambda r: hashlib.sha256(('%s-%s-%s' % (o['seed'], name, r[2])).encode()).digest())
         for pid, text, uid in rows:
+            if uid in skip: continue
             t = clean(text)
             w = re.findall(r'\w+', t.lower()); run = {tuple(w[i:i + 8]) for i in range(len(w) - 7)}
             if len(t) < 30 or t.lower() in seen or run & runs: continue      # 여덟 단어가 이어서 똑같으면 같은 문구를 돌려쓴 글로 본다
@@ -74,7 +76,7 @@ def find(spec, db_dir):
             year, lang, kind, grp, conf, sn, su, sl, title, parent = c.execute('''select p.year, p.lang, p.kind, p.grp, p.grp_confidence, s.name, s.url, s.license,
               (select title from contexts x where x.context_id = p.context_id), (select target_excerpt from post_links l where l.post_id = p.id limit 1)
               from posts p join sources s using(source_id) where p.id = ?''', (pid,)).fetchone()
-            items.append(dict(id=uid, text=t, text_cut=False, context=clean(parent or (title if COMMUNITY[name] == 'h' else ''))[:200] or None, kind=kind, genre='커뮤니티',
+            items.append(dict(id=uid, text=t, text_cut=False, context=clean(parent or (title if COMMUNITY.get(name) == 'h' else ''))[:200] or None, kind=kind, genre='커뮤니티',
                               group=grp, group_confidence=conf, year=year, lang=lang, source=dict(file='커뮤니티_' + name, name=sn, url=su, license=sl)))
             if k == o['per_community']: break
     if not items: raise ValueError('찾은 글이 없어요')
