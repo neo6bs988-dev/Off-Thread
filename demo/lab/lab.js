@@ -88,12 +88,17 @@ function show(){
         <option value="reply">가상 검토 · g를 긴급 연락으로 추가</option>
         <option value="empty">가상 검토 · c에 해당 주제 없음 확인</option></select>
       <details id="fixed"><summary>한 건만 확인한다면? · 긴급 연락</summary>
-        <p>위 비교와 별개로 a–g 7개를 유지합니다. 무관 표시 h와 잘린 i는 제외합니다. 혼합 모델의 다섯 제안은 고정하고 c와 g만 바꿉니다.</p>
+        <p>위 비교와 별개로 a–g 7개를 유지합니다. 무관 표시 h와 잘린 i는 제외합니다. 기본 비교는 혼합 모델의 다섯 제안을 고정하고 c와 g만 바꿉니다.</p>
         <p>긴급 연락 언급률을 전체 7개와 비교합니다. 원래 a·b·c와 대안 a·d·g 중 어느 쪽이 더 가까울까요?</p>
         ${['c','g'].map(id=>`<label for="check-${id}">${id} · ${esc(result.semantic.rows.find(r=>r.id===id).text)}
           <select id="check-${id}"><option value="?">미확정</option><option value="0">가상 검토 · 언급 없음</option><option value="1">가상 검토 · 언급 있음</option></select></label>`).join('')}
         <div id="limits" role="status" aria-atomic="true"></div>
-        <button id="restoreBounds" type="button">두 판단 원복</button>
+        <fieldset><legend>학생회가 이 결과를 믿어도 될까요?</legend>
+          <label><input type="checkbox" id="aiSlip"> AI 제안 다섯 개 중 최대 하나가 틀릴 수 있음</label>
+          <label><input type="checkbox" id="humanSlip"> 가상 검토 중 최대 하나가 틀릴 수 있음</label>
+          <div id="stress" role="status" aria-atomic="true"></div>
+        </fieldset>
+        <button id="restoreBounds"  type="button">두 판단 원복</button>
       </details>
       <div id="selection" role="status" aria-atomic="true"></div>
       <details><summary>모델이 본 댓글과 근거 확인</summary><div id="audit"></div></details>
@@ -262,19 +267,23 @@ start().catch(()=>{$('error').textContent='시작하지 못했어요. 로컬 서
 
 function reviewPanel(data){
   const c=$('check-c'),g=$('check-g');
+  const ai=$('aiSlip'),human=$('humanSlip');
   function refresh(){
     const r=data.limits[c.value+g.value];
     const verdict={defer:'우열 판단 보류',tie:'동률',original:'원래 순서 우세',alternative:'대안 우세'};
     const points=x=>+(100*x).toFixed(1)+'%p';
-    $('limits').innerHTML=`<p><b>${verdict[r.decision]}</b> · 미확정 ${r.unknown.length}개</p>
+    const x=data.stress[c.value+g.value+Number(ai.checked)+Number(human.checked)];
+    $('stress').textContent='선택한 오류 조건 · '+verdict[x.decision]+' · 전체 언급률 '+x.prevalence.map(pct).join(' ~ ')+
+      ' · 오차 차이 '+x.gain.map(points).join(' ~ ')+(x.decision==='defer'?' · 가능한 해석에 따라 결과가 달라집니다. 우열을 단정하지 마세요.':' · 이 조건 안에서만 유지됩니다.');
+    $('limits').innerHTML=`<p><b>기본 비교 · 오류 없음 · ${verdict[r.decision]}</b> · 미확정 ${r.unknown.length}개</p>
       <p>전체 언급률 ${r.prevalence.map(pct).join(' ~ ')}<br>
       원래 오차 − 대안 오차 ${r.gain.map(points).join(' ~ ')}<br>
       범위 폭 ${points(r.width)} · 시작 ${points(data.limits['??'].width)}</p>
-      <p>${r.next===null?'두 건 검토 완료':`먼저 확인할 댓글 ${data.rows[r.next].id} · 검토 후 최대 폭 ${points(r.worst)} (동률이면 앞 댓글)`}</p>
+      <p>${r.next===null?'두 건 검토 완료':`기본 비교에서 먼저 확인할 댓글 ${data.rows[r.next].id} · 검토 후 최대 폭 ${points(r.worst)} (동률이면 앞 댓글)`}</p>
       <p>양수면 대안이 더 가깝습니다. 미확정 값의 모든 조합을 계산한 범위로, 실제 확률이나 신뢰구간은 아닙니다.</p>`;
   }
-  c.onchange=g.onchange=refresh;
-  $('restoreBounds').onclick=()=>{c.value=g.value='?';refresh();};
+  ai.onchange=human.onchange=c.onchange=g.onchange=refresh;
+  $('restoreBounds').onclick=()=>{ai.checked=human.checked=false;c.value=g.value='?';refresh();};
   refresh();
   const name=t=>({'school_phones.learning':'학습','school_phones.emergency':'긴급 연락',
     'school_phones.autonomy':'자율성'}[t] || data.candidates.find(c=>c.label===t)?.title || t);
