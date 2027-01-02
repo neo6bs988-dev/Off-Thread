@@ -71,6 +71,7 @@ How these fit together is explained in the [opinion-tools README](../README.en.m
 - [REPRESENTATIVE.md](REPRESENTATIVE.md) (Korean): `representative_comments.py` selects as many representative comments as the screen shows. `prepared_samples.py` does the same from samples scored in advance, without calling an AI when the issue and axes match
 - [COMPARISON.md](COMPARISON.md) (Korean): `comparison.py` finds opinions that are absent or lacking in a thread and stacks filters. It searches every region, holds back gaps that may be chance, and weights the outside posts by the estimated split. Prefer it to `point_stats.py missing`, which compares raw posts and returns a single region
 - [FILL.md](FILL.md) (Korean): `fill.py` adds scored comments to the side that is short. `stance_rules.py` sorts posts into support and opposition by word combinations
+- [COLLECT.md](COLLECT.md) (Korean): `issue_list.py` lists issues and `pick_sides.py` collects up to 100 posts per side, both without an AI
 - [AXES.md](AXES.md) (Korean): the common axes and their scoring rubric
 
 ## Files

@@ -203,6 +203,29 @@ Common combinations have names. `preset='calm_opposite'` means the opposite side
 
 Every field is described in [COMPARISON.md](scoring/COMPARISON.md) (Korean).
 
+### Collect issues and comments for both sides
+
+To have enough comments on both sides, the code collects issues and up to 100 supporting and 100 opposing posts per issue with almost no AI.
+
+| Step | What it does | AI |
+|---|---|---|
+| List issues | Groups 21,985 debate-site titles that ask what "should" be done and keeps the 121 issues with at least 300 community posts | None |
+| Sort by side | Applies one rule file of word combinations per issue | One call to write the rules, one per revision |
+| Pick 100 per side | Removes near copies and mixes communities. Gaps are filled with debate-site posts whose authors chose a side themselves | None |
+| Check | Reads 30 posts per side. A side is used as is only if at least 80% are right | 60 posts per issue |
+
+Results on three issues:
+
+| Issue | Support: collected, right | Oppose: collected, right |
+|---|---|---|
+| Legalize marijuana | 100, 80% | 74, 83% |
+| Stricter gun laws | 100, **63%** | 100, 90% |
+| Religion in public schools | **36, 67%** | 100, 87% |
+
+The two sides in bold missed the bar. They need better rules or a second check by an AI. Each figure comes from only 12 to 30 posts, so the error is large. The collected posts are not scored on the four axes yet and never enter the estimated split.
+
+Formats: [COLLECT.md](scoring/COLLECT.md). Test results: [calibration/fill](calibration/fill/README.md). Both are in Korean.
+
 ## How accurate it is
 
 We estimated 179 issues, each time leaving out the whole cluster of similar issues, and compared the results with published polls.
@@ -302,6 +325,8 @@ python3 test_representative_comments.py
 python3 test_prepared_samples.py
 python3 test_comparison.py
 python3 test_stance_rules.py
+python3 test_pick_sides.py
+python3 test_issue_list.py
 python3 test_fill.py
 ```
 
@@ -311,7 +336,7 @@ You only need these to change or check a part. Notes marked * are in Korean, as 
 
 | Folder | What it holds | Details |
 |---|---|---|
-| `scoring/` | Scoring, correction, selection, missing opinions, filters and group statistics | [Formats and commands](scoring/README.md), [bases and filters](scoring/COMPARISON.md)\*, [correction](scoring/CORRECTED.md)\*, [selection](scoring/REPRESENTATIVE.md)\*, [filling gaps](scoring/FILL.md)\* |
+| `scoring/` | Scoring, correction, selection, missing opinions, filters and group statistics | [Formats and commands](scoring/README.md), [bases and filters](scoring/COMPARISON.md)\*, [correction](scoring/CORRECTED.md)\*, [selection](scoring/REPRESENTATIVE.md)\*, [filling gaps](scoring/FILL.md)\*, [collecting both sides](scoring/COLLECT.md)\* |
 | `calibration/` | The formula and the experiments that led to it, and the [test of missing opinions](calibration/missing-opinions/evaluate.py) | [Current formula](calibration/embedding-axis/METHOD.md)\*, [previous formula](calibration/composition/METHOD.md)\*, [papers](calibration/evidence/METHOD_PAPERS.md)\* |
 | `data/` | Public databases and the issue matrix | [Data](data/README.md), [embedding axis tests](data/issue-matrix/embedding/RESULT.md)\*, [evaluation of the previous formula](data/issue-matrix/REPORT.md)\* |
 | `collection/` | Scripts that build one database per source | [Collection](collection/README.md) |

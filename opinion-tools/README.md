@@ -203,6 +203,29 @@ $$
 
 칸마다의 뜻은 [COMPARISON.md](scoring/COMPARISON.md)에 있습니다.
 
+### 안건과 찬반 댓글 모으기
+
+고를 댓글이 찬반 모두 넉넉하도록, AI를 거의 쓰지 않고 안건을 뽑고 안건마다 찬성 글과 반대 글을 100개까지 모읍니다.
+
+| 단계 | 하는 일 | AI |
+|---|---|---|
+| 안건 뽑기 | 토론 사이트 제목 21,985개에서 should를 묻는 안건을 묶고, 커뮤니티 글이 300개 이상인 121개를 남김 | 0번 |
+| 찬반 거르기 | 안건마다 하나씩 있는 단어 조합 규칙 파일로 나눔 | 규칙을 쓸 때 1번, 고칠 때마다 1번 |
+| 100개씩 뽑기 | 겹치는 글을 빼고 커뮤니티를 섞음. 모자라면 토론 사이트에서 글쓴이가 직접 편을 고른 글로 채움 | 0번 |
+| 확인 | 쪽마다 30개를 읽어 80% 이상 맞을 때만 그대로 씀 | 안건마다 글 60개 |
+
+안건 3개로 시험한 결과입니다.
+
+| 안건 | 찬성: 모은 수, 맞는 비율 | 반대: 모은 수, 맞는 비율 |
+|---|---|---|
+| 대마초 합법화 | 100개, 80% | 74개, 83% |
+| 총기 규제 강화 | 100개, **63%** | 100개, 90% |
+| 공립학교에 종교 들이기 | **36개, 67%** | 100개, 87% |
+
+굵은 두 쪽은 기준에 못 미쳐서 규칙을 더 고치거나 AI가 한 번 더 확인해야 합니다. 쪽마다 12~30개만 읽은 값이라 오차가 큽니다. 모은 글은 아직 네 축으로 채점하지 않았고, 찬반 비율을 추정할 때는 쓰지 않습니다.
+
+코드와 형식: [COLLECT.md](scoring/COLLECT.md), 시험 결과: [calibration/fill](calibration/fill/README.md)
+
 ## 데이터
 
 | 자료 | 이 레포에 있는 것 |
@@ -302,6 +325,8 @@ python3 test_representative_comments.py
 python3 test_prepared_samples.py
 python3 test_comparison.py
 python3 test_stance_rules.py
+python3 test_pick_sides.py
+python3 test_issue_list.py
 python3 test_fill.py
 ```
 
@@ -311,7 +336,7 @@ python3 test_fill.py
 
 | 폴더 | 내용 | 문서 |
 |---|---|---|
-| `scoring/` | 채점, 보정, 댓글 고르기, 없는 의견과 필터, 집단별 통계 | [형식과 명령](scoring/README.md)(영어), [비교 기준과 필터](scoring/COMPARISON.md), [보정](scoring/CORRECTED.md), [댓글 고르기](scoring/REPRESENTATIVE.md), [댓글 채우기](scoring/FILL.md) |
+| `scoring/` | 채점, 보정, 댓글 고르기, 없는 의견과 필터, 집단별 통계 | [형식과 명령](scoring/README.md)(영어), [비교 기준과 필터](scoring/COMPARISON.md), [보정](scoring/CORRECTED.md), [댓글 고르기](scoring/REPRESENTATIVE.md), [댓글 채우기](scoring/FILL.md), [안건과 찬반 모으기](scoring/COLLECT.md) |
 | `calibration/` | 계산식과 그 식을 정한 시험, [없는 의견 판정 시험](calibration/missing-opinions/evaluate.py) | [지금 식](calibration/embedding-axis/METHOD.md), [이전 식](calibration/composition/METHOD.md), [논문](calibration/evidence/METHOD_PAPERS.md) |
 | `data/` | 공개 데이터베이스와 안건 행렬 | [데이터](data/README.md)(영어), [임베딩 축 시험](data/issue-matrix/embedding/RESULT.md), [이전 식 평가](data/issue-matrix/REPORT.md) |
 | `collection/` | 출처마다 데이터베이스를 만드는 코드 | [수집](collection/README.md)(영어) |
