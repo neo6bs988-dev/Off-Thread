@@ -1,4 +1,3 @@
-[RELEASE.md](https://github.com/user-attachments/files/37048999/RELEASE.md)
 # Off-Thread | Release and submission
 
 **Release decision.** Can a judge open the submitted code and video, reproduce the central experience, understand what the team built and distinguish measured behavior from proposals?

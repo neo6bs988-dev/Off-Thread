@@ -1,5 +1,3 @@
-[Uploading CONTRACT.md…]()
-
 # Off-Thread | Contracts across capture, analysis and presentation
 
 **Purpose.** Make a mismatch fail at the first responsible boundary. This specification describes [main 582141a](https://github.com/neo6bs988-dev/Off-Thread/tree/582141a68ea7017bde7c098cb860281c5fce6102), [candidate #23](https://github.com/neo6bs988-dev/Off-Thread/tree/2faea714f24aba11eda7ebf897e9f37547ad11df), and the separate [#24](https://github.com/neo6bs988-dev/Off-Thread/tree/c24303c72501934d9b736a80068182b5056e30ef) and [#25](https://github.com/neo6bs988-dev/Off-Thread/tree/53475de691727f74a567e13e0597f8e9e0d17e9d) extensions. Names below denote existing local objects unless marked proposed. No public hosted API is implied.

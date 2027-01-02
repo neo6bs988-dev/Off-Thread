@@ -1,4 +1,3 @@
-[DEMO.md](https://github.com/user-attachments/files/37048988/DEMO.md)
 # Off-Thread | The first three
 
 **Would you call this unanimous?**
@@ -144,3 +143,25 @@ The current controls change depth and order. Editing a stance, testing a reversa
 For a handoff, include the smallest failing interaction, expected and actual behavior, affected consumer and retest owner. Consult [integration](FIRST_INTEGRATION.md), [testing](TESTING.md), [team workflow](TEAM_WORKFLOW.md) and [release](RELEASE.md).
 
 To test whether students learn from the exercise, use another independently labeled thread and compare with an equal-time distribution-table condition. Record errors and abstentions. This walkthrough alone cannot establish a learning effect.
+
+## Integrated lab extension · synthetic uncertainty
+
+Run `node demo/lab/server.js` with Node 24. Open the printed loopback URL.
+After predicting both shares, open the order comparison. Below the one-edit
+experiment, switch between 80/10/10 and 60/20/20. The first weight retains
+each original resolved label. Split the rest equally between the other two.
+Unresolved stays fixed. Both prefixes remain frozen at three. The selector
+starts from the baseline, independent of the reversible manual edit and the
+80/10/10 review suggestion. It never changes the annotation.
+
+For lunch, one possible edit reverses the conclusion. Across independent
+synthetic draws, alternative wins about 63.4% at 80% retention and 39.6%
+at 60%. These conditional masses are not measured confidence or user effects.
+The park control deliberately reverses order. Shared errors, selection bias
+and calibration require independent evidence before real use.
+
+Run `node core/analysis/uncertainty.test.js --time` for exhaustive checks and
+local timing. For n up to 12, merge equal integer exposure residuals after
+each draw. With S peak states, expected time is O(3 n S) and working memory
+O(S+n) using two maps. Streaming enumeration costs O(n 3^r) time for r
+resolved rows and O(n) working memory. Compare on the same fixture only.
