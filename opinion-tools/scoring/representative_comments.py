@@ -51,7 +51,8 @@ def match(pool, n, ids):
     keys = [[(a, p['scores'][a]) for a in ids] + [('조합', tuple(p['scores'][a] for a in ids)), ('곳', p['source']['file'])] for p in pool]
     at = {k: i for i, k in enumerate(dict.fromkeys(k for ks in keys for k in ks))}; X = np.zeros((len(pool), len(at)))
     for i, ks in enumerate(keys): X[i, [at[k] for k in ks]] = 1
-    goal, have, left, cost, out = X.mean(0), np.zeros(len(at)), np.ones(len(pool), bool), np.array([_cost(p) for p in pool]), []
+    own = [p.get('found_by') != 'fill' for p in pool]    # 모자라서 나중에 채운 글은 고를 수는 있어도 '닮아야 할 분포'는 바꾸지 않는다
+    goal, have, left, cost, out = X[own].mean(0) if any(own) else X.mean(0), np.zeros(len(at)), np.ones(len(pool), bool), np.array([_cost(p) for p in pool]), []
     for t in range(1, n + 1):
         d = ((have + X - t * goal) ** 2).sum(1) + 1e-3 * cost; d[~left] = np.inf
         i = int(d.argmin()); left[i] = False; have += X[i]; out.append(pool[i])
@@ -59,10 +60,11 @@ def match(pool, n, ids):
 
 
 def quota(raw, axis, share, count):
-    """(high 쪽, low 쪽, 가운데) 댓글 수. 가운데는 보정할 수 없어 모은 비율대로 둔다. 모자라면 비율을 지키며 전체를 줄인다."""
+    """(high 쪽, low 쪽, 가운데) 댓글 수. 가운데는 보정할 수 없어 모은 비율대로 두되 있는 만큼만 넣는다. 찬반이 모자라면 비율을 지키며 전체를 줄인다."""
     s = [cp.side(p, axis) for p in raw['points']]; have = (s.count(1), s.count(-1), s.count(0)); z = raw['base']['neutral'] if 'base' in raw else have[2] / max(1, len(s))
     for n in range(count, 0, -1):
-        c = int(n * z + .5); a = int((n - c) * share + .5); need = (a, n - c - a, c)
+        c = min(have[2], int(n * z + .5)); a = int((n - c) * share + .5)      # 가운데 댓글이 모자란다고 찬반 댓글까지 줄이지 않는다
+        need = (a, n - c - a, c)
         if all(x <= y for x, y in zip(need, have)): return need
     return 0, 0, 0
 

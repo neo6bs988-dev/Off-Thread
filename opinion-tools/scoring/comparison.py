@@ -104,7 +104,9 @@ def _steps(points, *groups):
 def weights(points, main, share, neutral):
     """바깥 글의 무게. 찬성 : 반대는 share, 가운데는 neutral만큼이 되고 같은 쪽 안에서는 같다.
     찬반 표현으로 더 찾은 글(found_by)은 말투가 달라서, 중립 검색어로 찾은 글이 넉넉한 쪽에서는 무게를 0으로 둔다."""
-    s = np.array([cp.side(p, main) for p in points], int); plain = np.array([not p.get('found_by') for p in points], bool); n = {k: int((s == k).sum()) for k in (1, -1, 0)}
+    s = np.array([cp.side(p, main) for p in points], int); plain = np.array([not p.get('found_by') for p in points], bool); own = np.array([p.get('found_by') != 'fill' for p in points], bool)
+    if {1, -1} <= set(s[own].tolist()): s = np.where(own, s, 9)                     # fill.py가 모자란 쪽만 골라 채운 글은 분포를 재는 데 쓰지 않는다
+    n = {k: int((s == k).sum()) for k in (1, -1, 0)}
     z = neutral if n[0] else 0; goal = {1: (1 - z) * share, -1: (1 - z) * (1 - share), 0: z}; w = np.zeros(len(points))
     for k in (1, -1, 0):
         if goal[k] and not n[k]: raise LookupError('바깥 글에 한쪽 의견이 없어서 비교할 수 없어요.')
@@ -121,20 +123,26 @@ def ratio(sample, flip, points, f, main):
         if flip: e = dict(e, share=1 - e['share'], low=1 - e['high'], high=1 - e['low'])
         return dict(source='us_estimate', share=e['share'], low=e['low'], high=e['high'], n=None), z
     if not {'years', 'group'} & set(f):                 # 커뮤니티만 고르면 통계용으로 센 수를 그대로 쓸 수 있다
-        c = [sample['base']['cells'][cp.COMMUNITY[name[5:]]] for name in {p['source']['file'] for p in points} if name[5:] in cp.COMMUNITY]; yes, n = sum(x[0] for x in c), sum(x[1] for x in c); source = 'community_posts'
+        files = {p['source']['file'] for p in points if p.get('found_by') != 'fill'} or {p['source']['file'] for p in points}; c = [sample['base']['cells'][cp.COMMUNITY[name[5:]]] for name in files if name[5:] in cp.COMMUNITY]; yes, n = sum(x[0] for x in c), sum(x[1] for x in c); source = 'community_posts'
         if flip: yes = n - yes
     else:
         s = [cp.side(p, main) for p in points if not p.get('found_by')]; yes, n, source = s.count(1), s.count(1) + s.count(-1), 'sample_posts'
     return dict(source=source, share=round(yes / n, 3) if n else None, low=None, high=None, n=n), z
 
 
+def split(count, yes, neutral):
+    """count개를 {찬성, 반대, 가운데}로 나눈 수. representative_comments.quota와 같은 셈"""
+    c = int(count * neutral + .5); a = int((count - c) * yes + .5); return {1: a, -1: count - c - a, 0: c}
+
+
 def draw(points, w, main, ids, count):
-    """무게로 정한 찬반 비율을 지키며 count개를 고른다. 모자라면 적게 준다."""
+    """무게로 정한 찬반 비율을 지키며 count개를 고른다. 모자라면 적게 준다. 돌려주는 값: 고른 글, {쪽: 더 있어야 할 수}"""
     s = np.array([cp.side(p, main) for p in points], int); t = {k: float(w[s == k].sum()) for k in (1, -1, 0)}; total = sum(t.values())
     if not total: w = np.ones(len(points)); t = {k: float((s == k).sum()) for k in (1, -1, 0)}; total = len(points)       # 더 찾은 글만 남은 경우
-    if not total: return []
-    sided = t[1] + t[-1]; need = rc.quota(dict(points=points, base=dict(neutral=t[0] / total)), main, t[1] / sided if sided else 0, count)
-    return [p for k, n in zip((1, -1, 0), need) if n for p in rc.match([q for q in points if cp.side(q, main) == k], n, ids)]
+    if not total: return [], {}
+    sided = t[1] + t[-1]; yes, z = t[1] / sided if sided else 0, t[0] / total; need = rc.quota(dict(points=points, base=dict(neutral=z)), main, yes, count)
+    more = {k: n - int((s == k).sum()) for k, n in (split(count, yes, min(z, int((s == 0).sum()) / max(1, count))) if sided else {0: count}).items()}
+    return [p for k, n in zip((1, -1, 0), need) if n for p in rc.match([q for q in points if cp.side(q, main) == k], n, ids)], {k: n for k, n in more.items() if n > 0}
 
 
 # ---------- 부족한 의견과 없는 의견 ----------
@@ -172,7 +180,8 @@ def _score(x, y, k, m, basis):
 def scan(outside, comments, axes, main, rate, neutral, basis, tests=None, limit=3, rounds=ROUNDS, seed=1):
     """드문 구역을 드문 정도가 큰 순서로 찾는다. 겹치는 구역은 앞의 것만 남긴다.
     chance는 댓글창이 바깥에서 아무렇게나 뽑은 것일 때, 모든 구역을 통틀어 이만큼 비어 보이는 곳이 하나라도 나올 확률이다."""
-    tests = tests or {}; boxes = regions([a for a in axes if a['id'] == main or 'axes.' + a['id'] not in tests], main)        # 필터를 건 축은 필터가 구역을 정한다
+    tests, more = tests or {}, [p for p in outside if p.get('found_by') == 'fill']; outside = [p for p in outside if p.get('found_by') != 'fill']      # 채운 글이 들어와도 판정은 바뀌지 않는다
+    boxes = regions([a for a in axes if a['id'] == main or 'axes.' + a['id'] not in tests], main)        # 필터를 건 축은 필터가 구역을 정한다
     mo, mc = _masks(outside, boxes, tests), _masks(comments, boxes, tests); w = weights(outside, main, rate['share'], neutral); all_ = np.ones((1, len(comments)))
     x, y, k, m = (v[0] for v in _shares(w[None], all_, mo, mc)); s = np.array([cp.side(p, main) for p in outside])
     enough = {name: ((s == side) & (w > 0)).sum() >= MIN_SIDE for name, side in (('low', -1), ('middle', 0), ('high', 1))}; ok = np.array([len(b) == 1 or enough[b[main]] for b in boxes])
@@ -194,7 +203,7 @@ def scan(outside, comments, axes, main, rate, neutral, basis, tests=None, limit=
         if (mine & used).any(): continue
         used |= mine; p = (rounds - np.searchsorted(top, real[i] - 1e-9) + 1) / (rounds + 1); b = boxes[i]
         out.append(dict(box={a['id']: list(_part(b, a['id'])) if a['id'] in b else [-1, 1] for a in axes}, words=words(axes, b), outside=round(float(x[i]), 3), comments=round(float(y[i]), 3), count=int(k[i]), of=int(m[i]),
-                        expected=round(float(x[i] * m[i]), 1), chance=round(float(p), 4), clear=bool(p < ALPHA), any_ratio=None if ends is None else bool(min(e[i] for e in ends) > 2 * y[i]), _points=[q for q, h in zip(outside, mine) if h]))
+                        expected=round(float(x[i] * m[i]), 1), chance=round(float(p), 4), clear=bool(p < ALPHA), any_ratio=None if ends is None else bool(min(e[i] for e in ends) > 2 * y[i]), _points=[q for q, h in zip(outside, mine) if h] + [q for q in more if all(t(q) for t in tests.values()) and all(_in(q['scores'].get(a), _part(b, a)) for a in b)]))
     return out
 
 
@@ -207,11 +216,11 @@ def words(axes, box):
     return out
 
 
-def deal(found, count):
-    """고를 댓글 수를 뚜렷한 구역에 나눈다. 바깥과의 차이가 클수록 많이, 댓글이 있는 만큼만"""
+def deal(found, count, unlimited=False):
+    """고를 댓글 수를 뚜렷한 구역에 나눈다. 바깥과의 차이가 클수록 많이, 댓글이 있는 만큼만(unlimited면 얼마든지 있다고 본다)"""
     got = [0] * len(found)
     for _ in range(count):
-        free = [i for i, r in enumerate(found) if got[i] < len(r['_points'])]
+        free = [i for i, r in enumerate(found) if unlimited or got[i] < len(r['_points'])]
         if not free: break
         got[max(free, key=lambda i: (found[i]['outside'] - found[i]['comments']) / (2 * got[i] + 1))] += 1
     return got
@@ -240,9 +249,11 @@ def majority_of(talk, main):
     return dict(side=(a > b) - (a < b), high=a, low=b, clear=p < ALPHA)
 
 
-def compare(samples, basis, topic, axes, comments=(), count=None, filters=None, preset=None, issue=None, ask=None, scored_by='AI', limit=3, rounds=ROUNDS):
-    """comments는 화면에 나온 댓글 [{id, text, context, on, scores, tags}]. scores가 없으면 ask로 채점한다. count를 안 주면 의견을 밝힌 댓글 수만큼 고른다."""
+def compare(samples, basis, topic, axes, comments=(), count=None, filters=None, preset=None, issue=None, ask=None, scored_by='AI', limit=3, rounds=ROUNDS, filler=None):
+    """comments는 화면에 나온 댓글 [{id, text, context, on, scores, tags}]. scores가 없으면 ask로 채점한다. count를 안 주면 의견을 밝힌 댓글 수만큼 고른다.
+    filler(fill.Filler)를 주면 모자란 댓글을 원문 DB에서 찾아 채점하고 다시 고른다. 안 주면 무엇이 모자란지만 needs에 적는다."""
     t0 = time.time()
+    if filler: return filler.compare(basis, topic, axes, comments, count, filters=filters, preset=preset, issue=issue, ask=ask, scored_by=scored_by, limit=limit, rounds=rounds)
     if basis not in BASES: raise ValueError('모르는 비교 기준이에요: %r. 쓸 수 있는 기준: %s' % (basis, ', '.join(BASES)))
     f = check_filters(filters, axes, preset); got = samples.scored(topic, axes, ask, issue, scored_by)
     if not got: raise ValueError('미리 채점한 표본이 없는 안건이에요. prepared_samples.prepare로 표본을 먼저 만들어 주세요')
@@ -254,7 +265,7 @@ def compare(samples, basis, topic, axes, comments=(), count=None, filters=None, 
     own, text, ctx = {str(p.get('id')) for p in C}, {_plain(p) for p in C}, {p['context'] for p in C if p.get('context')}
     pool = [dict(p, scores={a: p['scores'][a] for a in ids}) for p in pts if p['scores'][main] is not None and str(p['id']) not in own and _plain(p) not in text and p.get('context') not in ctx]   # 이 댓글창의 글은 바깥에서 뺀다
     big = majority_of(talk, main) if need else None; want = (len(talk) if need else len(C)) if count is None else count
-    r = dict(version=op.VERSION, basis=basis, issue=s['issue'], topic=topic, axes=axes, scored_by=s['scored_by'], filters=f, preset=preset, is_us_estimate=False, ratio=None, regions=[], unsure=[], communities=[], majority=big, points=[])
+    r = dict(version=op.VERSION, basis=basis, issue=s['issue'], topic=topic, axes=axes, scored_by=s['scored_by'], filters=f, preset=preset, is_us_estimate=False, ratio=None, regions=[], unsure=[], communities=[], majority=big, points=[], needs=[], fill=None)
     try: chosen, steps, r['note'] = _choose(r, s, same[main][1] < 0, pool, talk, axes, main, f, want, limit, rounds)
     except LookupError as e: chosen, steps, r['note'] = [], [], e.args[0]
     yes, no = (sum(cp.side(p, main) == k for p in chosen) for k in (1, -1))
@@ -268,22 +279,38 @@ def _choose(r, s, flip, pool, talk, axes, main, f, want, limit, rounds):
     basis, ids, src, show = r['basis'], [a['id'] for a in axes], about_source(f), about_display(f)
     if 'side' in f and not r['majority']['side']: raise LookupError('댓글창의 찬성과 반대가 같은 수라서 같은 편과 반대편을 나눌 수 없어요.')
     say = about_opinion(f, main, (r['majority'] or {}).get('side')); left, steps = _steps(pool, src, say, show); outside = [p for p in pool if _passes(p, src)]
+    lo_hi = {1: PARTS['high'], -1: PARTS['low'], 0: PARTS['middle']}
+
+    def need(n, box=None, side=None, community=None):
+        """모자란 댓글을 필터 모양으로 적는다. fill.py가 그대로 읽는다."""
+        g = {k: v for k, v in f.items() if k not in ('axes', 'side')}; ax = dict(f.get('axes', {})); side = side if side is not None or 'side' not in f else r['majority']['side'] * (1 if f['side'] == 'same' else -1)
+        for a, v in [*(box or {}).items()] + ([(main, lo_hi[side])] if side is not None else []):
+            if tuple(v) != (-1, 1): ax[a] = [max(v[0], ax.get(a, v)[0]), min(v[1], ax.get(a, v)[1])]
+        if community: g.pop('not_community', None); g['community'] = [community]
+        if n > 0 and all(x <= y for x, y in ax.values()): r['needs'].append(dict(need=int(n), filters=dict(g, **({'axes': ax} if ax else {}))))
+
+    if not left and basis in ('us', 'community'): need(want)
     if not left: return [], steps, '필터에 맞는 댓글이 없어요. 필터를 줄여 주세요.'
     if basis == 'community':
         names = {v: k for k, v in FILES.items()}; files = sorted({p['source']['file'] for p in outside}); picked = []
         for i, file in enumerate(files):
             mine = [p for p in outside if p['source']['file'] == file]; rate, z = ratio(s, flip, mine, dict({k: f[k] for k in ('years', 'group') if k in f}, community=[names[file]]), main); rows = [p for p in mine if _passes(p, {**say, **show})]
-            try: w = weights(mine, main, .5 if rate['share'] is None else rate['share'], z)
-            except LookupError: w = np.ones(len(mine))   # 센 글에는 있지만 표본에는 한쪽이 없는 커뮤니티. 있는 글만 준다
-            keep = {p['id'] for p in rows}; part = draw(rows, np.array([x for p, x in zip(mine, w) if p['id'] in keep]), main, ids, want // len(files) + (i < want % len(files))); picked += part
+            try: w = weights(mine, main, .5 if rate['share'] is None else rate['share'], z); known = rate['share'] is not None
+            except LookupError: w, known = np.ones(len(mine)), False   # 센 글에는 있지만 표본에는 한쪽이 없는 커뮤니티. 있는 글만 준다
+            keep = {p['id'] for p in rows}; part, more = draw(rows, np.array([x for p, x in zip(mine, w) if p['id'] in keep]), main, ids, want // len(files) + (i < want % len(files))); picked += part
+            for k, n in more.items(): need(n, side=k if known else None, community=names[file])
             r['communities'].append(dict(community=names[file], share=rate['share'], n=rate['n'], enough=rate['n'] >= MIN_COUNTED, left=len(rows), selected=len(part)))
         return picked, steps, '커뮤니티마다 그곳 글의 찬반 비율을 따랐어요. 미국 전반의 비율이 아니에요.'
     rate, z = ratio(s, flip, outside, f, main); r['ratio'], picked = rate, []
+    if basis == 'us' and rate['source'] != 'us_estimate' and rate['n'] < MIN_COUNTED:
+        need(want - len(left)); return rc.match(left, want, ids), steps, '고른 범위에 찬반이 드러난 글이 %d개뿐이라 비율을 낼 수 없어요(자료 부족). 비율과 상관없이 맞는 댓글만 보여 줘요.' % rate['n']
     if rate['source'] != 'us_estimate' and rate['n'] < MIN_COUNTED: raise LookupError('고른 범위에 찬반이 드러난 글이 %d개뿐이라 비율을 낼 수 없어요(자료 부족).' % rate['n'])
     if basis == 'us':
         w = weights(outside, main, rate['share'], z); keep = {p['id'] for p in left}; r['is_us_estimate'] = not src and not say
         note = '찬반 비율을 추정한 미국 여론에 맞췄어요. 다른 축은 모은 커뮤니티 댓글의 점수 그대로예요.' if r['is_us_estimate'] else '필터를 걸어서 고른 댓글의 찬반 비율은 더 이상 미국 전반의 추정이 아니에요.'
-        return draw(left, np.array([x for p, x in zip(outside, w) if p['id'] in keep]), main, ids, want), steps, note
+        picked, more = draw(left, np.array([x for p, x in zip(outside, w) if p['id'] in keep]), main, ids, want)
+        for k, n in more.items(): need(n, side=k)
+        return picked, steps, note
     if not talk: raise LookupError('의견을 밝힌 댓글이 없어서 비교할 수 없어요.')
     found = []
     if say and basis == 'absent':                        # 구역 전체가 없으면 그 안의 필터에 맞는 의견도 없다. 그래서 필터 없이 먼저 찾는다
@@ -295,6 +322,7 @@ def _choose(r, s, flip, pool, talk, axes, main, f, want, limit, rounds):
         if x['judged_on'] == 'region_and_filters':
             for a, v in f.get('axes', {}).items(): x['box'][a] = [max(v[0], x['box'][a][0]), min(v[1], x['box'][a][1])]
     yes, no = [x for x in found if x['clear']], [x for x in found if not x['clear']]
+    for x, n in zip(yes, deal(yes, want, True)): need(n - len(x['_points']), box=x['box'])
     for i, (x, n) in enumerate(zip(yes, deal(yes, want))): picked += [dict(p, region=i) for p in rc.match(x['_points'], n, ids)] if n else []
     for x in found: del x['_points']
     r.update(regions=yes, unsure=no); what = '추정한 미국 여론의 찬반 비율에 맞춘 커뮤니티 댓글' if rate['source'] == 'us_estimate' else '필터로 고른 범위의 커뮤니티 댓글'

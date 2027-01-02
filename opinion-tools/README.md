@@ -158,7 +158,7 @@ $$
 
 1. 요청한 댓글 수를 추정한 비율대로 찬성과 반대로 나눕니다. 중간인 댓글은 모은 글에서의 비율만큼 둡니다.
 2. 찬성과 반대 안에서는 나머지 축의 점수 분포와 커뮤니티 비율이 모은 댓글과 최대한 비슷해지도록 하나씩 고릅니다.
-3. 한쪽 댓글이 모자라면 적게 돌려줍니다. 댓글을 지어내거나 복사해서 채우지 않습니다.
+3. 한쪽 댓글이 모자라면 적게 돌려줍니다. 댓글을 지어내거나 복사해서 채우지 않습니다. `filler`를 넘기면 원문 DB에서 모자란 쪽 글만 찾아 채점하고 저장합니다. 이렇게 채운 댓글은 비율 계산에 넣지 않습니다([FILL.md](scoring/FILL.md)).
 
 코드: [`representative_comments.py`](scoring/representative_comments.py)는 요청을 받으면 그 자리에서 모으고 채점합니다. [`prepared_samples.py`](scoring/prepared_samples.py)는 미리 채점해 둔 댓글에서 고르며, 안건과 축이 같으면 AI를 쓰지 않습니다.
 
@@ -301,6 +301,8 @@ python3 test_corrected_points.py
 python3 test_representative_comments.py
 python3 test_prepared_samples.py
 python3 test_comparison.py
+python3 test_stance_rules.py
+python3 test_fill.py
 ```
 
 ## 더 자세한 문서
@@ -309,7 +311,7 @@ python3 test_comparison.py
 
 | 폴더 | 내용 | 문서 |
 |---|---|---|
-| `scoring/` | 채점, 보정, 댓글 고르기, 없는 의견과 필터, 집단별 통계 | [형식과 명령](scoring/README.md)(영어), [비교 기준과 필터](scoring/COMPARISON.md), [보정](scoring/CORRECTED.md), [댓글 고르기](scoring/REPRESENTATIVE.md) |
+| `scoring/` | 채점, 보정, 댓글 고르기, 없는 의견과 필터, 집단별 통계 | [형식과 명령](scoring/README.md)(영어), [비교 기준과 필터](scoring/COMPARISON.md), [보정](scoring/CORRECTED.md), [댓글 고르기](scoring/REPRESENTATIVE.md), [댓글 채우기](scoring/FILL.md) |
 | `calibration/` | 계산식과 그 식을 정한 시험, [없는 의견 판정 시험](calibration/missing-opinions/evaluate.py) | [지금 식](calibration/embedding-axis/METHOD.md), [이전 식](calibration/composition/METHOD.md), [논문](calibration/evidence/METHOD_PAPERS.md) |
 | `data/` | 공개 데이터베이스와 안건 행렬 | [데이터](data/README.md)(영어), [임베딩 축 시험](data/issue-matrix/embedding/RESULT.md), [이전 식 평가](data/issue-matrix/REPORT.md) |
 | `collection/` | 출처마다 데이터베이스를 만드는 코드 | [수집](collection/README.md)(영어) |

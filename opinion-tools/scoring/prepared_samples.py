@@ -62,7 +62,16 @@ def read_match(text, axes, samples):
 
 class Samples:
     def __init__(self, folder, cache=None):
-        self.all = {s['issue']: s for s in (op._load(p) for p in sorted(glob.glob(os.path.join(folder, '*.json')))) if 'base' in s}; self.store = cp.Store(cache)
+        self.all = {s['issue']: s for s in (op._load(p) for p in sorted(glob.glob(os.path.join(folder, '*.json')))) if 'base' in s}; self.store = cp.Store(cache); self.folder = folder
+        for p in sorted(glob.glob(os.path.join(folder, 'filled', '*.json'))):      # fill.py가 채워 둔 댓글. 비율을 계산하는 base는 바뀌지 않는다
+            f = op._load(p)
+            if 'base' in f: self.all.setdefault(f['issue'], f)
+        for k, s in self.all.items(): s['points'] = s['points'] + self.filled(k)['points']
+
+    def filled_path(self, issue): return os.path.join(self.folder, 'filled', issue + '.more.json')
+
+    def filled(self, issue):
+        p = self.filled_path(issue); return op._load(p) if os.path.exists(p) else dict(issue=issue, points=[], read={})
 
     def _which(self, topic, axes, issue, ask, by):
         s = self.all.get(issue) or next((s for s in self.all.values() if s['topic'] == topic), None); key = lambda a: (a['id'], a['low'], a['high'])

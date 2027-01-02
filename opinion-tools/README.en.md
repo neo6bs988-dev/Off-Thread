@@ -158,7 +158,7 @@ Code: [`model.py`](calibration/embedding-axis/model.py), called by `estimate()` 
 
 1. The requested number is split into support and opposition by the estimate. Comments in the middle keep the share they had in the collected posts.
 2. Within each side, comments are picked one at a time so that the scores on the other axes and the mix of communities stay as close as possible to all collected comments on that side.
-3. If one side has too few comments, fewer are returned. Comments are never invented or copied to fill a gap.
+3. If one side has too few comments, fewer are returned. Comments are never invented or copied to fill a gap. With a `filler`, only the missing side is searched for in the source databases, scored and saved. Comments added this way never enter the estimated split ([FILL.md](scoring/FILL.md), Korean).
 
 Code: [`representative_comments.py`](scoring/representative_comments.py) collects and scores on request. [`prepared_samples.py`](scoring/prepared_samples.py) picks from comments scored in advance and needs no AI when the issue and axes match.
 
@@ -301,6 +301,8 @@ python3 test_corrected_points.py
 python3 test_representative_comments.py
 python3 test_prepared_samples.py
 python3 test_comparison.py
+python3 test_stance_rules.py
+python3 test_fill.py
 ```
 
 ## Where to find details
@@ -309,7 +311,7 @@ You only need these to change or check a part. Notes marked * are in Korean, as 
 
 | Folder | What it holds | Details |
 |---|---|---|
-| `scoring/` | Scoring, correction, selection, missing opinions, filters and group statistics | [Formats and commands](scoring/README.md), [bases and filters](scoring/COMPARISON.md)\*, [correction](scoring/CORRECTED.md)\*, [selection](scoring/REPRESENTATIVE.md)\* |
+| `scoring/` | Scoring, correction, selection, missing opinions, filters and group statistics | [Formats and commands](scoring/README.md), [bases and filters](scoring/COMPARISON.md)\*, [correction](scoring/CORRECTED.md)\*, [selection](scoring/REPRESENTATIVE.md)\*, [filling gaps](scoring/FILL.md)\* |
 | `calibration/` | The formula and the experiments that led to it, and the [test of missing opinions](calibration/missing-opinions/evaluate.py) | [Current formula](calibration/embedding-axis/METHOD.md)\*, [previous formula](calibration/composition/METHOD.md)\*, [papers](calibration/evidence/METHOD_PAPERS.md)\* |
 | `data/` | Public databases and the issue matrix | [Data](data/README.md), [embedding axis tests](data/issue-matrix/embedding/RESULT.md)\*, [evaluation of the previous formula](data/issue-matrix/REPORT.md)\* |
 | `collection/` | Scripts that build one database per source | [Collection](collection/README.md) |
