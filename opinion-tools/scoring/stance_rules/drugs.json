@@ -1,0 +1,47 @@
+{
+ "issue": "drugs",
+ "topic": "대마초를 합법화해야 하는가? (미국)",
+ "high": [
+  "i|we|we'd + support|favor|favour|want|for + legalizing|legalising|legalization of|legalisation of + weed|marijuana|cannabis|pot|legal weed|recreational marijuana|drugs|all drugs",
+  "just|please|should|must|need to|time to|let's|gotta + legalize|legalise|decriminalize|deschedule + weed|marijuana|cannabis|pot|legal weed|recreational marijuana",
+  "weed|marijuana|cannabis|pot|legal weed|recreational marijuana + should be legal|should be legalized|should be legalised|should be decriminalized|needs to be legal|needs to be legalized|must be legalized|ought to be legal|should have been legal",
+  "weed|marijuana|cannabis|pot|legal weed|recreational marijuana + less dangerous than|safer than|less harmful than + alcohol|tobacco|booze|cigarettes",
+  "legalize it|legalize and tax|legalize, tax|tax and regulate|legalize and regulate + weed|marijuana|cannabis|pot|legal weed|recreational marijuana"
+ ],
+ "low": [
+  "i'm|i am|i was|i remain|am|i've become + against|opposed to|not in favor of + legalizing|legalising|legalization|legalisation|legal weed|recreational marijuana",
+  "i + oppose|regret|voted against|vote against|vote no on + legalizing|legalization|legalisation|legal weed|legal marijuana",
+  "weed|marijuana|cannabis|pot|legal weed|recreational marijuana + should be illegal|should stay illegal|should remain illegal|should be banned|should not be legal|shouldn't be legal|should never have been|needs to be banned|must be banned|should still be illegal",
+  "legalizing|legalising|legalization|legalisation|legal + weed|marijuana|cannabis|pot|legal weed|recreational marijuana + was a mistake|is a mistake|a huge mistake|a big mistake|been a disaster|a disaster|a failure|ruined|made things worse|has been terrible|has been awful|was a terrible idea|is a terrible idea|bad idea",
+  "weed|marijuana|cannabis|pot|legal weed|recreational marijuana + belongs|stays|keep it|kept + illegal"
+ ],
+ "drop": [
+  "gambling",
+  "if + weed|marijuana|cannabis|pot|legal weed|recreational marijuana + legal|illegal",
+  "gateway drug + to all|libs|sarcasm",
+  "immigration|medicare",
+  "i can't wait",
+  "fentanyl",
+  "wait till|wait until|go wrong|medical|medicinal",
+  "saying|will tell you|tell me|claim*|argument*|acknowledge|conservatives|republicans|right-wingers|liberals|the nra|if you want|if they|supposedly|sarcasm|lol"
+ ],
+ "titles": {
+  "high": [
+   "weed|marijuana|cannabis|pot|legal weed|recreational marijuana + legal|legalize|legalized|legalise|legalised|legalization|legalisation|legalizing|legalising|decriminalized|decriminalize"
+  ],
+  "low": [
+   "weed|marijuana|cannabis|pot|legal weed|recreational marijuana + illegal|banned|criminalized|prohibited"
+  ],
+  "drop": [
+   "medical|medicinal|medicine|doctor*",
+   "not|never|no|don't|shouldn't|against|bad|wrong|why|gay|xanax|age",
+   "alcohol|cigarettes|tobacco|oregon|parents|kids",
+   "over 21|over 18|all 50|all fifty|all states|every state"
+  ],
+  "about": "weed|marijuana|cannabis|pot|drug*|legaliz*|legalis*|smok*",
+  "skip": [
+   "decriminaliz*",
+   "difficult topic|not sure|undecided|both sides"
+  ]
+ }
+}

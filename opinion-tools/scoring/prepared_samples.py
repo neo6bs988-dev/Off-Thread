@@ -62,7 +62,16 @@ def read_match(text, axes, samples):
 
 class Samples:
     def __init__(self, folder, cache=None):
-        self.all = {s['issue']: s for s in (op._load(p) for p in sorted(glob.glob(os.path.join(folder, '*.json')))) if 'base' in s}; self.store = cp.Store(cache)
+        self.all = {s['issue']: s for s in (op._load(p) for p in sorted(glob.glob(os.path.join(folder, '*.json')))) if 'base' in s}; self.store = cp.Store(cache); self.folder = folder
+        for p in sorted(glob.glob(os.path.join(folder, 'filled', '*.json'))):      # fill.py가 채워 둔 댓글. 비율을 계산하는 base는 바뀌지 않는다
+            f = op._load(p)
+            if 'base' in f: self.all.setdefault(f['issue'], f)
+        for k, s in self.all.items(): s['points'] = s['points'] + self.filled(k)['points']
+
+    def filled_path(self, issue): return os.path.join(self.folder, 'filled', issue + '.more.json')
+
+    def filled(self, issue):
+        p = self.filled_path(issue); return op._load(p) if os.path.exists(p) else dict(issue=issue, points=[], read={})
 
     def _which(self, topic, axes, issue, ask, by):
         s = self.all.get(issue) or next((s for s in self.all.values() if s['topic'] == topic), None); key = lambda a: (a['id'], a['low'], a['high'])
@@ -73,13 +82,11 @@ class Samples:
         if r is None: r = ask(p); r = r[0] if isinstance(r, tuple) else r
         out = read_match(r, axes, pool); self.store.put(k, r); return out
 
-    def serve(self, topic, axes, count, ask=None, issue=None, scored_by='AI', db_dir=None, **more):
-        """axes의 점수를 붙인 대표 댓글 count개. 찬반 비율은 입력에 찬반 축이 없어도 표본의 찬반 점수로 맞춘다.
-        준비하지 않은 안건이면 ask와 db_dir로 그 자리에서 찾아 채점한다(representative_comments.run)."""
-        t0 = time.time(); op.check_spec(dict(version=op.VERSION, topic=topic, axes=axes, search=[['-']])); k, same = self._which(topic, axes, issue, ask, scored_by)
-        if not k:
-            if not (ask and db_dir): raise ValueError('준비하지 않은 안건이에요. ask와 db_dir을 주면 그 자리에서 찾아 채점해요')
-            return rc.run(topic, axes, count, ask, db_dir, scored_by, **dict(more, **({'issue': issue} if issue else {})))
+    def scored(self, topic, axes, ask=None, issue=None, scored_by='AI'):
+        """입력한 축의 점수를 붙인 표본 댓글 전부. 찬반 점수는 열쇠 ''에도 넣는다. 준비하지 않은 안건이면 None
+        돌려주는 값: 표본, 점 목록, {입력한 축: (표본의 축, 방향)}, 쓴 양"""
+        op.check_spec(dict(version=op.VERSION, topic=topic, axes=axes, search=[['-']])); k, same = self._which(topic, axes, issue, ask, scored_by)
+        if not k: return None
         s, use = self.all[k], dict(reused=0, asked=0, calls=0, errors=0); main, new = s['correction']['axis'], [a for a in axes if a['id'] not in same]
         ans = {}
         if new:
@@ -92,6 +99,16 @@ class Samples:
                 x = p['scores'][same[a['id']][0]] if a['id'] in same else v.get(a['id'])
                 sc[a['id']] = x if a['id'] not in same or not x else x * same[a['id']][1]
             pts.append(dict(p, scores=sc))
+        return s, pts, same, use
+
+    def serve(self, topic, axes, count, ask=None, issue=None, scored_by='AI', db_dir=None, **more):
+        """axes의 점수를 붙인 대표 댓글 count개. 찬반 비율은 입력에 찬반 축이 없어도 표본의 찬반 점수로 맞춘다.
+        준비하지 않은 안건이면 ask와 db_dir로 그 자리에서 찾아 채점한다(representative_comments.run)."""
+        t0 = time.time(); got = self.scored(topic, axes, ask, issue, scored_by)
+        if not got:
+            if not (ask and db_dir): raise ValueError('준비하지 않은 안건이에요. ask와 db_dir을 주면 그 자리에서 찾아 채점해요')
+            return rc.run(topic, axes, count, ask, db_dir, scored_by, **dict(more, **({'issue': issue} if issue else {})))
+        s, pts, same, use = got; k, main, new = s['issue'], s['correction']['axis'], [a for a in axes if a['id'] not in same]
         raw = dict(version=op.VERSION, topic=topic, axes=[dict(id='', low='', high=''), *axes], scored_by=s['scored_by'], counts=copy.deepcopy(s['counts']), base=s['base'], points=pts)
         spec = dict(issue=k, axes=raw['axes'], correction=dict(s['correction'], axis='')); r = rc.pick(raw, spec, count, s['estimate'] if s['code'] == rc.CODE else None, self.store)
         for p in r['points']: p['scores'] = {a['id']: p['scores'][a['id']] for a in axes}

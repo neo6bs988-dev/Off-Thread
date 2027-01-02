@@ -1,0 +1,41 @@
+{
+ "issue": "religion",
+ "topic": "공립학교에 종교를 들여야 하는가? (미국)",
+ "high": [
+  "prayer|god|bible|jesus|ten commandments + back in|back into|returned to|restored to + school*|classroom*|our schools|public schools",
+  "took|taken|taking|removed|removing|kicked|kicking|threw|pushed + god|prayer|bible|jesus|christ + out of|from + school*|classroom*|our schools|public schools",
+  "need|needs|want|bring + god|prayer|bible|jesus|christ + in|into|back + school*|classroom*|our schools|public schools",
+  "nothing wrong with|no problem with|no harm in|i support|i'm glad|good for + ten commandments|prayer in|school prayer|bible in|praying",
+  "ten commandments|prayer|bible + should be + displayed|posted|taught|allowed|in every|hung + school*|classroom*"
+ ],
+ "low": [
+  "religion|church|bible|prayer|ten commandments|god|christianity + no place|does not belong|don't belong|doesn't belong|has no business|keep out|stay out|out of + school*|classroom*|public education",
+  "separation of church and state + school*|classroom*|ten commandments|education",
+  "ten commandments|bible|prayer + unconstitutional|indoctrinat*|establishment clause|theocra*|shov*|forcing|forced + school*|classroom*|students|kids",
+  "christian nationalis* + school*|classroom*|student*|kids|children",
+  "keep|get|take + religion|church|god|bible|your religion + out of|off of + school*|classroom*|government|politics|legislation|laws"
+ ],
+ "drop": [
+  "private school*|catholic school*|charter school*",
+  "saying|will tell you|tell me|claim*|argument*|acknowledge|conservatives|republicans|right-wingers|liberals|the nra|if you want|if they|supposedly|sarcasm|lol|supreme court won't"
+ ],
+ "titles": {
+  "high": [
+   "prayer|pray|bible|god|creationism|intelligent design|creation|ten commandments + school*|classroom*",
+   "religion|religious + school*|classroom* + allowed|brought|bring|back|belong|display*|express*"
+  ],
+  "low": [
+   "separation of church and state",
+   "religion|prayer|bible|god|creationism + school* + banned|removed|kept out|out of"
+  ],
+  "drop": [
+   "not|never|no|don't|shouldn't|against|bad|wrong|why|violat*|vaccin*|private|catholic|charter|sunday|muslim*|islam*|satan*|other religions|all religions|learn about|about|evolution or|shoot*|gun*|myth|christians should|history|comparative|studies|clubs|texts|classes|read",
+   "both|along with|alongside|equal|secular|home school|homeschool*"
+  ],
+  "about": "religio*|pray*|bible|god|creation*|church*|christian*|faith",
+  "skip": [
+   "all religions|other religions|different religions|every religion|comparative|unbiased|cultures|neutral|tolerant|mythology|hinduism|buddhism",
+   "what do you think|my question"
+  ]
+ }
+}
