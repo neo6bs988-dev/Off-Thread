@@ -1,0 +1,22 @@
+{
+ "issue": "guns",
+ "topic": "총기 규제를 더 강하게 해야 하는가? (미국)",
+ "high": [
+  "need|want|support|demand|pass|enact + gun control|gun reform|gun safety|stricter gun|tougher gun|common sense gun|background checks",
+  "ban + assault weapon*|assault rifle*|ar-15*|ar15*|semi-automatic*|guns|handguns",
+  "repeal + second amendment|2nd amendment|2a",
+  "too many guns|easy access to guns|guns are the problem|it's the guns|its the guns|gun violence epidemic",
+  "nra + blood|bought|owns|paid|puppet*|terrorist*",
+  "other countries|every other country|australia + gun* + mass shooting*|school shooting*|ban*|strict*"
+ ],
+ "low": [
+  "shall not be infringed",
+  "gun control + doesn't work|does not work|won't work|never work*|is racist|useless|tyranny|unconstitutional|disarm*",
+  "criminals + don't follow|do not follow|don't obey|ignore|won't follow|will still|still get + law*|gun*",
+  "guns don't kill|guns do not kill|good guy with a gun|armed society|come and take",
+  "right to bear arms|right to keep and bear arms|second amendment|2nd amendment|2a + protect*|defend*|tyran*|right|rights",
+  "disarm*|confiscat*|grab*|take away|taking + law-abiding|law abiding|citizens|our guns|your guns|my guns",
+  "self-defense|self defense|defend myself|defend my family|protect myself|protect my family + gun*|firearm*|armed|carry"
+ ],
+ "drop": []
+}

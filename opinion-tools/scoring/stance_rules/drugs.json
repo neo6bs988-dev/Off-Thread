@@ -1,0 +1,19 @@
+{
+ "issue": "drugs",
+ "topic": "대마초를 합법화해야 하는가? (미국)",
+ "high": [
+  "legalize|legalise|decriminalize|decriminalise + weed|marijuana|cannabis|pot|it",
+  "weed|marijuana|cannabis|pot + should|ought|must|needs to + be legal|legal|legalized|legalised|decriminalized",
+  "weed|marijuana|cannabis|pot + safer than|less harmful than|no worse than|less dangerous than|better than + alcohol|tobacco|booze|cigarettes",
+  "war on drugs|prohibition + fail*|racist|stupid|waste|disaster|harm*|end",
+  "weed|marijuana|cannabis + tax revenue|tax it|regulate it|tax and regulate"
+ ],
+ "low": [
+  "legalizing|legalising|legalization|legalisation|legalized|legalised|legal + weed|marijuana|cannabis|pot + mistake|regret|disaster|ruined|terrible|worse|bad idea",
+  "weed|marijuana|cannabis|pot + should|must + stay illegal|remain illegal|be illegal|be banned|not be legal",
+  "weed|marijuana|cannabis|pot|thc + psychosis|schizophrenia|gateway|brain damage|addictive|addiction",
+  "weed|marijuana|cannabis|pot + stink*|stench|smell*|reek* + everywhere|street*|city|public|neighbor*",
+  "against|oppose + legalizing|legalising|legalization|legal weed|recreational marijuana"
+ ],
+ "drop": []
+}

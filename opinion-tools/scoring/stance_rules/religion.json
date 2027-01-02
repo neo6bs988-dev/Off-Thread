@@ -1,0 +1,19 @@
+{
+ "issue": "religion",
+ "topic": "공립학교에 종교를 들여야 하는가? (미국)",
+ "high": [
+  "bring|put|return|restore|allow|need|want + god|prayer|bible|jesus|christ|faith + school*|classroom*",
+  "took|taken|take|taking|removed|removing|remove|kicked + god|prayer|bible|jesus|religion + school*|classroom*",
+  "ten commandments + should|good|great|moral*|foundation* + school*|classroom*",
+  "support*|favor|glad|love + school prayer|prayer in school*|bible in school*|ten commandments",
+  "separation of church and state + myth|not in the constitution|misunderstood|misinterpreted|never meant"
+ ],
+ "low": [
+  "religion|church|bible|prayer|ten commandments|god + no place|does not belong|don't belong|doesn't belong|has no business|keep out|stay out|out of + school*|classroom*",
+  "separation of church and state + violat*|unconstitutional|school*|public",
+  "ten commandments|bible|prayer + unconstitutional|indoctrinat*|first amendment|establishment clause|theocra*|shov*|forc*",
+  "christian nationalis* + school*|classroom*|student*|kids|children",
+  "keep + religion|church|god|bible + out of"
+ ],
+ "drop": []
+}
