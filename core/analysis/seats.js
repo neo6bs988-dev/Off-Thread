@@ -33,7 +33,10 @@ function seats(y,greedy,tags){
 function grouped(y,greedy,tags){
   return solve(y,greedy,tags,true);
 }
-function solve(y,greedy,tags,compact){
+function swap(y,greedy,tags){
+  return solve(y,greedy,tags,true,true);
+}
+function solve(y,greedy,tags,compact,local=false){
   check(Array.isArray(y) && y.length>=3 && y.length<=(compact?1000:24) &&
     Array.isArray(tags) && tags.length===y.length);
   const n=y.length, indices=Array.from(y,(_,i)=>i);
@@ -74,7 +77,7 @@ function solve(y,greedy,tags,compact){
   const result={original:score([0,1,2]),greedy:score(greedy.slice(0,3))};
   const priorities={topicOnly:['topic'],stanceFirst:['stance','topic','missing','shared'],
     topicFirst:['topic','stance','missing','shared'],coverage:['missing','topic','stance','shared']};
-  const policies=Object.entries(priorities);
+  const policies=local?[['stanceFirst',priorities.stanceFirst]]:Object.entries(priorities);
   let states=0;
   function consider(prefix){
     states++;
@@ -86,6 +89,20 @@ function solve(y,greedy,tags,compact){
       if(!best || (axis ? row[axis]<best[axis] :
         firstDifference>=0 && prefix[firstDifference]<best.prefix[firstDifference])) result[key]=row;
     }
+  }
+  if(local){
+    consider(greedy.slice(0,3).sort((a,b)=>a-b));
+    for(let step=0;step<3;step++){
+      const start=result.stanceFirst;
+      for(let i=0;i<3;i++) for(const j of indices){
+        if(start.prefix.includes(j)) continue;
+        const trial=start.prefix.slice();
+        trial[i]=j;
+        consider(trial.sort((a,b)=>a-b));
+      }
+      if(start===result.stanceFirst) break;
+    }
+    return {approximate:true,states,choice:result.stanceFirst};
   }
   if(!compact){
     for(let i=0;i<n-2;i++) for(let j=i+1;j<n-1;j++) for(let k=j+1;k<n;k++) consider([i,j,k]);
@@ -107,4 +124,4 @@ function solve(y,greedy,tags,compact){
   }
   return {result,states,groups:g.length};
 }
-module.exports={seats,suggestions,grouped};
+module.exports={seats,suggestions,grouped,swap};
