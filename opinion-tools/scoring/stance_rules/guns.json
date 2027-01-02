@@ -2,21 +2,47 @@
  "issue": "guns",
  "topic": "총기 규제를 더 강하게 해야 하는가? (미국)",
  "high": [
-  "need|want|support|demand|pass|enact + gun control|gun reform|gun safety|stricter gun|tougher gun|common sense gun|background checks",
-  "ban + assault weapon*|assault rifle*|ar-15*|ar15*|semi-automatic*|guns|handguns",
-  "repeal + second amendment|2nd amendment|2a",
-  "too many guns|easy access to guns|guns are the problem|it's the guns|its the guns|gun violence epidemic",
-  "nra + blood|bought|owns|paid|puppet*|terrorist*",
-  "other countries|every other country|australia + gun* + mass shooting*|school shooting*|ban*|strict*"
+  "we need gun control|we need better gun|we need stricter gun|we need stronger gun|we need tougher gun|we need more gun control|we need much stricter gun|we need common sense gun|we need sensible gun|we need gun reform|america needs gun control|country needs gun control",
+  "i support gun control|i support stricter|i'm for gun control|i am for gun control|i favor gun control|i want gun control|i support common sense gun|in favor of gun control|in favor of stricter gun",
+  "ban assault weapons|ban all assault|ban ar-15s|ban ar15s|ban handguns|ban all guns|ban the guns|ban semi-automatic|reinstate the assault|bring back the assault|ban military style",
+  "too many guns|it's the guns|guns are the problem",
+  "pass|enact + stricter gun|common sense gun|gun safety|gun reform|sensible gun",
+  "gun violence + need|must|should + stricter|regulate|regulation|regulations|ban"
  ],
  "low": [
-  "shall not be infringed",
-  "gun control + doesn't work|does not work|won't work|never work*|is racist|useless|tyranny|unconstitutional|disarm*",
-  "criminals + don't follow|do not follow|don't obey|ignore|won't follow|will still|still get + law*|gun*",
-  "guns don't kill|guns do not kill|good guy with a gun|armed society|come and take",
-  "right to bear arms|right to keep and bear arms|second amendment|2nd amendment|2a + protect*|defend*|tyran*|right|rights",
-  "disarm*|confiscat*|grab*|take away|taking + law-abiding|law abiding|citizens|our guns|your guns|my guns",
-  "self-defense|self defense|defend myself|defend my family|protect myself|protect my family + gun*|firearm*|armed|carry"
+  "gun control|gun laws|gun bans|gun ban + doesn't work|does not work|don't work|do not work|won't work|never work*|only hurt*|only disarm*|only punish*",
+  "criminals|outlaws + don't follow|do not follow|don't obey|do not obey|won't follow|don't care about + law*|gun laws|gun control",
+  "i + support|believe in|defend + the second amendment|the 2nd amendment|second amendment rights|2nd amendment rights|the 2a|gun rights|the right to bear arms",
+  "only criminals + will have guns",
+  "we|i + don't want|don't need|do not need + gun control|more gun laws"
  ],
- "drop": []
+ "drop": [
+  "saying|will tell you|tell me|claim*|argument*|acknowledge|conservatives|republicans|right-wingers|liberals|the nra|if you want|if they|supposedly|sarcasm|lol",
+  "gun control now|other countries|developed nations|but + doesn't work|don't work|don't follow",
+  "assault weapons ban|assault weapon ban + showed|did|had",
+  "black panthers|afro-americans|hitler",
+  "pro-gun control|pro gun control + illegal",
+  "will ever|before they",
+  "uk|australia*|canada|mexico + i support",
+  "coalition|brady",
+  "anti-gun|gun nut|so i can|court will decide|heavily restricted|when you ban",
+  "whether|legislature|the left|democrats want|dems want",
+  "gun control + is not|doesn't|won't|never"
+ ],
+ "titles": {
+  "high": [
+   "gun control|stricter gun laws|tougher gun|gun ban|ban guns|banning guns|ban on guns|gun restrictions",
+   "guns|firearms|handguns|assault weapon*|assault rifle* + banned|ban|illegal|outlawed|restricted|regulated"
+  ],
+  "low": [
+   "gun rights|pro gun|pro-gun|right to bear arms|second amendment|2nd amendment",
+   "guns|firearms|handguns|assault weapon* + legal|allowed"
+  ],
+  "drop": [
+   "not|never|no|don't|doesn't|shouldn't|against|bad|wrong|ineffective|useless|unconstitutional|why|abolish*|repeal*|less",
+   "teacher*|school*|campus*|canada|uk|toy|game*|christian*|god|police|felon*|argument|change my mind",
+   "or|vs"
+  ],
+  "about": "gun*|firearm*|weapon*|armed|arms|shoot*"
+ }
 }

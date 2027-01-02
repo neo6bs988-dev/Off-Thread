@@ -1,6 +1,7 @@
 """단어와 단어 조합으로 찬성 글과 반대 글 후보를 고른다. 코드는 하나이고, 안건을 더할 때는 stance_rules/안건.json 하나만 더한다.
 
-  {"issue": "guns", "topic": "...", "high": [찬성 규칙], "low": [반대 규칙], "drop": [이 말이 있으면 고르지 않는 규칙]}
+  {"issue": "guns", "topic": "...", "high": [찬성 규칙], "low": [반대 규칙], "drop": [이 말이 있으면 고르지 않는 규칙],
+   "titles": {"high": [], "low": [], "drop": [], "about": "gun*|firearm*"}}       titles는 토론 제목용: high는 '이 제목에 찬성하면 안건에 찬성'인 제목, about은 글에 꼭 있어야 하는 말, skip은 있으면 빼는 말
 
 규칙 한 줄은 '+'로 나눈 부분이 모두 GAP 단어 안에 모여 있으면 맞는다(순서는 상관없다). '|'는 이 가운데 하나, '*'는 뒤에 무엇이 붙어도 된다는 뜻.
   "ban + assault weapon*|ar-15*"
@@ -27,6 +28,7 @@ def check(r):
     for k in ('high', 'low', 'drop'):
         v = r.get(k, [])
         if not isinstance(v, list) or any(not isinstance(x, str) or any(not p.strip() or any(not w.strip(' *') for w in p.split('|')) for p in x.split('+')) for x in v): raise ValueError('%s 규칙이 잘못됐어요: %r' % (k, v))
+    if 'titles' in r: check(dict(r['titles'], about=None)); assert r['titles']['about'].strip(' |*'), 'titles에는 about이 있어야 해요'
     if not r.get('high') or not r.get('low'): raise ValueError('찬성 규칙(high)과 반대 규칙(low)이 모두 있어야 해요')
     return r
 
