@@ -2,6 +2,8 @@
 
 **Topic analysis · Dohyeong Kim · OT-ML-007 and OT-ML-008 · Experimental**
 
+[Open the v1.0 experimental review engine](engine/README.md) · Compare fixed, discovered and hybrid reasons. Inspect abstentions before interpreting stance or tone.
+
 > “Notifications ruin lessons, but I still need to call my parents in a crisis.”
 
 This invented comment raises two concerns about a school phone ban. A reader could miss either one if a chart showed only support and opposition. Our lexical baseline suggests **learning**. The learned encoder suggests **learning** and **emergency contact**. Neither result tells us how the author would vote.
