@@ -1,4 +1,3 @@
-[DEMO.md](https://github.com/user-attachments/files/37048988/DEMO.md)
 # Off-Thread | The first three
 
 **Would you call this unanimous?**
@@ -144,3 +143,54 @@ The current controls change depth and order. Editing a stance, testing a reversa
 For a handoff, include the smallest failing interaction, expected and actual behavior, affected consumer and retest owner. Consult [integration](FIRST_INTEGRATION.md), [testing](TESTING.md), [team workflow](TEAM_WORKFLOW.md) and [release](RELEASE.md).
 
 To test whether students learn from the exercise, use another independently labeled thread and compare with an equal-time distribution-table condition. Record errors and abstentions. This walkthrough alone cannot establish a learning effect.
+
+## Integrated lab extension · synthetic uncertainty
+
+Run `node demo/lab/server.js` with Node 24. Open the printed loopback URL.
+After predicting both shares, open the order comparison. Below the one-edit
+experiment, switch between 80/10/10 and 60/20/20. The first weight retains
+each original resolved label. Split the rest equally between the other two.
+Unresolved stays fixed. Both prefixes remain frozen at three. The selector
+starts from the baseline, independent of the reversible manual edit and the
+80/10/10 review suggestion. It never changes the annotation.
+
+For lunch, one possible edit reverses the conclusion. Across independent
+synthetic draws, alternative wins about 63.4% at 80% retention and 39.6%
+at 60%. These conditional masses are not measured confidence or user effects.
+The park control deliberately reverses order. Shared errors, selection bias
+and calibration require independent evidence before real use.
+
+Run `node core/analysis/uncertainty.test.js --time` for exhaustive checks and
+local timing. For n up to 12, merge equal integer exposure residuals after
+each draw. With S peak states, expected time is O(3 n S) and working memory
+O(S+n) using two maps. Streaming enumeration costs O(n 3^r) time for r
+resolved rows and O(n) working memory. Compare on the same fixture only.
+
+## Assumption check · after reveal
+
+Keep the label probabilities and orders fixed. Switch from independent draws
+to one shared draw among resolved topic members or all resolved rows. The
+original class occupies the first probability interval, followed by remaining
+classes in support, opposition, neutral order. Conditional on the shared
+uniform interval, grouped labels are fixed. Integrate the existing exact
+engine over those intervals. This coupling preserves each marginal but
+depends on interval order. It is a stress example, not a learned error law.
+
+Compare the signs of mean gain across these three scenarios at one retention
+setting (absolute tolerance 1e-10). Abstain on mixed signs. Agreement is
+local to these assumptions. The collapsed binary example holds support
+probabilities at .8, .6, .6 and changes dependence alone. At depth one, gain
+equals the difference in match indicators with the third comment divided by
+three. Sharing the last two draws changes its expectation from -.04/3 to .44/3.
+
+Run `node --test core/analysis/dependence.test.js`. For timing in fresh
+processes use `node benchmarks/ranking/dependence.js 12 exact` and replace
+exact with sample at sizes 12, 25, 50, 100, 300. The latter is an offline
+diagnostic only. It uses xorshift32 seed 1501 and 8192 draws. Time scales
+with draws times rows, working space with rows. Peak RSS includes Node.
+The six-output 95% Hoeffding reference assumes independent random trials.
+Half-width is sqrt(log(240)/(2 draws)) for unit-range outputs, twice that
+for gain. It does not cover model misspecification or certify a fixed seed.
+Synthetic readiness uses the reverse control and excludes abstentions from
+the shared group. Its sampled reports compare only independent and tagged
+draws. Never infer a worst case or real accuracy from these scenarios.

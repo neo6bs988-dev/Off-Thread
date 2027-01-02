@@ -1,0 +1,84 @@
+guns.safety|Would tougher limits actually bring down the number of shooting victims?
+guns.rights|I want to be able to defend myself from a burglar.
+guns.enforcement|A private seller could skip the background check.
+school_phones.learning|In algebra a single ping can derail everyone's concentration.
+school_phones.autonomy|Teenagers ought to make their own choices.
+school_phones.emergency|I'd need to reach my folks if the building went into lockdown.
+healthcare.access|Without coverage some neighbors delay treatment for months.
+healthcare.cost|I'm worried my monthly premium would double.
+healthcare.choice|Could I keep the physician I already trust?
+school_choice.options|A voucher would let my family pick a different school.
+school_choice.funding|Every dollar leaving the district cuts the classroom budget.
+school_choice.oversight|Who will audit how these schools use the money?
+gambling.harm|Some fans end up buried in debt after chasing losses.
+gambling.liberty|A grown adult should get to choose their own entertainment.
+gambling.markets|A regulated sportsbook could generate taxes here.
+books.age|A novel fine at sixteen may not suit a third grader.
+books.freedom|Removing these stories amounts to censorship.
+books.authority|I'm happy to let the librarian make that call.
+self_driving.safety|What if a camera glitch injures a pedestrian?
+self_driving.liability|Which insurer covers the repair bill after a collision?
+self_driving.jobs|Driving a cab is my livelihood.
+gaza.security|A reliable partner matters for security across the region.
+gaza.civilian|Our priority should be food and shelter for displaced children.
+gaza.resources|That money could fund housing back home.
+nuclear.supply|The grid still needs power when the wind dies down.
+nuclear.waste|Where do we store the spent fuel for centuries?
+nuclear.climate|It could lower emissions by displacing coal plants.
+police.accountability|Families deserve a remedy when an officer abuses authority.
+police.safety|Will anyone respond quickly when I report a burglary?
+police.workforce|Keeping experienced recruits on the force is already a struggle.
+ukraine.security|Support may discourage another invasion.
+ukraine.escalation|More weapons could make a ceasefire harder to negotiate.
+ukraine.resources|How much of our own ammunition is left?
+tariffs.prices|My weekly grocery bill would climb.
+tariffs.industry|Local factories could finally start hiring again.
+tariffs.retaliation|Other countries could retaliate against our farmers.
+drugs.health|I'm concerned about people driving while impaired.
+drugs.justice|An old conviction should not follow you forever.
+drugs.market|I would rather buy from a licensed shop than a street dealer.
+immigration.law|Every case deserves a hearing in court.
+immigration.family|This could tear children away from their parents.
+immigration.economy|Farms here already face a shortage of labor.
+trans_rights.fairness|The question for me is whether everyone has a fair shot at the podium.
+trans_rights.inclusion|All players deserve a place on a team.
+trans_rights.criteria|Eligibility should vary from league to league.
+religion.neutrality|A state school must never favor one faith.
+religion.expression|I should be free to pray silently at lunch.
+religion.pressure|It's hard to opt out when classmates are watching.
+death_penalty.errors|DNA could clear an innocent person after it is too late.
+death_penalty.deterrence|Would it actually discourage anyone from committing murder?
+death_penalty.justice|Does the punishment fit the offense?
+abortion.autonomy|Only I should make decisions about my body.
+abortion.fetal|When does a fetus acquire rights?
+abortion.care|Patients could wait too long for urgent medical help.
+remote_work.productivity|I finish twice as many tasks away from the noisy office.
+remote_work.team|Junior colleagues struggle to find a mentor online.
+remote_work.balance|Skipping the commute gives me evenings with my children.
+unions.conditions|We need predictable shifts and safer jobs.
+unions.power|Together we can negotiate with management as equals.
+unions.operations|Our assembly line shuts down during a strike.
+ai_rules.innovation|A tiny startup can't afford the compliance paperwork.
+ai_rules.privacy|Who gave them permission to collect my personal details?
+ai_rules.jobs|Employees need retraining before algorithms take over their roles.
+vaccines.public_health|Fewer outbreaks would keep beds open at the hospital.
+vaccines.choice|People should be allowed to decline the shot.
+vaccines.exceptions|Will the rule make an exception for severe allergies?
+school_phones.learning,school_phones.emergency|Notifications ruin lessons, but I still need to call my parents in a crisis.
+ai_rules.jobs,ai_rules.privacy|Automation can replace workers and I object to surveillance.
+nuclear.climate,nuclear.waste|It cuts carbon but I worry about radiation leaks.
+remote_work.balance,remote_work.team|Less commuting helps with childcare but it hurts communication.
+tariffs.prices,tariffs.retaliation|Consumers pay higher prices and foreign partners retaliate.
+healthcare.cost,healthcare.access|Taxes could rise but uninsured patients would get treatment.
+school_phones.-|Storage lockers break too often.
+ai_rules.-|Lobbyists have too much sway over legislators.
+guns.-|Put it to a vote on Tuesday.
+remote_work.-|Our landlord just repainted the office blue.
+nuclear.-|Some of those buildings look beautiful.
+books.-|I liked the film version better.
+school_phones.-|I'm in favor of the ban.
+ai_rules.-|The committee meets on Monday.
+guns.-|I do not have an opinion either way.
+unions.-|I agree with the previous reply.
+healthcare.-|I changed my mind last weekend.
+tariffs.-|This topic came up on the radio.
